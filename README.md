@@ -54,6 +54,8 @@ python3 -m grepcode "Where are requests retried?" ./your-repo --json --max-json-
 
 Use `--strong-only` when a weak guess is worse than no result. Leave it off for discovery. The inventory runs the same scope and readability checks as search. In JSON, an incomplete scan, a matching excerpt that did not fit, and a clipped response are reported separately.
 
+Use `--related` to follow visible Python calls to exact local declaration lines, without changing the ranked results or raising the byte cap. [Scope and measured results](docs/REFERENCE.md#optional-python-related-lines).
+
 ## Optional online reranking
 
 On public or approved code, `--online` makes one bounded OpenRouter request to rerank a local shortlist. Exact source lines still come from your checkout. If the provider is unavailable, GREPCODE keeps its offline results.

@@ -33,6 +33,8 @@ def bounded_json(result, bound):
     truncated = dict(result, output_truncated=True, **{field: []})
     if "reading_leads" in result:
         truncated.update(reading_leads=[], excerpt_bytes=0)
+    if "related" in result:
+        truncated["related"] = []
     encoded = encode(result)
     if len(encoded) + len(os.linesep) <= bound:
         return encoded
@@ -40,19 +42,34 @@ def bounded_json(result, bound):
     used = len(encode(truncated)) + len(os.linesep)
     if used > bound:
         raise ValueError("JSON byte budget is too small for the response metadata")
-    for key, records in ((field, original), ("reading_leads", leads)):
+    spans = {}
+    for key, records in ((field, original), ("related", result.get("related", ())), ("reading_leads", leads)):
         for record in records:
+            if key == "related":
+                start, end = spans.get(record["from_path"], (1, 0))
+                if not start <= record["from_line"] <= end:
+                    continue
             delta = len(encode(record)) + bool(truncated[key])
-            if key == "results":
+            if key in ("results", "related"):
                 next_bytes = truncated["excerpt_bytes"] + len(record["source"].encode())
                 delta += len(str(next_bytes)) - len(str(truncated["excerpt_bytes"]))
             if used + delta > bound:
                 break
             truncated[key].append(record)
             used += delta
-            if key == "results":
+            if key in ("results", "related"):
                 truncated["excerpt_bytes"] = next_bytes
+            if key == "results" and result.get("related"):
+                spans[record["path"]] = record["start_line"], record["end_line"]
     return encode(truncated)
+
+
+def printable_path(path):
+    return path if path.isprintable() else json.dumps(path, ensure_ascii=True)
+
+
+def printable_line(line):
+    return "".join(c if c.isprintable() or c == "\t" else repr(c)[1:-1] for c in line.rstrip("\r\n"))
 
 
 def main(argv=None):
@@ -81,6 +98,8 @@ def main(argv=None):
     parser.add_argument("--policy", type=Path, help="explicit versioned team scope policy")
     parser.add_argument("--cache", type=Path, help="opt in to an on-disk snapshot cache")
     if not files_mode:
+        parser.add_argument("--related", action="store_true",
+                            help="show exact local Python declarations referenced by displayed calls")
         parser.add_argument("--online", action="store_true",
                             help="send the query and bounded source excerpts to OpenRouter (opt in)")
         parser.add_argument("--online-timeout-ms", type=positive,
@@ -108,6 +127,8 @@ def main(argv=None):
                         max_files=caps["max_files"], max_read=caps["max_read_bytes"],
                         max_file=caps["max_file_bytes"], literal=args.literal, strong_only=args.strong_only,
                         kind=args.kind, policy=policy)
+        if not files_mode and args.related:
+            settings["related"] = True
         if not files_mode and args.online:
             settings["online"] = dict(key=os.environ.get("OPENROUTER_API_KEY", ""),
                                       timeout=(args.online_timeout_ms or 1200) / 1000)
@@ -153,22 +174,24 @@ def main(argv=None):
     elif files_mode:
         for item in result["files"]:
             path = item["path"]
-            print(path if path.isprintable() else json.dumps(path, ensure_ascii=True))
+            print(printable_path(path))
         if result["partial"] and not args.audit:
             print(f'Inventory incomplete: {result["skipped"]}', file=sys.stderr)
     else:
         for hit in result["results"]:
-            path = json.dumps(hit["path"], ensure_ascii=True) if not hit["path"].isprintable() else hit["path"]
+            path = printable_path(hit["path"])
             print(f'{path}:{hit["start_line"]}-{hit["end_line"]} '
                   f'[{", ".join(hit["matched_terms"])}]')
             for lineno, line in enumerate(source_lines(hit["source"]), hit["start_line"]):
-                line = line.rstrip("\r\n")
-                display = "".join(c if c.isprintable() or c == "\t" else repr(c)[1:-1] for c in line)
-                print(f"  {lineno:>5} {display}")
+                print(f"  {lineno:>5} {printable_line(line)}")
+        for link in result.get("related", ()):
+            path = printable_path(link["path"])
+            caller = printable_path(link["from_path"])
+            line = printable_line(link["source"])
+            print(f'{path}:{link["start_line"]} [Python import from {caller}:{link["from_line"]}]')
+            print(f'  {link["start_line"]:>5} {line}')
         for lead in result["reading_leads"]:
-            path = lead["path"]
-            if not path.isprintable():
-                path = json.dumps(path, ensure_ascii=True)
+            path = printable_path(lead["path"])
             print(f'{path}:{lead["start_line"]}-{lead["end_line"]} [match did not fit excerpt budget]')
         if not result["results"] and not result["reading_leads"]:
             print("No strong matches in the scanned files." if args.strong_only else "No matching excerpts.")

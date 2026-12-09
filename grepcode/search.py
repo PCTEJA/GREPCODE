@@ -468,7 +468,7 @@ def pack_excerpts(ranked, limit, budget, quoted, originals, exact, qualifies):
 
 def search(query, root, *, limit=5, budget=4000, max_files=3000,
            max_read=16_000_000, max_file=192_000, literal=False, kind="all", policy=None, snapshots=None,
-           strong_only=False, online=None):
+           strong_only=False, online=None, related=False):
     if online is not None and policy and not policy.online:
         raise ValueError("team policy does not permit online reranking")
     if online is not None and literal:
@@ -485,9 +485,12 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
                if weights and not quoted and not literal and len(weights) <= 100 else None)
     document_count = 0
     chunks = []
+    python_sources = {} if related else None
     for name, source, _ in scan_files(root, max_files=max_files, max_read=max_read,
                                       max_file=max_file, kind=kind, policy=policy,
                                       skipped=skipped, totals=totals):
+        if python_sources is not None and name.endswith(".py"):
+            python_sources[name] = source
         document_count += bool(source.strip())
         if java_exact:
             chunks.extend(java_definition_chunks(name, source, java_exact, tokenize))
@@ -518,6 +521,12 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
                   reading_leads=leads, **totals)
     if online is not None:
         apply_online(result, ranked, query, limit, budget, quoted, originals, exact, qualifies, online)
+    if related:
+        from .related import find_related
+
+        links = find_related(result["results"], python_sources, budget - result["excerpt_bytes"])
+        result["related"] = links
+        result["excerpt_bytes"] += sum(len(link["source"].encode()) for link in links)
     if strong_only:
         result["evidence_mode"] = "strong"
         result["status"] = ("partial" if totals["partial"] else "matches" if result["results"] else

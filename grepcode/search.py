@@ -288,12 +288,15 @@ def phrases(query):
     return [x.lower() for x in re.findall(r'"([^"\n]+)"', query)]
 
 
-def snippet(chunk, matched, budget, quoted=(), originals=(), exact=""):
-    if len(chunk.source.encode()) <= budget:
+def snippet(chunk, matched, budget, quoted=(), originals=(), exact="", *, compact=False):
+    if budget <= 0:
+        return None
+    if not compact and len(chunk.source.encode()) <= budget:
         return chunk.start, chunk.end, chunk.source
     lines = source_lines(chunk.source)
     sizes = [len(line.encode()) for line in lines]
     if quoted:
+        best = None
         for lo in range(len(lines)):
             size = 0
             for hi in range(lo, len(lines)):
@@ -302,8 +305,13 @@ def snippet(chunk, matched, budget, quoted=(), originals=(), exact=""):
                     break
                 value = "".join(lines[lo:hi + 1])
                 if all(phrase in value.lower() for phrase in quoted):
-                    return chunk.start + lo, chunk.start + hi, value
-        return None
+                    span = (chunk.start + lo, chunk.start + hi, value)
+                    if not compact:
+                        return span
+                    if best is None or size < best[0]:
+                        best = (size, span)
+                    break
+        return None if best is None else best[1]
     wanted = set(matched)
     direct = set(originals) & wanted
     line_hits = [set(tokens(line)) & wanted for line in lines]
@@ -331,6 +339,8 @@ def snippet(chunk, matched, budget, quoted=(), originals=(), exact=""):
     if best is None:
         return None
     _, lo, hi, size = best
+    if compact:
+        return chunk.start + lo, chunk.start + hi - 1, "".join(lines[lo:hi])
     # Keep the evidence anchors, then add nearby context on either side.
     left, right = lo, hi
     while True:
@@ -405,6 +415,56 @@ def inventory(root, *, max_files=3000, max_read=16_000_000,
     return dict(schema_version=1, files=files, **totals)
 
 
+def pack_excerpts(ranked, limit, budget, quoted, originals, exact, qualifies):
+    hits, used, seen = [], 0, set()
+    deferred = {}
+    lead_omitted = False
+    share = max(1, budget // limit)
+
+    def add_hit(position, score, chunk, matched, span):
+        nonlocal used
+        start, end, source = span
+        used += len(source.encode())
+        seen.add(chunk.path)
+        deferred.pop(chunk.path, None)
+        hits.append((position, dict(path=chunk.path, start_line=start, end_line=end,
+                                    symbol=chunk.symbol or None, score=round(score, 6),
+                                    matched_terms=matched, source=source)))
+
+    for position, (score, chunk, matched) in enumerate(ranked):
+        if chunk.path in seen or (qualifies is not None and not qualifies(chunk)):
+            continue
+        span = snippet(chunk, matched, min(budget - used, share), quoted, originals, exact)
+        if span:
+            add_hit(position, score, chunk, matched, span)
+            if len(hits) == limit:
+                break
+        elif chunk.path in deferred:
+            # A later excerpt in the same file can fit when its first one cannot.
+            options = deferred[chunk.path]
+            if len(options) < 3:
+                options.append((position, score, chunk, matched))
+        elif len(deferred) < limit:
+            deferred[chunk.path] = [(position, score, chunk, matched)]
+        else:
+            lead_omitted = True
+
+    # Only fill spare slots; don't evict excerpts that already fit.
+    for options in list(deferred.values()):
+        if len(hits) == limit or budget - used <= share:
+            break
+        for position, score, chunk, matched in options:
+            span = snippet(chunk, matched, budget - used, quoted, originals, exact, compact=True)
+            if span:
+                add_hit(position, score, chunk, matched, span)
+                break
+
+    leads = [dict(path=path, start_line=options[0][2].start, end_line=options[0][2].end,
+                  reason="excerpt_budget") for path, options in deferred.items()]
+    hits.sort(key=lambda item: item[0])
+    return [hit for _, hit in hits], used, leads, lead_omitted
+
+
 def search(query, root, *, limit=5, budget=4000, max_files=3000,
            max_read=16_000_000, max_file=192_000, literal=False, kind="all", policy=None, snapshots=None,
            strong_only=False):
@@ -446,35 +506,11 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
         document_count=document_count)
     qualifies = (evidence_gate(query, originals, quoted, ALIASES, literal=literal)
                  if strong_only else None)
-    hits, used, seen = [], 0, set()
-    leads = {}
-    lead_omitted = False
-    for score, chunk, matched in ranked:
-        if chunk.path in seen:
-            continue
-        if qualifies is not None and not qualifies(chunk):
-            continue
-        span = snippet(chunk, matched, min(budget - used, max(1, budget // limit)), quoted,
-                       originals=originals, exact=exact)
-        if not span:
-            if len(leads) < limit:
-                leads.setdefault(chunk.path, dict(path=chunk.path, start_line=chunk.start,
-                    end_line=chunk.end, reason="excerpt_budget"))
-            elif chunk.path not in leads:
-                lead_omitted = True
-            continue
-        start, end, source = span
-        used += len(source.encode())
-        seen.add(chunk.path)
-        leads.pop(chunk.path, None)
-        hits.append(dict(path=chunk.path, start_line=start, end_line=end,
-                         symbol=chunk.symbol or None, score=round(score, 6),
-                         matched_terms=matched, source=source))
-        if len(hits) == limit:
-            break
+    hits, used, leads, lead_omitted = pack_excerpts(
+        ranked, limit, budget, quoted, originals, exact, qualifies)
     result = dict(schema_version=1, engine="local-bm25" if literal else "local-hybrid",
                   excerpt_bytes=used, results=hits, evidence_truncated=bool(leads) or lead_omitted,
-                  reading_leads=list(leads.values()), **totals)
+                  reading_leads=leads, **totals)
     if strong_only:
         result["evidence_mode"] = "strong"
         result["status"] = ("partial" if totals["partial"] else "matches" if hits else

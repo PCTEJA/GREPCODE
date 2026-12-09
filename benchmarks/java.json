@@ -1,0 +1,84 @@
+{
+  "java-gson": {
+    "url": "https://github.com/google/gson",
+    "commit": "b222bd63834fe33649c621ecf25b8b1d1f9b0640",
+    "cases": [
+      [
+        "getAdapter",
+        "gson/src/main/java/com/google/gson/Gson.java",
+        "TypeAdapter<T> getAdapter(TypeToken<T> type)"
+      ],
+      [
+        "fromJsonTree",
+        "gson/src/main/java/com/google/gson/TypeAdapter.java",
+        "T fromJsonTree(JsonElement jsonTree)"
+      ],
+      [
+        "Where does the builder turn on serializing null fields?",
+        "gson/src/main/java/com/google/gson/GsonBuilder.java",
+        "GsonBuilder serializeNulls()"
+      ],
+      [
+        "Where does the streaming reader skip an entire JSON value?",
+        "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+        "void skipValue()"
+      ],
+      [
+        "Where does a JSON object deep-copy its member values?",
+        "gson/src/main/java/com/google/gson/JsonObject.java",
+        "JsonObject deepCopy()"
+      ],
+      [
+        "Where does the streaming reader consume the next value as a string?",
+        "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+        "String nextString()"
+      ],
+      [
+        "Where does Gson configure the JDBC connection pool?",
+        null,
+        null
+      ]
+    ]
+  },
+  "java-jsoup": {
+    "url": "https://github.com/jhy/jsoup",
+    "commit": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+    "cases": [
+      [
+        "parseBodyFragment",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "Document parseBodyFragment(String bodyHtml, String baseUri)"
+      ],
+      [
+        "Where does a node write its outer HTML to an Appendable?",
+        "src/main/java/org/jsoup/nodes/Node.java",
+        "T outerHtml(T appendable)"
+      ],
+      [
+        "Where does a parser read HTML from a Reader?",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "Document parseInput(Reader inputHtml"
+      ],
+      [
+        "Where does the character reader consume up to a delimiter character?",
+        "src/main/java/org/jsoup/parser/CharacterReader.java",
+        "String consumeTo(char c)"
+      ],
+      [
+        "Where does the selector return the first match across several roots?",
+        "src/main/java/org/jsoup/select/Selector.java",
+        "Element selectFirst(String cssQuery, Iterable<Element> roots)"
+      ],
+      [
+        "Where does the stream parser select its first matching element from an Evaluator?",
+        "src/main/java/org/jsoup/parser/StreamParser.java",
+        "Element selectFirst(Evaluator eval)"
+      ],
+      [
+        "Where does jsoup deserialize an Avro schema registry record?",
+        null,
+        null
+      ]
+    ]
+  }
+}

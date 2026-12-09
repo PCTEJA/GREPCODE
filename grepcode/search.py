@@ -57,6 +57,13 @@ C_FUNCTION = re.compile(
     r"(?:[A-Za-z_]\w*[ \t*]+){1,8}([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{"
 )
 RUST_DECL = re.compile(r"^\s*pub\([^)]{1,80}\)\s+(?:(?:async|unsafe|const)\s+)*(?:fn|struct|enum|trait|type)\s+(\w+)")
+JAVA_METHOD = re.compile(
+    r"^\s*(?!(?:return|throw|new|case|else|assert|yield)\b)"
+    r"(?:(?:public|protected|private|static|final|abstract|default|synchronized|native|strictfp)\s+"
+    r"|@[\w.]+\s+){0,12}"
+    r"(?:<[^;{}()=]{1,120}>\s+)?(?:@[\w.]+\s+){0,4}"
+    r"[\w.$]+(?:<[^;{}()=]{1,160}>)?(?:\s*\[\s*\])*\s+([\w$]+)\s*\("
+)
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9]*|[0-9]+")
 CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 
@@ -220,6 +227,22 @@ def split(path, source, tokenize=tokens):
                         frozenset(tokenize(path + " " + label)))
             if right == end:
                 break
+
+
+def java_definition_chunks(path, source, symbol, tokenize):
+    if not path.lower().endswith(".java") or symbol not in source.casefold():
+        return
+    lines = source_lines(source)
+    for idx, line in enumerate(lines):
+        if symbol not in line.casefold():
+            continue
+        method = JAVA_METHOD.match(line[:512])
+        if not method or method[1].casefold() != symbol:
+            continue
+        end = min(idx + 5, len(lines))
+        value = "".join(lines[idx:end])
+        yield Chunk(path, idx + 1, end, value, method[1], Counter(tokenize(value)),
+                    frozenset(tokenize(path + " " + method[1])))
 
 
 def rank(query, chunks, literal=False):
@@ -387,6 +410,8 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
            strong_only=False):
     totals, skipped = scan_state(), Counter()
     quoted = phrases(query)
+    exact = query.strip().casefold()
+    java_exact = exact if not literal and re.fullmatch(r"[A-Za-z_$][\w$]*", exact) else None
     tokenize = search_tokenizer()
     originals, weights = query_fields(query, tokenize, STOP, ALIASES)
     # A split identifier token is always a substring of the lowercased input.
@@ -399,6 +424,8 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
                                       max_file=max_file, kind=kind, policy=policy,
                                       skipped=skipped, totals=totals):
         document_count += bool(source.strip())
+        if java_exact:
+            chunks.extend(java_definition_chunks(name, source, java_exact, tokenize))
         if snapshots is None:
             if (pattern and source.isascii() and not
                     (pattern.search(name.lower()) or pattern.search(source.lower()))):
@@ -422,7 +449,6 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
     hits, used, seen = [], 0, set()
     leads = {}
     lead_omitted = False
-    exact = query.strip().casefold()
     for score, chunk, matched in ranked:
         if chunk.path in seen:
             continue

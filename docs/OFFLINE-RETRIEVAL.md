@@ -42,3 +42,17 @@ python benchmarks/transfer.py ../grepcode-v02 . /path/to/corpora
 - Try an abstention rule and better snippet selection before adding embeddings. Require better correct-span rates and fewer false positives without a meaningful drop in retrieval on answerable queries.
 - Try a retained-postings prototype only after measuring representative cold, warm, edit, memory and disk workloads. Keep the no-cache default and verify bytes again for returned excerpts.
 - Compare against literal search and actual provider-backed Jevgrep on approved public source with the provider/model pinned. Use operator-managed credentials only. Report source handling, correctness, latency, and agent tasks/cost separately. Until then, the defensible claim is **better offline ranking than the previous GREPCODE on these probes**.
+
+## Conservative search experiment
+
+`--strong-only` is opt-in. It trades recall for fewer misleading results and reports `no_strong_match` separately from an incomplete scan. Normal search remains the default.
+
+| Same candidate, same 28 labeled queries | Normal | Strong only |
+| --- | ---: | ---: |
+| No-answer queries that still returned hits | 12/12 | 3/12 |
+| Answerable queries with expected file in top five | 13/16 | 11/16 |
+| Answerable queries containing the expected marker line | 7/16 | 6/16 |
+
+The questions are single-author probes on ItsDangerous, jq, Gorilla Mux and ripgrep, not a representative holdout or a head-to-head against Jevgrep. Turn the flag off when discovery matters more than avoiding guesses. The rule checks the containing source chunk; review what the returned lines actually show. Line numbering now preserves physical newlines even when a source string contains a Unicode separator, with cache parity tested. Cache format changed; use a fresh path for older caches.
+
+Reproduce with `python benchmarks/transfer.py . . /path/to/corpora --precision`. See [questions](../benchmarks/precision.json) and [raw results](../benchmarks/precision-results.json).

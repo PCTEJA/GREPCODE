@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 292" role="img" aria-labelledby="title desc">
+  <title id="title">Median repeat-search latency</title>
+  <desc id="desc">Jevgrep checkout: 247.3 milliseconds uncached and 119.7 warm. Click checkout: 429.8 uncached and 153.2 warm. Lower is better.</desc>
+  <rect x="1" y="1" width="838" height="290" rx="22" fill="#101527" stroke="#34405f" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="34" y="48" fill="#f1f5ff" font-size="26" font-weight="700">Repeat searches, less waiting</text>
+    <text x="35" y="74" fill="#afbedb" font-size="14">Median CLI request time • one Linux host • lower is better</text>
+    <text x="35" y="140" fill="#f1f5ff" font-size="17" font-weight="700">Jevgrep</text>
+    <text x="35" y="214" fill="#f1f5ff" font-size="17" font-weight="700">Click</text>
+    <g fill="#8491be">
+      <rect x="154" y="109" width="257" height="16" rx="5"/>
+      <rect x="154" y="183" width="447" height="16" rx="5"/>
+      <circle cx="37" cy="260" r="5"/>
+    </g>
+    <g fill="#78e4be">
+      <rect x="154" y="136" width="124" height="16" rx="5"/>
+      <rect x="154" y="210" width="159" height="16" rx="5"/>
+      <circle cx="145" cy="260" r="5"/>
+    </g>
+    <g fill="#e1e9ff" font-size="15" font-weight="600">
+      <text x="423" y="122">247.3 ms</text>
+      <text x="290" y="150">119.7 ms</text>
+      <text x="613" y="196">429.8 ms</text>
+      <text x="325" y="224">153.2 ms</text>
+    </g>
+    <g fill="#afbedb" font-size="14">
+      <text x="49" y="265">Uncached</text>
+      <text x="157" y="265">Warm cache</text>
+      <text x="594" y="265">54 paired CLI runs</text>
+    </g>
+  </g>
+</svg>

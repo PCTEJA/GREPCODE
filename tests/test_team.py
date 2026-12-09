@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -49,7 +50,7 @@ class TeamTests(unittest.TestCase):
         self.parse("--cache", self.db)
         self.path.unlink()
         self.assertEqual(self.parse("--cache", self.db)["results"], [])
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             self.assertEqual(db.execute("SELECT count(*) FROM cached").fetchone()[0], 0)
 
     def test_scope_deny_precedes_allow_and_cli_cannot_raise_limits(self):

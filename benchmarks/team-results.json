@@ -1,0 +1,855 @@
+{
+  "python": "3.12.16",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "repositories": {
+    "jevgrep": {
+      "commit": "52a499c628ca64a159f7b6166c52fcfa51e9e1ec",
+      "cold_ms": 265.155,
+      "cache_bytes": 1830912,
+      "pairs": 30,
+      "top1": 2,
+      "top5": 9,
+      "query_count": 10,
+      "uncached": {
+        "p50_ms": 247.3,
+        "p95_ms": 325.2
+      },
+      "warm": {
+        "p50_ms": 119.7,
+        "p95_ms": 174.5
+      },
+      "observations": [
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "expected": "packages/core/src/evaluator.ts",
+          "paths": [
+            "evals/implementation/swebench/installed.py",
+            "packages/core/test-node/provider-protocol.mjs",
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/test_installed.py",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 3,
+          "uncached_ms": 255.527,
+          "warm_ms": 154.194,
+          "evidence_sha256": "b81a7b13be8ebaf3a0e0c9a43318311b2f3eb4b009d8372270fc1fc503e3ffa9"
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "expected": "packages/core/src/cache.ts",
+          "paths": [
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/installed.py",
+            "packages/core/src/filesystem.ts",
+            "packages/core/src/source.ts",
+            "packages/core/test/cache.test.ts"
+          ],
+          "rank": null,
+          "uncached_ms": 262.638,
+          "warm_ms": 118.853,
+          "evidence_sha256": "7943f2df5ef5c06735d07c837e6ab32af14963381f6745046c717ec54a41d3ba"
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "expected": "packages/core/src/providers.ts",
+          "paths": [
+            "apps/cli/src/auth.ts",
+            "apps/cli/src/args.ts",
+            "apps/cli/src/index.ts",
+            "apps/cli/test/auth.test.ts",
+            "packages/core/src/providers.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 271.151,
+          "warm_ms": 137.474,
+          "evidence_sha256": "722de234feaaef5e8c2a7d93c0d5b6458a3c81b63f3c6e7705cc35584fbc79fd"
+        },
+        {
+          "query": "Which module inventories eligible files?",
+          "expected": "packages/core/src/inventory.ts",
+          "paths": [
+            "apps/cli/test/render.test.ts",
+            "apps/cli/test/commands.test.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/inventory.ts",
+            "evals/implementation/swebench/test_installed.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 255.406,
+          "warm_ms": 124.257,
+          "evidence_sha256": "0070910a36af5de0fbd70d9853d9192ea81dce97070518532701b233f58af66c"
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "expected": "packages/core/src/file-types.ts",
+          "paths": [
+            "test/retrieval.test.ts",
+            "test/parser/source.test.ts",
+            "packages/core/src/retrieve.ts",
+            "apps/cli/src/args.ts",
+            "packages/core/src/file-types.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 246.214,
+          "warm_ms": 108.263,
+          "evidence_sha256": "8ce27b403ce31fd7c7ce4e7792adab444e7a9b2e8f23d1495a1fec893c91e571"
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "expected": "packages/core/src/retrieve.ts",
+          "paths": [
+            "packages/core/src/retrieve.ts",
+            "test/discovery.test.ts",
+            "packages/core/src/requests.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/index.ts"
+          ],
+          "rank": 1,
+          "uncached_ms": 244.866,
+          "warm_ms": 112.536,
+          "evidence_sha256": "02200eebd68996e1d0748772ce38475bb2f6661bb11255756bb82779d86c8775"
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "expected": "packages/core/src/parser.ts",
+          "paths": [
+            "test/parser/worker.test.ts",
+            "packages/core/src/parser.ts",
+            "packages/core/src/parser-worker.mjs",
+            "test/parser/tree-sitter.bench.mjs",
+            "test/release.test.mjs"
+          ],
+          "rank": 2,
+          "uncached_ms": 235.002,
+          "warm_ms": 144.438,
+          "evidence_sha256": "82f47233dccd590901a99aec95de320ca00477996e66af5f7b02c396d9a1bf11"
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "expected": "packages/core/src/rate-budget.ts",
+          "paths": [
+            "packages/core/src/rate-budget.ts",
+            "packages/core/src/evaluator.ts",
+            "packages/core/test/rate-budget.test.ts",
+            "scripts/check-file-size.mjs",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 1,
+          "uncached_ms": 240.233,
+          "warm_ms": 112.764,
+          "evidence_sha256": "d154607d3c39a3f2e6b94397ffe046a33c053eab1d396312952041b98893bd12"
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "expected": "packages/core/src/filesystem.ts",
+          "paths": [
+            "scripts/check-file-size.mjs",
+            "packages/core/test/inventory-list.test.ts",
+            "packages/core/src/retrieve.ts",
+            "packages/core/src/inventory.ts",
+            "packages/core/src/filesystem.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 248.014,
+          "warm_ms": 115.708,
+          "evidence_sha256": "769873c5fcd91a691fe0821aec31a6cba0d380a1c7d98c37e66e76c6cb17e666"
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "expected": "packages/core/src/source.ts",
+          "paths": [
+            "test/parser/source.test.ts",
+            "test/parser/worker.test.ts",
+            "evals/implementation/swebench/source-method-windows-spike.ts",
+            "packages/core/src/source.ts",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 4,
+          "uncached_ms": 246.737,
+          "warm_ms": 118.096,
+          "evidence_sha256": "6a774270fecc7805d6761015b2d57a83a7b5a1e5807cf5821d343396f1c7cbe6"
+        },
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "expected": "packages/core/src/evaluator.ts",
+          "paths": [
+            "evals/implementation/swebench/installed.py",
+            "packages/core/test-node/provider-protocol.mjs",
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/test_installed.py",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 3,
+          "uncached_ms": 236.912,
+          "warm_ms": 120.329,
+          "evidence_sha256": "b81a7b13be8ebaf3a0e0c9a43318311b2f3eb4b009d8372270fc1fc503e3ffa9"
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "expected": "packages/core/src/cache.ts",
+          "paths": [
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/installed.py",
+            "packages/core/src/filesystem.ts",
+            "packages/core/src/source.ts",
+            "packages/core/test/cache.test.ts"
+          ],
+          "rank": null,
+          "uncached_ms": 252.841,
+          "warm_ms": 174.614,
+          "evidence_sha256": "7943f2df5ef5c06735d07c837e6ab32af14963381f6745046c717ec54a41d3ba"
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "expected": "packages/core/src/providers.ts",
+          "paths": [
+            "apps/cli/src/auth.ts",
+            "apps/cli/src/args.ts",
+            "apps/cli/src/index.ts",
+            "apps/cli/test/auth.test.ts",
+            "packages/core/src/providers.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 243.515,
+          "warm_ms": 116.622,
+          "evidence_sha256": "722de234feaaef5e8c2a7d93c0d5b6458a3c81b63f3c6e7705cc35584fbc79fd"
+        },
+        {
+          "query": "Which module inventories eligible files?",
+          "expected": "packages/core/src/inventory.ts",
+          "paths": [
+            "apps/cli/test/render.test.ts",
+            "apps/cli/test/commands.test.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/inventory.ts",
+            "evals/implementation/swebench/test_installed.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 244.428,
+          "warm_ms": 108.166,
+          "evidence_sha256": "0070910a36af5de0fbd70d9853d9192ea81dce97070518532701b233f58af66c"
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "expected": "packages/core/src/file-types.ts",
+          "paths": [
+            "test/retrieval.test.ts",
+            "test/parser/source.test.ts",
+            "packages/core/src/retrieve.ts",
+            "apps/cli/src/args.ts",
+            "packages/core/src/file-types.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 238.069,
+          "warm_ms": 111.056,
+          "evidence_sha256": "8ce27b403ce31fd7c7ce4e7792adab444e7a9b2e8f23d1495a1fec893c91e571"
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "expected": "packages/core/src/retrieve.ts",
+          "paths": [
+            "packages/core/src/retrieve.ts",
+            "test/discovery.test.ts",
+            "packages/core/src/requests.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/index.ts"
+          ],
+          "rank": 1,
+          "uncached_ms": 240.745,
+          "warm_ms": 114.151,
+          "evidence_sha256": "02200eebd68996e1d0748772ce38475bb2f6661bb11255756bb82779d86c8775"
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "expected": "packages/core/src/parser.ts",
+          "paths": [
+            "test/parser/worker.test.ts",
+            "packages/core/src/parser.ts",
+            "packages/core/src/parser-worker.mjs",
+            "test/parser/tree-sitter.bench.mjs",
+            "test/release.test.mjs"
+          ],
+          "rank": 2,
+          "uncached_ms": 237.068,
+          "warm_ms": 112.838,
+          "evidence_sha256": "82f47233dccd590901a99aec95de320ca00477996e66af5f7b02c396d9a1bf11"
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "expected": "packages/core/src/rate-budget.ts",
+          "paths": [
+            "packages/core/src/rate-budget.ts",
+            "packages/core/src/evaluator.ts",
+            "packages/core/test/rate-budget.test.ts",
+            "scripts/check-file-size.mjs",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 1,
+          "uncached_ms": 266.892,
+          "warm_ms": 126.314,
+          "evidence_sha256": "d154607d3c39a3f2e6b94397ffe046a33c053eab1d396312952041b98893bd12"
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "expected": "packages/core/src/filesystem.ts",
+          "paths": [
+            "scripts/check-file-size.mjs",
+            "packages/core/test/inventory-list.test.ts",
+            "packages/core/src/retrieve.ts",
+            "packages/core/src/inventory.ts",
+            "packages/core/src/filesystem.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 247.54,
+          "warm_ms": 122.107,
+          "evidence_sha256": "769873c5fcd91a691fe0821aec31a6cba0d380a1c7d98c37e66e76c6cb17e666"
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "expected": "packages/core/src/source.ts",
+          "paths": [
+            "test/parser/source.test.ts",
+            "test/parser/worker.test.ts",
+            "evals/implementation/swebench/source-method-windows-spike.ts",
+            "packages/core/src/source.ts",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 4,
+          "uncached_ms": 325.24,
+          "warm_ms": 172.077,
+          "evidence_sha256": "6a774270fecc7805d6761015b2d57a83a7b5a1e5807cf5821d343396f1c7cbe6"
+        },
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "expected": "packages/core/src/evaluator.ts",
+          "paths": [
+            "evals/implementation/swebench/installed.py",
+            "packages/core/test-node/provider-protocol.mjs",
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/test_installed.py",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 3,
+          "uncached_ms": 308.148,
+          "warm_ms": 134.105,
+          "evidence_sha256": "b81a7b13be8ebaf3a0e0c9a43318311b2f3eb4b009d8372270fc1fc503e3ffa9"
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "expected": "packages/core/src/cache.ts",
+          "paths": [
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/installed.py",
+            "packages/core/src/filesystem.ts",
+            "packages/core/src/source.ts",
+            "packages/core/test/cache.test.ts"
+          ],
+          "rank": null,
+          "uncached_ms": 264.821,
+          "warm_ms": 123.261,
+          "evidence_sha256": "7943f2df5ef5c06735d07c837e6ab32af14963381f6745046c717ec54a41d3ba"
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "expected": "packages/core/src/providers.ts",
+          "paths": [
+            "apps/cli/src/auth.ts",
+            "apps/cli/src/args.ts",
+            "apps/cli/src/index.ts",
+            "apps/cli/test/auth.test.ts",
+            "packages/core/src/providers.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 275.031,
+          "warm_ms": 155.504,
+          "evidence_sha256": "722de234feaaef5e8c2a7d93c0d5b6458a3c81b63f3c6e7705cc35584fbc79fd"
+        },
+        {
+          "query": "Which module inventories eligible files?",
+          "expected": "packages/core/src/inventory.ts",
+          "paths": [
+            "apps/cli/test/render.test.ts",
+            "apps/cli/test/commands.test.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/inventory.ts",
+            "evals/implementation/swebench/test_installed.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 309.567,
+          "warm_ms": 117.262,
+          "evidence_sha256": "0070910a36af5de0fbd70d9853d9192ea81dce97070518532701b233f58af66c"
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "expected": "packages/core/src/file-types.ts",
+          "paths": [
+            "test/retrieval.test.ts",
+            "test/parser/source.test.ts",
+            "packages/core/src/retrieve.ts",
+            "apps/cli/src/args.ts",
+            "packages/core/src/file-types.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 247.099,
+          "warm_ms": 119.003,
+          "evidence_sha256": "8ce27b403ce31fd7c7ce4e7792adab444e7a9b2e8f23d1495a1fec893c91e571"
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "expected": "packages/core/src/retrieve.ts",
+          "paths": [
+            "packages/core/src/retrieve.ts",
+            "test/discovery.test.ts",
+            "packages/core/src/requests.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/index.ts"
+          ],
+          "rank": 1,
+          "uncached_ms": 245.552,
+          "warm_ms": 128.104,
+          "evidence_sha256": "02200eebd68996e1d0748772ce38475bb2f6661bb11255756bb82779d86c8775"
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "expected": "packages/core/src/parser.ts",
+          "paths": [
+            "test/parser/worker.test.ts",
+            "packages/core/src/parser.ts",
+            "packages/core/src/parser-worker.mjs",
+            "test/parser/tree-sitter.bench.mjs",
+            "test/release.test.mjs"
+          ],
+          "rank": 2,
+          "uncached_ms": 244.372,
+          "warm_ms": 114.593,
+          "evidence_sha256": "82f47233dccd590901a99aec95de320ca00477996e66af5f7b02c396d9a1bf11"
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "expected": "packages/core/src/rate-budget.ts",
+          "paths": [
+            "packages/core/src/rate-budget.ts",
+            "packages/core/src/evaluator.ts",
+            "packages/core/test/rate-budget.test.ts",
+            "scripts/check-file-size.mjs",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 1,
+          "uncached_ms": 258.532,
+          "warm_ms": 174.512,
+          "evidence_sha256": "d154607d3c39a3f2e6b94397ffe046a33c053eab1d396312952041b98893bd12"
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "expected": "packages/core/src/filesystem.ts",
+          "paths": [
+            "scripts/check-file-size.mjs",
+            "packages/core/test/inventory-list.test.ts",
+            "packages/core/src/retrieve.ts",
+            "packages/core/src/inventory.ts",
+            "packages/core/src/filesystem.ts"
+          ],
+          "rank": 5,
+          "uncached_ms": 330.734,
+          "warm_ms": 136.924,
+          "evidence_sha256": "769873c5fcd91a691fe0821aec31a6cba0d380a1c7d98c37e66e76c6cb17e666"
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "expected": "packages/core/src/source.ts",
+          "paths": [
+            "test/parser/source.test.ts",
+            "test/parser/worker.test.ts",
+            "evals/implementation/swebench/source-method-windows-spike.ts",
+            "packages/core/src/source.ts",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "rank": 4,
+          "uncached_ms": 242.964,
+          "warm_ms": 118.574,
+          "evidence_sha256": "6a774270fecc7805d6761015b2d57a83a7b5a1e5807cf5821d343396f1c7cbe6"
+        }
+      ]
+    },
+    "click": {
+      "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "cold_ms": 412.068,
+      "cache_bytes": 2162688,
+      "pairs": 24,
+      "top1": 3,
+      "top5": 8,
+      "query_count": 8,
+      "uncached": {
+        "p50_ms": 429.8,
+        "p95_ms": 571.7
+      },
+      "warm": {
+        "p50_ms": 153.2,
+        "p95_ms": 186.6
+      },
+      "observations": [
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "expected": "src/click/_compat.py",
+          "paths": [
+            "tests/test_compat.py",
+            "src/click/_compat.py",
+            "tests/test_formatting.py",
+            "src/click/termui.py",
+            "tests/test_utils/test_style.py"
+          ],
+          "rank": 2,
+          "uncached_ms": 388.973,
+          "warm_ms": 178.941,
+          "evidence_sha256": "9f30afb2501d9e11d606497d42ee7bb2ffbf2ec34c6698c189bce6ca87fb1ddc"
+        },
+        {
+          "query": "Where does the library paginate terminal output?",
+          "expected": "src/click/_termui_impl.py",
+          "paths": [
+            "tests/test_testing.py",
+            "src/click/termui.py",
+            "src/click/utils.py",
+            "src/click/_termui_impl.py",
+            "src/click/core.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 407.595,
+          "warm_ms": 165.435,
+          "evidence_sha256": "e409ebbb0b10960b0e7a8b072e2c3ca07f4ebd6209e40084ee82e8ccd5fbeefd"
+        },
+        {
+          "query": "Where are argument tokens parsed into options?",
+          "expected": "src/click/parser.py",
+          "paths": [
+            "tests/test_options.py",
+            "src/click/core.py",
+            "src/click/shell_completion.py",
+            "src/click/parser.py",
+            "src/click/_termui_impl.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 397.267,
+          "warm_ms": 161.448,
+          "evidence_sha256": "ae2d16e7b12958b90d49d6e03f84f61fbba054e5d70fed571e32f5fdee1bd159"
+        },
+        {
+          "query": "Where are values converted into typed command line parameters?",
+          "expected": "src/click/types.py",
+          "paths": [
+            "src/click/types.py",
+            "src/click/decorators.py",
+            "examples/repo/repo.py",
+            "tests/test_formatting.py",
+            "src/click/core.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 368.254,
+          "warm_ms": 126.426,
+          "evidence_sha256": "e8159f6a61af345da71d6b19760daa58ee3594fb8899cfd4231efb6309660211"
+        },
+        {
+          "query": "Where are options and arguments registered by decorators?",
+          "expected": "src/click/decorators.py",
+          "paths": [
+            "src/click/decorators.py",
+            "src/click/shell_completion.py",
+            "tests/test_options.py",
+            "src/click/core.py",
+            "tests/test_arguments.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 387.009,
+          "warm_ms": 119.85,
+          "evidence_sha256": "961f6a314ad0e2b391559ee7a7fccf07d7b8d51dfc9da00ecb4520365e4255ae"
+        },
+        {
+          "query": "Where is a command tested with simulated terminal input?",
+          "expected": "src/click/testing.py",
+          "paths": [
+            "src/click/termui.py",
+            "tests/test_testing.py",
+            "src/click/core.py",
+            "src/click/testing.py",
+            "tests/test_termui.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 513.325,
+          "warm_ms": 122.194,
+          "evidence_sha256": "ccf72d291db45cf7b9454caac936f98f96fad134e13bb7906b478ebbf7493cc0"
+        },
+        {
+          "query": "Where are error messages for a missing parameter formatted?",
+          "expected": "src/click/exceptions.py",
+          "paths": [
+            "src/click/exceptions.py",
+            "src/click/__init__.py",
+            "tests/test_formatting.py",
+            "tests/test_options.py",
+            "src/click/core.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 416.383,
+          "warm_ms": 170.811,
+          "evidence_sha256": "1dfd4419661657ff44adb652d8c7cd9880ff8ef482d2a51b00c4d874c50d7112"
+        },
+        {
+          "query": "Where does the main command catch abort and exit?",
+          "expected": "src/click/core.py",
+          "paths": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_commands.py",
+            "src/click/testing.py",
+            "tests/test_context.py",
+            "src/click/core.py"
+          ],
+          "rank": 5,
+          "uncached_ms": 384.84,
+          "warm_ms": 139.79,
+          "evidence_sha256": "bad4740bbd411b32eb7c36eb05953223ace19961da18886668536fef19185add"
+        },
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "expected": "src/click/_compat.py",
+          "paths": [
+            "tests/test_compat.py",
+            "src/click/_compat.py",
+            "tests/test_formatting.py",
+            "src/click/termui.py",
+            "tests/test_utils/test_style.py"
+          ],
+          "rank": 2,
+          "uncached_ms": 491.661,
+          "warm_ms": 146.382,
+          "evidence_sha256": "9f30afb2501d9e11d606497d42ee7bb2ffbf2ec34c6698c189bce6ca87fb1ddc"
+        },
+        {
+          "query": "Where does the library paginate terminal output?",
+          "expected": "src/click/_termui_impl.py",
+          "paths": [
+            "tests/test_testing.py",
+            "src/click/termui.py",
+            "src/click/utils.py",
+            "src/click/_termui_impl.py",
+            "src/click/core.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 496.826,
+          "warm_ms": 172.399,
+          "evidence_sha256": "e409ebbb0b10960b0e7a8b072e2c3ca07f4ebd6209e40084ee82e8ccd5fbeefd"
+        },
+        {
+          "query": "Where are argument tokens parsed into options?",
+          "expected": "src/click/parser.py",
+          "paths": [
+            "tests/test_options.py",
+            "src/click/core.py",
+            "src/click/shell_completion.py",
+            "src/click/parser.py",
+            "src/click/_termui_impl.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 400.203,
+          "warm_ms": 132.595,
+          "evidence_sha256": "ae2d16e7b12958b90d49d6e03f84f61fbba054e5d70fed571e32f5fdee1bd159"
+        },
+        {
+          "query": "Where are values converted into typed command line parameters?",
+          "expected": "src/click/types.py",
+          "paths": [
+            "src/click/types.py",
+            "src/click/decorators.py",
+            "examples/repo/repo.py",
+            "tests/test_formatting.py",
+            "src/click/core.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 493.49,
+          "warm_ms": 153.272,
+          "evidence_sha256": "e8159f6a61af345da71d6b19760daa58ee3594fb8899cfd4231efb6309660211"
+        },
+        {
+          "query": "Where are options and arguments registered by decorators?",
+          "expected": "src/click/decorators.py",
+          "paths": [
+            "src/click/decorators.py",
+            "src/click/shell_completion.py",
+            "tests/test_options.py",
+            "src/click/core.py",
+            "tests/test_arguments.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 383.768,
+          "warm_ms": 123.13,
+          "evidence_sha256": "961f6a314ad0e2b391559ee7a7fccf07d7b8d51dfc9da00ecb4520365e4255ae"
+        },
+        {
+          "query": "Where is a command tested with simulated terminal input?",
+          "expected": "src/click/testing.py",
+          "paths": [
+            "src/click/termui.py",
+            "tests/test_testing.py",
+            "src/click/core.py",
+            "src/click/testing.py",
+            "tests/test_termui.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 473.478,
+          "warm_ms": 161.805,
+          "evidence_sha256": "ccf72d291db45cf7b9454caac936f98f96fad134e13bb7906b478ebbf7493cc0"
+        },
+        {
+          "query": "Where are error messages for a missing parameter formatted?",
+          "expected": "src/click/exceptions.py",
+          "paths": [
+            "src/click/exceptions.py",
+            "src/click/__init__.py",
+            "tests/test_formatting.py",
+            "tests/test_options.py",
+            "src/click/core.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 376.709,
+          "warm_ms": 120.061,
+          "evidence_sha256": "1dfd4419661657ff44adb652d8c7cd9880ff8ef482d2a51b00c4d874c50d7112"
+        },
+        {
+          "query": "Where does the main command catch abort and exit?",
+          "expected": "src/click/core.py",
+          "paths": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_commands.py",
+            "src/click/testing.py",
+            "tests/test_context.py",
+            "src/click/core.py"
+          ],
+          "rank": 5,
+          "uncached_ms": 571.682,
+          "warm_ms": 153.16,
+          "evidence_sha256": "bad4740bbd411b32eb7c36eb05953223ace19961da18886668536fef19185add"
+        },
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "expected": "src/click/_compat.py",
+          "paths": [
+            "tests/test_compat.py",
+            "src/click/_compat.py",
+            "tests/test_formatting.py",
+            "src/click/termui.py",
+            "tests/test_utils/test_style.py"
+          ],
+          "rank": 2,
+          "uncached_ms": 428.978,
+          "warm_ms": 138.971,
+          "evidence_sha256": "9f30afb2501d9e11d606497d42ee7bb2ffbf2ec34c6698c189bce6ca87fb1ddc"
+        },
+        {
+          "query": "Where does the library paginate terminal output?",
+          "expected": "src/click/_termui_impl.py",
+          "paths": [
+            "tests/test_testing.py",
+            "src/click/termui.py",
+            "src/click/utils.py",
+            "src/click/_termui_impl.py",
+            "src/click/core.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 406.943,
+          "warm_ms": 155.659,
+          "evidence_sha256": "e409ebbb0b10960b0e7a8b072e2c3ca07f4ebd6209e40084ee82e8ccd5fbeefd"
+        },
+        {
+          "query": "Where are argument tokens parsed into options?",
+          "expected": "src/click/parser.py",
+          "paths": [
+            "tests/test_options.py",
+            "src/click/core.py",
+            "src/click/shell_completion.py",
+            "src/click/parser.py",
+            "src/click/_termui_impl.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 635.43,
+          "warm_ms": 171.403,
+          "evidence_sha256": "ae2d16e7b12958b90d49d6e03f84f61fbba054e5d70fed571e32f5fdee1bd159"
+        },
+        {
+          "query": "Where are values converted into typed command line parameters?",
+          "expected": "src/click/types.py",
+          "paths": [
+            "src/click/types.py",
+            "src/click/decorators.py",
+            "examples/repo/repo.py",
+            "tests/test_formatting.py",
+            "src/click/core.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 471.82,
+          "warm_ms": 140.697,
+          "evidence_sha256": "e8159f6a61af345da71d6b19760daa58ee3594fb8899cfd4231efb6309660211"
+        },
+        {
+          "query": "Where are options and arguments registered by decorators?",
+          "expected": "src/click/decorators.py",
+          "paths": [
+            "src/click/decorators.py",
+            "src/click/shell_completion.py",
+            "tests/test_options.py",
+            "src/click/core.py",
+            "tests/test_arguments.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 430.577,
+          "warm_ms": 186.635,
+          "evidence_sha256": "961f6a314ad0e2b391559ee7a7fccf07d7b8d51dfc9da00ecb4520365e4255ae"
+        },
+        {
+          "query": "Where is a command tested with simulated terminal input?",
+          "expected": "src/click/testing.py",
+          "paths": [
+            "src/click/termui.py",
+            "tests/test_testing.py",
+            "src/click/core.py",
+            "src/click/testing.py",
+            "tests/test_termui.py"
+          ],
+          "rank": 4,
+          "uncached_ms": 493.407,
+          "warm_ms": 157.343,
+          "evidence_sha256": "ccf72d291db45cf7b9454caac936f98f96fad134e13bb7906b478ebbf7493cc0"
+        },
+        {
+          "query": "Where are error messages for a missing parameter formatted?",
+          "expected": "src/click/exceptions.py",
+          "paths": [
+            "src/click/exceptions.py",
+            "src/click/__init__.py",
+            "tests/test_formatting.py",
+            "tests/test_options.py",
+            "src/click/core.py"
+          ],
+          "rank": 1,
+          "uncached_ms": 508.992,
+          "warm_ms": 273.398,
+          "evidence_sha256": "1dfd4419661657ff44adb652d8c7cd9880ff8ef482d2a51b00c4d874c50d7112"
+        },
+        {
+          "query": "Where does the main command catch abort and exit?",
+          "expected": "src/click/core.py",
+          "paths": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_commands.py",
+            "src/click/testing.py",
+            "tests/test_context.py",
+            "src/click/core.py"
+          ],
+          "rank": 5,
+          "uncached_ms": 481.969,
+          "warm_ms": 139.09,
+          "evidence_sha256": "bad4740bbd411b32eb7c36eb05953223ace19961da18886668536fef19185add"
+        }
+      ]
+    }
+  }
+}

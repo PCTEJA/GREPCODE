@@ -1,0 +1,12 @@
+[
+  ["Where are provider request retries and backoff handled?", "packages/core/src/evaluator.ts"],
+  ["Where are duplicate model judgments cached?", "packages/core/src/cache.ts"],
+  ["Where does the CLI choose the endpoint for a selected provider?", "packages/core/src/providers.ts"],
+  ["Which module inventories eligible files?", "packages/core/src/inventory.ts"],
+  ["Where are file type categories classified by extension or shebang?", "packages/core/src/file-types.ts"],
+  ["Where does retrieval prune weak navigation branches?", "packages/core/src/retrieve.ts"],
+  ["Where is the parser worker started and cancelled?", "packages/core/src/parser.ts"],
+  ["Where are request tokens estimated for a rate budget?", "packages/core/src/rate-budget.ts"],
+  ["Where do file reads check symlinks and protected paths?", "packages/core/src/filesystem.ts"],
+  ["Where are source units split into bounded chunks?", "packages/core/src/source.ts"]
+]

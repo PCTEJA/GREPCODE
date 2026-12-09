@@ -1,0 +1,299 @@
+{
+  "commit": "52a499c628ca64a159f7b6166c52fcfa51e9e1ec",
+  "benchmark": {
+    "lexical": {
+      "hit_at_1": 2,
+      "hit_at_5": 7,
+      "median_ms": 328.4,
+      "queries": [
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "expected": "packages/core/src/evaluator.ts",
+          "rank": 2,
+          "paths": [
+            "evals/implementation/swebench/installed.py",
+            "packages/core/src/evaluator.ts",
+            "packages/core/test-node/provider-protocol.mjs",
+            "test/retrieval-freshness.test.ts",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "elapsed_ms": 416.0,
+          "excerpt_bytes": 3840
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "expected": "packages/core/src/cache.ts",
+          "rank": null,
+          "paths": [
+            "evals/implementation/swebench/installed.py",
+            "packages/core/src/evaluator.ts",
+            "packages/core/src/filesystem.ts",
+            "packages/core/src/source.ts",
+            "scripts/validate-release.mjs"
+          ],
+          "elapsed_ms": 355.8,
+          "excerpt_bytes": 3642
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "expected": "packages/core/src/providers.ts",
+          "rank": 5,
+          "paths": [
+            "apps/cli/src/auth.ts",
+            "apps/cli/src/args.ts",
+            "apps/cli/src/index.ts",
+            "apps/cli/test/auth.test.ts",
+            "packages/core/src/providers.ts"
+          ],
+          "elapsed_ms": 348.7,
+          "excerpt_bytes": 3284
+        },
+        {
+          "query": "Which module inventories eligible files?",
+          "expected": "packages/core/src/inventory.ts",
+          "rank": 4,
+          "paths": [
+            "apps/cli/test/render.test.ts",
+            "apps/cli/test/commands.test.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/inventory.ts",
+            "evals/implementation/swebench/test_installed.py"
+          ],
+          "elapsed_ms": 328.9,
+          "excerpt_bytes": 3053
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "expected": "packages/core/src/file-types.ts",
+          "rank": null,
+          "paths": [
+            "test/retrieval.test.ts",
+            "test/parser/source.test.ts",
+            "packages/core/src/retrieve.ts",
+            "apps/cli/src/args.ts",
+            "packages/core/src/filesystem.ts"
+          ],
+          "elapsed_ms": 321.0,
+          "excerpt_bytes": 3286
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "expected": "packages/core/src/retrieve.ts",
+          "rank": 1,
+          "paths": [
+            "packages/core/src/retrieve.ts",
+            "test/discovery.test.ts",
+            "packages/core/src/requests.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/index.ts"
+          ],
+          "elapsed_ms": 312.8,
+          "excerpt_bytes": 2162
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "expected": "packages/core/src/parser.ts",
+          "rank": 1,
+          "paths": [
+            "packages/core/src/parser.ts",
+            "test/parser/worker.test.ts",
+            "test/release.test.mjs",
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/installed.py"
+          ],
+          "elapsed_ms": 327.8,
+          "excerpt_bytes": 3855
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "expected": "packages/core/src/rate-budget.ts",
+          "rank": 3,
+          "paths": [
+            "packages/core/src/evaluator.ts",
+            "packages/core/test/rate-budget.test.ts",
+            "packages/core/src/rate-budget.ts",
+            "scripts/check-file-size.mjs",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "elapsed_ms": 319.3,
+          "excerpt_bytes": 3864
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "expected": "packages/core/src/filesystem.ts",
+          "rank": 4,
+          "paths": [
+            "packages/core/test/inventory-list.test.ts",
+            "scripts/check-file-size.mjs",
+            "packages/core/src/retrieve.ts",
+            "packages/core/src/filesystem.ts",
+            "packages/core/src/inventory.ts"
+          ],
+          "elapsed_ms": 311.2,
+          "excerpt_bytes": 2946
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "expected": "packages/core/src/source.ts",
+          "rank": null,
+          "paths": [
+            "test/parser/source.test.ts",
+            "test/parser/worker.test.ts",
+            "evals/implementation/swebench/source-method-windows-spike.ts",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts",
+            "test/discovery.test.ts"
+          ],
+          "elapsed_ms": 371.3,
+          "excerpt_bytes": 3852
+        }
+      ]
+    },
+    "hybrid": {
+      "hit_at_1": 2,
+      "hit_at_5": 9,
+      "median_ms": 325.2,
+      "queries": [
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "expected": "packages/core/src/evaluator.ts",
+          "rank": 3,
+          "paths": [
+            "evals/implementation/swebench/installed.py",
+            "packages/core/test-node/provider-protocol.mjs",
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/test_installed.py",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "elapsed_ms": 336.5,
+          "excerpt_bytes": 3679
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "expected": "packages/core/src/cache.ts",
+          "rank": null,
+          "paths": [
+            "packages/core/src/evaluator.ts",
+            "evals/implementation/swebench/installed.py",
+            "packages/core/src/filesystem.ts",
+            "packages/core/src/source.ts",
+            "packages/core/test/cache.test.ts"
+          ],
+          "elapsed_ms": 315.5,
+          "excerpt_bytes": 3682
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "expected": "packages/core/src/providers.ts",
+          "rank": 5,
+          "paths": [
+            "apps/cli/src/auth.ts",
+            "apps/cli/src/args.ts",
+            "apps/cli/src/index.ts",
+            "apps/cli/test/auth.test.ts",
+            "packages/core/src/providers.ts"
+          ],
+          "elapsed_ms": 350.7,
+          "excerpt_bytes": 3284
+        },
+        {
+          "query": "Which module inventories eligible files?",
+          "expected": "packages/core/src/inventory.ts",
+          "rank": 4,
+          "paths": [
+            "apps/cli/test/render.test.ts",
+            "apps/cli/test/commands.test.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/inventory.ts",
+            "evals/implementation/swebench/test_installed.py"
+          ],
+          "elapsed_ms": 328.3,
+          "excerpt_bytes": 3053
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "expected": "packages/core/src/file-types.ts",
+          "rank": 5,
+          "paths": [
+            "test/retrieval.test.ts",
+            "test/parser/source.test.ts",
+            "packages/core/src/retrieve.ts",
+            "apps/cli/src/args.ts",
+            "packages/core/src/file-types.ts"
+          ],
+          "elapsed_ms": 314.6,
+          "excerpt_bytes": 3011
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "expected": "packages/core/src/retrieve.ts",
+          "rank": 1,
+          "paths": [
+            "packages/core/src/retrieve.ts",
+            "test/discovery.test.ts",
+            "packages/core/src/requests.ts",
+            "apps/cli/src/render.ts",
+            "packages/core/src/index.ts"
+          ],
+          "elapsed_ms": 326.6,
+          "excerpt_bytes": 2162
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "expected": "packages/core/src/parser.ts",
+          "rank": 2,
+          "paths": [
+            "test/parser/worker.test.ts",
+            "packages/core/src/parser.ts",
+            "packages/core/src/parser-worker.mjs",
+            "test/parser/tree-sitter.bench.mjs",
+            "test/release.test.mjs"
+          ],
+          "elapsed_ms": 300.5,
+          "excerpt_bytes": 3276
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "expected": "packages/core/src/rate-budget.ts",
+          "rank": 1,
+          "paths": [
+            "packages/core/src/rate-budget.ts",
+            "packages/core/src/evaluator.ts",
+            "packages/core/test/rate-budget.test.ts",
+            "scripts/check-file-size.mjs",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "elapsed_ms": 323.9,
+          "excerpt_bytes": 3318
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "expected": "packages/core/src/filesystem.ts",
+          "rank": 5,
+          "paths": [
+            "scripts/check-file-size.mjs",
+            "packages/core/test/inventory-list.test.ts",
+            "packages/core/src/retrieve.ts",
+            "packages/core/src/inventory.ts",
+            "packages/core/src/filesystem.ts"
+          ],
+          "elapsed_ms": 315.4,
+          "excerpt_bytes": 2890
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "expected": "packages/core/src/source.ts",
+          "rank": 4,
+          "paths": [
+            "test/parser/source.test.ts",
+            "test/parser/worker.test.ts",
+            "evals/implementation/swebench/source-method-windows-spike.ts",
+            "packages/core/src/source.ts",
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+          ],
+          "elapsed_ms": 329.0,
+          "excerpt_bytes": 3390
+        }
+      ]
+    }
+  }
+}

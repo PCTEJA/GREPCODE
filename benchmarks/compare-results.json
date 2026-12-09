@@ -1,7 +1,7 @@
 {
   "cohort": "18 pre-existing development questions; not a blind holdout",
   "baseline_commit": "ce9b5bbdc141f7bd8ab057f896712461772d1372",
-  "candidate_commit": "641e8a05062dff3681a58acae55f758cbe6483b3",
+  "candidate_commit": "190a9a2ad74eca121db3bf532f16f9234bcae98f",
   "candidate_tracked_changes": false,
   "system": "Linux-6.18.64-x86_64-with-glibc2.41",
   "python": "3.12.16",
@@ -18,8 +18,8 @@
       "top1": 5,
       "top5": 17,
       "mrr_at_5": 0.4657,
-      "p50_ms": 325.08,
-      "p95_ms": 366.607
+      "p50_ms": 293.49,
+      "p95_ms": 453.115
     },
     "candidate": {
       "n": 18,
@@ -27,8 +27,8 @@
       "top1": 9,
       "top5": 17,
       "mrr_at_5": 0.65,
-      "p50_ms": 255.93,
-      "p95_ms": 466.535
+      "p50_ms": 289.86,
+      "p95_ms": 520.433
     }
   },
   "observations": [
@@ -38,7 +38,7 @@
       "expected": "packages/core/src/evaluator.ts",
       "baseline": {
         "status": "ok",
-        "ms": 236.248,
+        "ms": 299.839,
         "bytes": 5080,
         "paths": [
           "evals/implementation/swebench/installed.py",
@@ -78,7 +78,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 253.269,
+        "ms": 286.63,
         "bytes": 5035,
         "paths": [
           "packages/core/src/evaluator.ts",
@@ -123,7 +123,7 @@
       "expected": "packages/core/src/cache.ts",
       "candidate": {
         "status": "ok",
-        "ms": 236.526,
+        "ms": 257.768,
         "bytes": 4571,
         "paths": [
           "packages/core/src/evaluator.ts",
@@ -163,7 +163,7 @@
       },
       "baseline": {
         "status": "ok",
-        "ms": 339.756,
+        "ms": 253.05,
         "bytes": 4920,
         "paths": [
           "packages/core/src/evaluator.ts",
@@ -208,7 +208,7 @@
       "expected": "packages/core/src/providers.ts",
       "baseline": {
         "status": "ok",
-        "ms": 248.793,
+        "ms": 243.624,
         "bytes": 4590,
         "paths": [
           "apps/cli/src/auth.ts",
@@ -248,7 +248,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 258.593,
+        "ms": 271.754,
         "bytes": 4487,
         "paths": [
           "apps/cli/src/auth.ts",
@@ -293,7 +293,7 @@
       "expected": "packages/core/src/inventory.ts",
       "baseline": {
         "status": "ok",
-        "ms": 311.301,
+        "ms": 264.249,
         "bytes": 4286,
         "paths": [
           "apps/cli/test/render.test.ts",
@@ -333,7 +333,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 214.258,
+        "ms": 232.519,
         "bytes": 4099,
         "paths": [
           "apps/cli/src/render.ts",
@@ -378,7 +378,7 @@
       "expected": "packages/core/src/file-types.ts",
       "baseline": {
         "status": "ok",
-        "ms": 253.999,
+        "ms": 267.432,
         "bytes": 4271,
         "paths": [
           "test/retrieval.test.ts",
@@ -418,7 +418,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 239.612,
+        "ms": 260.005,
         "bytes": 4470,
         "paths": [
           "packages/core/src/file-types.ts",
@@ -463,7 +463,7 @@
       "expected": "packages/core/src/retrieve.ts",
       "candidate": {
         "status": "ok",
-        "ms": 194.303,
+        "ms": 207.355,
         "bytes": 3440,
         "paths": [
           "packages/core/src/retrieve.ts",
@@ -503,7 +503,7 @@
       },
       "baseline": {
         "status": "ok",
-        "ms": 224.55,
+        "ms": 287.149,
         "bytes": 3361,
         "paths": [
           "packages/core/src/retrieve.ts",
@@ -548,7 +548,7 @@
       "expected": "packages/core/src/parser.ts",
       "candidate": {
         "status": "ok",
-        "ms": 227.608,
+        "ms": 293.082,
         "bytes": 4792,
         "paths": [
           "packages/core/src/parser.ts",
@@ -588,7 +588,7 @@
       },
       "baseline": {
         "status": "ok",
-        "ms": 221.456,
+        "ms": 241.266,
         "bytes": 4527,
         "paths": [
           "test/parser/worker.test.ts",
@@ -633,7 +633,7 @@
       "expected": "packages/core/src/rate-budget.ts",
       "baseline": {
         "status": "ok",
-        "ms": 246.923,
+        "ms": 248.274,
         "bytes": 4677,
         "paths": [
           "packages/core/src/rate-budget.ts",
@@ -673,7 +673,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 221.775,
+        "ms": 251.961,
         "bytes": 4640,
         "paths": [
           "packages/core/src/rate-budget.ts",
@@ -718,7 +718,7 @@
       "expected": "packages/core/src/filesystem.ts",
       "baseline": {
         "status": "ok",
-        "ms": 223.553,
+        "ms": 278.51,
         "bytes": 4188,
         "paths": [
           "scripts/check-file-size.mjs",
@@ -758,7 +758,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 227.263,
+        "ms": 253.031,
         "bytes": 4654,
         "paths": [
           "scripts/check-file-size.mjs",
@@ -803,7 +803,7 @@
       "expected": "packages/core/src/source.ts",
       "baseline": {
         "status": "ok",
-        "ms": 220.058,
+        "ms": 254.703,
         "bytes": 4745,
         "paths": [
           "test/parser/source.test.ts",
@@ -843,7 +843,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 242.692,
+        "ms": 264.822,
         "bytes": 5176,
         "paths": [
           "packages/core/src/source.ts",
@@ -888,7 +888,7 @@
       "expected": "src/click/_compat.py",
       "baseline": {
         "status": "ok",
-        "ms": 366.607,
+        "ms": 453.115,
         "bytes": 4301,
         "paths": [
           "tests/test_compat.py",
@@ -928,7 +928,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 466.535,
+        "ms": 504.038,
         "bytes": 4498,
         "paths": [
           "src/click/termui.py",
@@ -973,7 +973,7 @@
       "expected": "src/click/_termui_impl.py",
       "baseline": {
         "status": "ok",
-        "ms": 338.859,
+        "ms": 408.052,
         "bytes": 4324,
         "paths": [
           "tests/test_testing.py",
@@ -1013,7 +1013,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 401.046,
+        "ms": 466.907,
         "bytes": 3273,
         "paths": [
           "src/click/utils.py",
@@ -1058,7 +1058,7 @@
       "expected": "src/click/parser.py",
       "candidate": {
         "status": "ok",
-        "ms": 413.07,
+        "ms": 520.433,
         "bytes": 4770,
         "paths": [
           "src/click/core.py",
@@ -1098,7 +1098,7 @@
       },
       "baseline": {
         "status": "ok",
-        "ms": 343.588,
+        "ms": 437.595,
         "bytes": 4912,
         "paths": [
           "tests/test_options.py",
@@ -1143,7 +1143,7 @@
       "expected": "src/click/types.py",
       "candidate": {
         "status": "ok",
-        "ms": 459.401,
+        "ms": 481.401,
         "bytes": 5091,
         "paths": [
           "src/click/types.py",
@@ -1183,7 +1183,7 @@
       },
       "baseline": {
         "status": "ok",
-        "ms": 346.853,
+        "ms": 392.79,
         "bytes": 5237,
         "paths": [
           "src/click/types.py",
@@ -1228,7 +1228,7 @@
       "expected": "src/click/decorators.py",
       "candidate": {
         "status": "ok",
-        "ms": 403.799,
+        "ms": 443.972,
         "bytes": 4424,
         "paths": [
           "src/click/decorators.py",
@@ -1268,7 +1268,7 @@
       },
       "baseline": {
         "status": "ok",
-        "ms": 346.018,
+        "ms": 397.644,
         "bytes": 4461,
         "paths": [
           "src/click/decorators.py",
@@ -1313,7 +1313,7 @@
       "expected": "src/click/testing.py",
       "baseline": {
         "status": "ok",
-        "ms": 360.198,
+        "ms": 379.169,
         "bytes": 5065,
         "paths": [
           "src/click/termui.py",
@@ -1353,7 +1353,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 403.137,
+        "ms": 483.776,
         "bytes": 2875,
         "paths": [
           "src/click/termui.py",
@@ -1398,7 +1398,7 @@
       "expected": "src/click/exceptions.py",
       "baseline": {
         "status": "ok",
-        "ms": 343.348,
+        "ms": 405.42,
         "bytes": 4925,
         "paths": [
           "src/click/exceptions.py",
@@ -1438,7 +1438,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 450.686,
+        "ms": 490.295,
         "bytes": 4002,
         "paths": [
           "src/click/exceptions.py",
@@ -1483,7 +1483,7 @@
       "expected": "src/click/core.py",
       "baseline": {
         "status": "ok",
-        "ms": 349.809,
+        "ms": 375.36,
         "bytes": 4063,
         "paths": [
           "tests/test_abort_interrupt.py",
@@ -1523,7 +1523,7 @@
       },
       "candidate": {
         "status": "ok",
-        "ms": 430.154,
+        "ms": 482.818,
         "bytes": 4397,
         "paths": [
           "tests/test_abort_interrupt.py",

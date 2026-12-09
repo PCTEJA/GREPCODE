@@ -16,7 +16,7 @@ Baseline: [GREPCODE at `ce9b5bb`](https://github.com/PCTEJA/GREPCODE/tree/ce9b5b
 
 These are small, single-author probes. The 18 development questions informed the ranker. The 20 transfer probes (16 answerable plus four no-answer) were written against four separate public repos: ItsDangerous, jq, Gorilla Mux, and ripgrep. A second iteration added C and Go declaration detection after inspecting the first transfer results, so the final transfer results are **not** a blind holdout. They establish repeatable examples and failure cases, not general superiority. One expected path or marker per query may omit valid alternative answers.
 
-Raw observations: [development](../benchmarks/compare-results.json) · [transfer](../benchmarks/transfer-results.json). CLI timings are diagnostic only: one process per query per arm, page cache not flushed, and the final two cohorts ran concurrently. No portable latency, tail-latency, or provider-cost improvement is claimed. The old cache chart is a separate v0.2 experiment.
+Raw observations: [development](../benchmarks/compare-results.json) · [transfer](../benchmarks/transfer-results.json). CLI timings are diagnostic only: one process per query per arm, page cache not flushed. No portable latency, tail-latency, or provider-cost improvement is claimed. The old cache chart is a separate v0.2 experiment.
 
 ## What changed
 

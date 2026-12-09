@@ -249,12 +249,12 @@ def phrases(query):
     return [x.lower() for x in re.findall(r'"([^"\n]+)"', query)]
 
 
-def snippet(chunk, matched, budget, quoted=()):
-    lines = source_lines(chunk.source)
+def snippet(chunk, matched, budget, quoted=(), originals=(), exact=""):
     if len(chunk.source.encode()) <= budget:
         return chunk.start, chunk.end, chunk.source
+    lines = source_lines(chunk.source)
+    sizes = [len(line.encode()) for line in lines]
     if quoted:
-        sizes = [len(line.encode()) for line in lines]
         for lo in range(len(lines)):
             size = 0
             for hi in range(lo, len(lines)):
@@ -266,26 +266,46 @@ def snippet(chunk, matched, budget, quoted=()):
                     return chunk.start + lo, chunk.start + hi, value
         return None
     wanted = set(matched)
-    evidence = sorted(range(len(lines)), key=lambda i: (
-        -len(set(tokens(lines[i])) & wanted), i))
-    for i in evidence:
-        if not set(tokens(lines[i])) & wanted:
+    direct = set(originals) & wanted
+    line_hits = [set(tokens(line)) & wanted for line in lines]
+    symbol_matches = set(tokens(chunk.symbol)) & direct
+    specific_symbol = chunk.symbol and (chunk.symbol.casefold() == exact or len(symbol_matches) >= 2)
+    symbol_pattern = (re.compile(r"(?<!\w)" + re.escape(chunk.symbol) + r"(?!\w)", re.IGNORECASE)
+                      if specific_symbol else None)
+    has_symbol = [bool(symbol_pattern and symbol_pattern.search(line)) for line in lines]
+    best = None
+    for lo, marks in enumerate(line_hits):
+        if not marks:
             continue
-        size = len(lines[i].encode())
-        if size > budget:
-            continue
-        lo, hi = i, i + 1
-        while lo > 0 or hi < len(lines):
-            if lo > 0 and size + len(lines[lo-1].encode()) <= budget:
-                lo -= 1
-                size += len(lines[lo].encode())
-            elif hi < len(lines) and size + len(lines[hi].encode()) <= budget:
-                size += len(lines[hi].encode())
-                hi += 1
-            else:
+        size = 0
+        seen = set()
+        anchored = False
+        for hi in range(lo, len(lines)):
+            size += sizes[hi]
+            if size > budget:
                 break
-        return chunk.start + lo, chunk.start + hi - 1, "".join(lines[lo:hi])
-    return None
+            seen.update(line_hits[hi])
+            anchored = anchored or has_symbol[hi]
+            score = (anchored, len(seen & direct), len(seen), -size, -lo)
+            if best is None or score > best[0]:
+                best = (score, lo, hi + 1, size)
+    if best is None:
+        return None
+    _, lo, hi, size = best
+    # Keep the evidence anchors, then add nearby context on either side.
+    left, right = lo, hi
+    while True:
+        can_left = lo > 0 and size + sizes[lo - 1] <= budget
+        can_right = hi < len(lines) and size + sizes[hi] <= budget
+        if not can_left and not can_right:
+            break
+        if can_left and (not can_right or left - lo < hi - right):
+            lo -= 1
+            size += sizes[lo]
+        else:
+            size += sizes[hi]
+            hi += 1
+    return chunk.start + lo, chunk.start + hi - 1, "".join(lines[lo:hi])
 
 
 def scan_scope(root, kind, policy, skipped):
@@ -385,12 +405,14 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
     hits, used, seen = [], 0, set()
     leads = {}
     lead_omitted = False
+    exact = query.strip().casefold()
     for score, chunk, matched in ranked:
         if chunk.path in seen:
             continue
         if qualifies is not None and not qualifies(chunk):
             continue
-        span = snippet(chunk, matched, min(budget - used, max(1, budget // limit)), quoted)
+        span = snippet(chunk, matched, min(budget - used, max(1, budget // limit)), quoted,
+                       originals=originals, exact=exact)
         if not span:
             if len(leads) < limit:
                 leads.setdefault(chunk.path, dict(path=chunk.path, start_line=chunk.start,

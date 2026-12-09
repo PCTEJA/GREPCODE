@@ -26,7 +26,7 @@ STOP = set(("a an and are as at be by can code do does for from has how i in is 
 ALIASES = tuple(map(str.split, (
     "auth authentication authenticate identity login signin",
     "authorization authorize permission access acl",
-    "retry retries backoff attempt attempts",
+    "retry retries retried retrying backoff attempt attempts attempted attempting",
     "cache memoize memoization cached caching reuse reused",
     "evaluate evaluator evaluation judge judgment assess assessment",
     "timeout deadline duration expire expiry ttl expiration",

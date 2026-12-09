@@ -99,6 +99,11 @@ class RetrievalTests(unittest.TestCase):
                 self.assertEqual(first["symbol"], query)
                 self.assertEqual(first["start_line"], 2)
 
+    def test_inflected_query_finds_retry_definition(self):
+        self.put("transport.py", "def send_with_retry(): pass\n")
+        result = search("Where are requests retried?", self.root)
+        self.assertEqual(result["results"][0]["symbol"], "send_with_retry")
+
     def test_prefilter_keeps_identifier_and_cache_parity(self):
         self.put("functional.py", "def unrelated(): pass\n")
         self.put("http.py", "def HTTPConnection(): return 1\n")

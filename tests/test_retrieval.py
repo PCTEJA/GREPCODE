@@ -1,0 +1,148 @@
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+from contextlib import closing
+from tempfile import TemporaryDirectory
+import unittest
+
+from grepcode.search import inventory, search
+from grepcode.team import load_policy
+
+
+class RetrievalTests(unittest.TestCase):
+    def setUp(self):
+        self.work = TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root = Path(self.work.name) / "source"
+        self.root.mkdir()
+
+    def put(self, name, source):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(source.encode())
+        return path
+
+    def cli(self, *args):
+        run = subprocess.run([sys.executable, "-m", "grepcode", *map(str, args)],
+                             capture_output=True, check=True)
+        return run.stdout, json.loads(run.stdout)
+
+    def test_inventory_applies_same_policy_and_reads_as_search(self):
+        self.put("visible.py", "value = 1\n")
+        self.put("hidden/vendor.py", "value = 2\n")
+        self.put("undecodable.py", "value = \x00\n")
+        self.put("notes.MD", "value\n")
+        policy_file = self.put("settings.json", '{"version":1,"deny":["hidden/*"]}')
+        policy = load_policy(policy_file)
+        shown = inventory(self.root, kind="code", policy=policy)
+        found = search("value", self.root, kind="code", policy=policy)
+        self.assertEqual([x["path"] for x in shown["files"]], ["visible.py"])
+        for field in ("scanned_bytes", "scanned_files", "skipped", "partial"):
+            self.assertEqual(shown[field], found[field])
+
+    def test_quoted_evidence_or_reading_lead(self):
+        self.put("main.py", "phrase = 'exact phrase'\r\n" + "# unrelated\n" * 20)
+        result = search('"exact phrase"', self.root, limit=1, budget=26)
+        self.assertIn("exact phrase", result["results"][0]["source"])
+        tiny = search('"exact phrase"', self.root, limit=1, budget=8)
+        self.assertFalse(tiny["partial"])
+        self.assertTrue(tiny["evidence_truncated"])
+        self.assertEqual(tiny["reading_leads"][0]["path"], "main.py")
+        self.assertEqual(tiny["results"], [])
+
+    def test_json_limit_counts_encoding_overhead_and_newline(self):
+        for i in range(8):
+            self.put(f"æ{i}.py", "def retry():\n    return '" + "λ" * 100 + "'\n")
+        stdout, payload = self.cli("retry", self.root, "--json", "--max-json-bytes", 700)
+        self.assertLessEqual(len(stdout), 700)
+        self.assertTrue(payload["output_truncated"])
+        self.assertEqual(payload["excerpt_bytes"], sum(len(hit["source"].encode())
+                                                     for hit in payload["results"]))
+        _, listing = self.cli("files", self.root, "--json")
+        self.assertEqual(len(listing["files"]), 8)
+        self.assertFalse(listing["output_truncated"])
+
+    def test_definition_rank_and_exact_nested_symbol(self):
+        self.put("docs/how.md", "def issue_token\n" * 8)
+        self.put("client.py", "def contact(): return issue_token()\n")
+        self.put("server.py", "class Auth:\n    def issue_token(self):\n        return 'issued'\n")
+        result = search("issue_token", self.root)
+        self.assertEqual(result["results"][0]["path"], "server.py")
+        self.assertEqual(result["results"][0]["start_line"], 2)
+
+    def test_cache_keeps_locations_not_excerpts_and_preserves_partial_entries(self):
+        self.put("a.py", "def retry():\n    return 'actual   exact   bytes'\n")
+        self.put("b.py", "def retry_again(): pass\n")
+        cache = Path(self.work.name) / "private" / "snap.db"
+        _, normal = self.cli("retry", self.root, "--json", "--cache", cache)
+        _, warm = self.cli("retry", self.root, "--json", "--cache", cache)
+        self.assertEqual(normal["results"], warm["results"])
+        _, partial = self.cli("retry", self.root, "--json", "--cache", cache, "--max-files", 1)
+        self.assertTrue(partial["partial"])
+        with closing(sqlite3.connect(cache)) as conn:
+            rows = conn.execute("SELECT payload FROM cached ORDER BY path").fetchall()
+        self.assertEqual(len(rows), 2)
+        self.assertNotIn("actual   exact   bytes", rows[0][0])
+
+    def test_c_and_go_definition_take_priority_over_call_sites(self):
+        for extension, body, query in (
+            ("c", "int read_next(int f) {\n    return f + 1;\n}\n", "read_next"),
+            ("go", "func (r Reader) ReadNext() int {\n    return 3\n}\n", "ReadNext"),
+        ):
+            with self.subTest(extension=extension):
+                self.put(f"caller.{extension}", f"// {query}\n" * 5)
+                self.put(f"library.{extension}", "/* source */\n" + body)
+                first = search(query, self.root)["results"][0]
+                self.assertEqual(first["path"], f"library.{extension}")
+                self.assertEqual(first["symbol"], query)
+                self.assertEqual(first["start_line"], 2)
+
+    def test_inflected_query_finds_retry_definition(self):
+        self.put("transport.py", "def send_with_retry(): pass\n")
+        result = search("Where are requests retried?", self.root)
+        self.assertEqual(result["results"][0]["symbol"], "send_with_retry")
+
+    def test_verbatim_lines_with_python_unicode_separators(self):
+        self.put("unicode.py", "label = 'a\u2028b'\r\ndef process_entry():\r\n    return label")
+        cache = Path(self.work.name) / "private" / "snap.db"
+        _, unindexed = self.cli("process_entry", self.root, "--json")
+        self.cli("process_entry", self.root, "--json", "--cache", cache)
+        _, cached = self.cli("process_entry", self.root, "--json", "--cache", cache)
+        self.assertEqual(unindexed["results"], cached["results"])
+        first = cached["results"][0]
+        self.assertEqual((first["start_line"], first["end_line"]), (2, 3))
+        self.assertEqual(first["source"], "def process_entry():\r\n    return label")
+
+    def test_strong_search_abstains_without_asserting_absence(self):
+        self.put("router.py", "def route_request(request): pass\n")
+        _, loose = self.cli("route request compress zstandard", self.root, "--json")
+        self.assertTrue(loose["results"])
+        _, strict = self.cli("route request compress zstandard", self.root, "--json", "--strong-only")
+        self.assertEqual(strict["status"], "matches")  # Two of four terms are observable.
+        _, abstained = self.cli("route encrypt zstandard payload keys", self.root, "--json", "--strong-only")
+        self.assertEqual(abstained["status"], "no_strong_match")
+        self.assertFalse(abstained["partial"])
+        self.assertEqual(abstained["results"], [])
+
+    def test_strong_search_keeps_incomplete_and_clipped_evidence_distinct(self):
+        self.put("main.py", "def route_request():\n    return 'stable phrase'\n")
+        _, small = self.cli('"stable phrase"', self.root, "--json", "--strong-only",
+                            "--max-excerpt-bytes", "1")
+        self.assertEqual(small["status"], "evidence_truncated")
+        _, partial = self.cli("unseen", self.root, "--json", "--strong-only", "--max-file-bytes", "1")
+        self.assertEqual(partial["status"], "partial")
+
+    def test_prefilter_keeps_identifier_and_cache_parity(self):
+        self.put("functional.py", "def unrelated(): pass\n")
+        self.put("http.py", "def HTTPConnection(): return 1\n")
+        cache = Path(self.work.name) / "private" / "snap.db"
+        _, regular = self.cli("connection", self.root, "--json")
+        _, cached = self.cli("connection", self.root, "--json", "--cache", cache)
+        self.assertEqual(regular["results"], cached["results"])
+        self.assertEqual(regular["results"][0]["path"], "http.py")
+
+
+if __name__ == "__main__":
+    unittest.main()

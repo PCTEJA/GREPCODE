@@ -1,0 +1,71 @@
+"""Single-author transfer probes: pinned repositories, known lines, and no-answer cases."""
+import argparse
+import json
+from pathlib import Path
+import random
+
+from compare import git, invoke, summarize
+
+
+def anchor_line(root, path, anchor):
+    source = (root / path).read_bytes().decode("utf-8")
+    for line, text in enumerate(source.splitlines(), 1):
+        if anchor in text:
+            return line
+    raise ValueError(f"Missing anchor: {path}: {anchor}")
+
+
+def evaluate(rows):
+    answerable = [row for row in rows if not row["no_answer"]]
+    no_answer = [row for row in rows if row["no_answer"]]
+    return dict(**summarize(answerable),
+                correct_span=sum(row["correct_span"] for row in answerable),
+                no_answer_n=len(no_answer),
+                no_answer_failures=sum(row["status"] != "ok" for row in no_answer),
+                no_answer_false_positives=sum(bool(row["paths"]) for row in no_answer))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ("baseline", "candidate", "corpora"):
+        parser.add_argument(arg, type=lambda x: Path(x).resolve())
+    parser.add_argument("--precision", action="store_true", help="compare regular and strong-only search")
+    args = parser.parse_args()
+    manifest = json.loads(Path(__file__).with_name("transfer.json").read_text(encoding="utf-8"))
+    if args.precision:
+        precision = json.loads(Path(__file__).with_name("precision.json").read_text(encoding="utf-8"))
+        manifest = {name: dict(manifest[name], **entry) for name, entry in precision.items()}
+    rng = random.Random(559)
+    rows = []
+    for name, data in manifest.items():
+        root = args.corpora / name
+        if git(root, "rev-parse", "HEAD") != data["commit"] or git(root, "status", "--porcelain"):
+            parser.error(f"{root} must be clean at {data['commit']}")
+        for query, path, anchor in data["cases"]:
+            lineno = anchor_line(root, path, anchor) if path else None
+            arms = ["baseline", "candidate"]
+            rng.shuffle(arms)
+            row = dict(repo=name, query=query, path=path, line=lineno)
+            for arm in arms:
+                extra = ("--strong-only",) if args.precision and arm == "candidate" else ()
+                run = invoke(getattr(args, arm), root, query, max_file=1_000_000, extra=extra)
+                paths = run["paths"]
+                spans = run.pop("spans", [])
+                row[arm] = dict(run, no_answer=path is None,
+                               rank=paths.index(path) + 1 if path in paths else None,
+                               correct_span=any(p == path and start <= lineno <= end
+                                                for p, start, end in spans) if path else False)
+            rows.append(row)
+    print(json.dumps(dict(
+        cohort=("single-author precision probes, not a blind holdout" if args.precision else
+                "single-author transfer probes, not an independently adjudicated holdout"),
+        arms={"baseline": "normal", "candidate": "strong-only" if args.precision else "normal"},
+        baseline_commit=git(args.baseline, "rev-parse", "HEAD"),
+        candidate_commit=git(args.candidate, "rev-parse", "HEAD"),
+        candidate_tracked_changes=bool(git(args.candidate, "status", "--porcelain", "-uno")),
+        summary={arm: evaluate([row[arm] for row in rows]) for arm in ("baseline", "candidate")},
+        observations=rows), indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -11,8 +11,10 @@ from pathlib import Path
 import sqlite3
 import stat
 
+from .lines import source_lines
+
 APP_ID = 0x47524344
-FORMAT = 1
+FORMAT = 3
 DEFAULTS = {
     "max_files": 3000, "max_read_bytes": 16_000_000,
     "max_file_bytes": 192_000, "max_excerpt_bytes": 4000,
@@ -113,7 +115,7 @@ class Snapshots:
         self.hits = self.misses = 0
         self.kept = set()
 
-    def get(self, name, stamp):
+    def get(self, name, stamp, source):
         val = self.db.execute(
             "SELECT payload FROM cached WHERE path=? AND stamp=?", (name, str(stamp))
         ).fetchone()
@@ -122,11 +124,18 @@ class Snapshots:
             return None
         self.hits += 1
         self.kept.add(name)
-        return [self.chunk_type(name, start, end, text, symbol, Counter(terms), frozenset(labels))
-                for start, end, text, symbol, terms, labels in json.loads(val[0])]
+        lines = source_lines(source)
+        rows = json.loads(val[0])
+        chunks = []
+        for start, end, symbol, terms, labels in rows:
+            if not 1 <= start <= end <= len(lines):
+                raise ValueError("invalid ranges in cache; choose a new cache path")
+            chunks.append(self.chunk_type(name, start, end, "".join(lines[start - 1:end]),
+                                          symbol, Counter(terms), frozenset(labels)))
+        return chunks
 
     def put(self, name, stamp, chunks):
-        rows = [[c.start, c.end, c.source, c.symbol, dict(c.terms), sorted(c.labels)] for c in chunks]
+        rows = [[c.start, c.end, c.symbol, dict(c.terms), sorted(c.labels)] for c in chunks]
         self.db.execute("INSERT OR REPLACE INTO cached VALUES (?, ?, ?)",
                         (name, str(stamp), json.dumps(rows, ensure_ascii=True, separators=(",", ":"))))
         self.kept.add(name)

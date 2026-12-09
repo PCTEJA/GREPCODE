@@ -25,13 +25,15 @@ On Windows, replace `python3` with `py -3`. To install the `grepcode` command in
 | Evidence | Precise source chunks and richer parsing across languages | Exact excerpts, line ranges, matched terms, and machine-readable JSON |
 | Best use | Broader meaning-based discovery when provider use is acceptable | A private first pass with no account or setup |
 
-GREPCODE is independent, not a drop-in fork. It doesn't have Jevgrep's model-based relevance judgments, relationship discovery, or full multi-language parsing. Python has AST-aware top-level boundaries; other languages use simple declaration detection and bounded text windows. No embeddings or LLM are involved. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
+GREPCODE is independent, not a drop-in fork. It doesn't have Jevgrep's model-based relevance judgments, relationship discovery, or full multi-language parsing. Python has AST-aware declaration boundaries, including methods; other languages use simple declaration detection and bounded text windows. No embeddings or LLM are involved. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
 
 ## Output and scope
 
 - `--json` returns a versioned object. Each result includes a relative path, 1-based inclusive line range, a symbol when known, matched terms and original excerpt text. A result is a reading lead, not proof of runtime behavior.
 - `--kind code` excludes Markdown, `--kind docs` searches Markdown, and `--kind all` does both. Only the supported text suffixes and build filenames in the source are eligible.
-- `--max-excerpt-bytes` caps UTF-8 source bytes, not total JSON size or tokens. Results are one excerpt per file, with an even per-hit budget. Over-budget lines are never returned partially.
+- `grepcode files ROOT --json` lists files that pass the same scope, read, and exclusion checks as search. It reads bounded source bytes to check eligibility but returns no excerpts. Use `grepcode search files ROOT` to search for the word “files” rather than run inventory.
+- `--max-excerpt-bytes` caps source bytes. Results are one excerpt per file. Quoted phrases must be visible in the excerpt; if the budget cannot fit them, `reading_leads` can contain a location without source and `evidence_truncated` is set.
+- `--max-json-bytes N` (minimum 512) caps the serialized JSON response including its newline, preserving valid JSON. It removes whole entries and sets `output_truncated`; an output cap is independent of scan completeness. The default does not apply an additional JSON payload cap.
 - `--max-files`, `--max-read-bytes`, and `--max-file-bytes` bound scanning. JSON exposes `partial` and skip counts. A partial result or no match is not proof of absence.
 - With Git, tracked files plus non-ignored untracked files are candidates. Outside Git, a local directory walk applies built-in exclusions and does not interpret ignore files. Hidden files, common dependency/build directories, symlinks, common credential paths, selected obvious credential patterns, and binary data are skipped. Those filters are not a complete secret detector or a sandbox: use a repository you trust and review excerpts before feeding them to any external agent.
 
@@ -46,6 +48,8 @@ The [example policy](team-policy.example.json) uses `allow` and `deny` glob list
 
 `--audit` writes a JSON event to **stderr** without the query, repository path, filenames, source, or credentials. Result JSON still contains source. Route the streams separately. `--require-complete` returns exit 3 for a partial search even if it found results. Exit 2 indicates invalid input or an operational error. A complete result only covers files eligible under the chosen scope.
 
+Add `--strong-only` for a more conservative search. It checks for an exact definition, an explicit quoted phrase, or multiple distinct query concepts in the same source chunk. Path matches alone do not count toward the gate. Machine clients can distinguish `no_strong_match`, `partial`, `evidence_truncated`, and `matches` via `status`; use the separate `output_truncated` flag when applying a JSON cap. A no-strong-match response is not evidence that the implementation doesn't exist. Retry without the flag to see weaker candidates.
+
 ### Optional cache
 
 ```sh
@@ -53,9 +57,9 @@ python3 -m grepcode "Where do failed requests retry?" ./your-repo \
   --cache "$HOME/.grepcode-private/repo.sqlite3" --json
 ```
 
-The first run builds a local SQLite snapshot cache. Every invocation rechecks eligibility and hashes current file content, so same-size edits with unchanged timestamps invalidate old excerpts. Entries no longer in the eligible scan are pruned. The database is bound to one resolved root, policy fingerprint and search kind; use a new cache path when changing them. A supplied policy disables caching unless `allow_cache` is true.
+The first run builds a local SQLite snapshot cache. Every invocation rechecks eligibility and hashes current file content, so same-size edits with unchanged timestamps invalidate old excerpts. Entries no longer in scope are pruned after a complete scan only. The database is bound to one resolved root, policy fingerprint and search kind; use a new cache path when changing them. A supplied policy disables caching unless `allow_cache` is true.
 
-The opt-in cache **contains plaintext source snippets**. Use a dedicated private non-synced directory, mode 0700 on POSIX, or a profile directory protected by your Windows ACL. Do not commit or share it. Keep caching off where retention is not approved. The CLI is not a security boundary against a malicious local user or a filesystem adversary.
+New caches retain file names, terms, symbols, hashes and line ranges, but **do not store verbatim excerpts**. Excerpts are reconstructed from current source after digest verification. Search terms can still reveal proprietary information. A v0.2 cache used a different format and may still contain old plaintext snippets: choose a new cache path rather than opening it with this version, and handle the old file under your retention policy. Use a dedicated private non-synced directory, mode 0700 on POSIX, or a profile directory protected by your Windows ACL. Do not commit or share it. Keep caching off where retention is not approved. The CLI is not a security boundary against a malicious local user or a filesystem adversary.
 
 See [Team pilot and release gates](TEAM-PILOT.md) for rollout, benchmarking and positioning. This is not an enterprise SaaS; there is no SSO, RBAC, encryption at rest, or external provider mode.
 

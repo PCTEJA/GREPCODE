@@ -15,7 +15,7 @@
 
 You know the behavior you’re looking for. You don’t know the function name. GREPCODE turns a question into a shortlist of files, with exact line numbers and source excerpts you can verify yourself.
 
-It uses local keyword statistics, identifier splitting, and a small dictionary of related terms. **No model download, API key, or source upload.** Use `rg` for a symbol you already know; try GREPCODE when you only know what the code should do.
+It ranks files using source terms, paths, definitions, and a small dictionary of related terms. **No model download, API key, or source upload.** Use `rg` for a symbol you already know; try GREPCODE when you only know what the code should do.
 
 ## Quickstart
 
@@ -45,7 +45,14 @@ transport.py:1-7 [attempt, attempts, retry]
 
 </details>
 
-Point it at your own checkout and add `--json` when another tool needs to consume the results. Use `--help` for flags.
+Point it at your own checkout and add `--json` when another tool needs to consume the results.
+
+```sh
+python3 -m grepcode files ./your-repo --kind code --json
+python3 -m grepcode "Where are requests retried?" ./your-repo --json --max-json-bytes 8192
+```
+
+The inventory runs the same scope and readability checks as search. In JSON, an incomplete scan, a matching excerpt that did not fit, and a clipped response are reported separately.
 
 ## Team pilot
 
@@ -53,12 +60,14 @@ Point it at your own checkout and add `--json` when another tool needs to consum
 | :--- | :--- |
 | **Search scope** | An explicit [policy file](docs/team-policy.example.json) can allow or deny paths and cap scanning and output. CLI flags can tighten those caps, not override them. |
 | **Audit events** | `--audit` writes counts, timing, and a policy fingerprint to stderr. It leaves out the query, repository path, filenames, source text, and credentials. The results stream can contain source. |
-| **Repeat searches** | An opt-in local SQLite cache reuses parsing work after checking each current file’s content. The cache contains plaintext excerpts, so it stays off by default. |
+| **Repeat searches** | An opt-in local SQLite cache reuses parsing work after checking each current file’s content. It retains sensitive search terms and locations but not verbatim excerpt payloads, and stays off by default. |
 | **CI behavior** | `--require-complete` returns exit code 3 if a search is partial, even when it found results. |
 
 This is a **single-user CLI ready to pilot**, not a managed enterprise service. It ships no SSO, RBAC, cache encryption, or hosted reranker. Read the [rollout guide](docs/TEAM-PILOT.md) before enabling caching on work code.
 
 ## Benchmarks
+
+See the [offline retrieval scorecard](docs/OFFLINE-RETRIEVAL.md) for the latest comparison with GREPCODE v0.2. The cache chart below is historical v0.2 evidence.
 
 <img src="assets/repeat-search.svg" alt="Median repeat-search latency: Jevgrep checkout, 247.3 ms uncached versus 119.7 ms warm; Click checkout, 429.8 ms uncached versus 153.2 ms warm." width="840">
 

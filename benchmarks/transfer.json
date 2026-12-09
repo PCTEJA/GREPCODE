@@ -1,0 +1,46 @@
+{
+  "hold-its": {
+    "url": "https://github.com/pallets/itsdangerous",
+    "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "cases": [
+      ["Where does validation check the permitted age of a signed payload?", "src/itsdangerous/timed.py", "if age > max_age"],
+      ["Where is a URL-friendly payload compressed if it saves space?", "src/itsdangerous/url_safe.py", "zlib.compress(json)"],
+      ["Find the constant-time signature comparison.", "src/itsdangerous/signer.py", "hmac.compare_digest"],
+      ["Where is padding restored before base64 decoding?", "src/itsdangerous/encoding.py", "urlsafe_b64decode"],
+      ["Where is a database connection pool rebalanced?", null, null]
+    ]
+  },
+  "hold-jq": {
+    "url": "https://github.com/jqlang/jq",
+    "commit": "be0ec9e84a104fe2b2a95c0f92ebde7b08205d5e",
+    "cases": [
+      ["jv_parse", "src/jv_parse.c", "jv jv_parse(const char* string) {"],
+      ["Where is a parsed JSON value rendered into a string?", "src/jv_print.c", "jv jv_dump_string(jv x, int flags) {"],
+      ["Where is a module library loaded from disk?", "src/linker.c", "static int load_library("],
+      ["Where does the input reader yield the next item?", "src/util.c", "jv jq_util_input_next_input(jq_util_input_state *state) {"],
+      ["Where does a WebSocket client send a ping frame?", null, null]
+    ]
+  },
+  "hold-mux": {
+    "url": "https://github.com/gorilla/mux",
+    "commit": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265",
+    "cases": [
+      ["Where are allowed HTTP methods collected for CORS middleware?", "middleware.go", "func getAllMethodsForRoute("],
+      ["Where is a request path cleaned before dispatch?", "mux.go", "func cleanPath("],
+      ["Where are path template braces checked for balance?", "regexp.go", "func braceIndices("],
+      ["Where does a route apply its middleware chain to a handler?", "route.go", "func (r *Route) GetHandlerWithMiddlewares("],
+      ["Where does the router evict a Least Frequently Used cache entry?", null, null]
+    ]
+  },
+  "hold-rg": {
+    "url": "https://github.com/BurntSushi/ripgrep",
+    "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+    "cases": [
+      ["Where does the ignore-file parser strip the UTF-8 byte order mark?", "crates/ignore/src/gitignore.rs", "trim_start_matches(UTF8_BOM)"],
+      ["Where is the regular expression matcher public API defined?", "crates/regex/src/matcher.rs", "pub struct RegexMatcher"],
+      ["Where is hyperlink formatting implemented for search results?", "crates/printer/src/hyperlink/mod.rs", "pub struct HyperlinkFormat"],
+      ["Where is ripgrep's configuration environment variable read?", "crates/core/flags/config.rs", "RIPGREP_CONFIG_PATH"],
+      ["Where does ripgrep train its neural embedding model?", null, null]
+    ]
+  }
+}

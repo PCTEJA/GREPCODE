@@ -11,6 +11,7 @@ import shutil
 import stat
 import subprocess
 from hashlib import sha256
+from .ranking import field_rank, query_fields
 
 SUFFIXES = frozenset((
     ".c .cc .cpp .cs .css .go .h .hpp .html .java .js .jsx .kt .lua .md "
@@ -26,7 +27,8 @@ ALIASES = tuple(map(str.split, (
     "auth authentication authenticate identity login signin",
     "authorization authorize permission access acl",
     "retry retries backoff attempt attempts",
-    "cache memoize memoization cached caching",
+    "cache memoize memoization cached caching reuse reused",
+    "evaluate evaluator evaluation judge judgment assess assessment",
     "timeout deadline duration expire expiry ttl expiration",
     "persist persistence save storage store persistently",
     "sanitize sanitization clean normalize normalization",
@@ -46,6 +48,12 @@ DECL = re.compile(
     r"^\s*(?:(?:export|default|async|pub|public|private|static|unsafe)\s+)*"
     r"(?:function|class|interface|struct|enum|fn|def|trait|type|func)\s+(\w+)"
 )
+GO_METHOD = re.compile(r"^\s*func\s+\([^)]{1,160}\)\s+(\w+)\s*\(")
+C_FUNCTION = re.compile(
+    r"^\s*(?!(?:if|for|while|switch|return|else)\b)"
+    r"(?:[A-Za-z_]\w*[ \t*]+){1,8}([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{"
+)
+RUST_DECL = re.compile(r"^\s*pub\([^)]{1,80}\)\s+(?:(?:async|unsafe|const)\s+)*(?:fn|struct|enum|trait|type)\s+(\w+)")
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9]*|[0-9]+")
 CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 
@@ -103,6 +111,10 @@ def eligible(name):
     return leaf in {"makefile", "dockerfile", "justfile"} or Path(leaf).suffix in SUFFIXES
 
 
+def snapshot_key(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
 def read_source(root, name, cap):
     rel = Path(name)
     if rel.is_absolute() or PureWindowsPath(name).drive or ".." in rel.parts:
@@ -112,14 +124,23 @@ def read_source(root, name, cap):
         if any((root / Path(*rel.parts[:i])).is_symlink() for i in range(1, len(rel.parts) + 1)):
             return None, 0, "excluded"
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-        if not stat.S_ISREG(path.lstat().st_mode):
+        initial = path.lstat()
+        if not stat.S_ISREG(initial.st_mode):
             return None, 0, "excluded"
-        if path.stat().st_size > cap:
+        if initial.st_size > cap:
             return None, 0, "file_limit"
         with os.fdopen(os.open(path, flags), "rb") as source:
-            if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+            before = os.fstat(source.fileno())
+            if not stat.S_ISREG(before.st_mode):
                 return None, 0, "excluded"
+            if before.st_size > cap:
+                return None, 0, "file_limit"
             raw = source.read(cap + 1)
+            after = os.fstat(source.fileno())
+            current = path.lstat()
+            fingerprint = snapshot_key(before)
+            if any(snapshot_key(info) != fingerprint for info in (initial, after, current)):
+                return None, len(raw), "changed"
     except (OSError, ValueError):
         return None, 0, "unreadable"
     if len(raw) > cap:
@@ -137,15 +158,22 @@ def spans(source, lines, path):
     if path.endswith(".py"):
         try:
             tree = ast.parse(source)
-            declarations = [n for n in tree.body if isinstance(
+            declarations = [n for n in ast.walk(tree) if isinstance(
                 n, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))]
             if declarations:
                 return [(min([n.lineno] + [d.lineno for d in n.decorator_list]) - 1, n.name)
                         for n in declarations]
         except (SyntaxError, ValueError, RecursionError):
             pass
-    return [(i, match[1]) for i, line in enumerate(lines)
-            if (match := DECL.match(line.rstrip("\r\n")))]
+    suffix = Path(path).suffix.lower()
+    specialized = {".go": GO_METHOD, ".c": C_FUNCTION, ".h": C_FUNCTION,
+                   ".rs": RUST_DECL}.get(suffix)
+    found = []
+    for i, line in enumerate(lines):
+        match = DECL.match(line) or (specialized and specialized.match(line))
+        if match:
+            found.append((i, match[1]))
+    return found
 
 
 def split(path, source):
@@ -182,7 +210,7 @@ def rank(query, chunks, literal=False):
     average = max(1, sum(sum(c.terms.values()) for c in chunks) / max(1, len(chunks)))
     idf = {t: log(1 + (len(chunks) - n + 0.5) / (n + 0.5))
            for t, n in counts.items()}
-    quoted = [x.lower() for x in re.findall(r'"([^"\n]+)"', query)]
+    quoted = phrases(query)
     symbol_query = query.strip().strip('"').lower()
     ranked = []
     for c in chunks:
@@ -206,10 +234,26 @@ def rank(query, chunks, literal=False):
     return sorted(ranked, key=lambda item: (-item[0], item[1].path, item[1].start))
 
 
-def snippet(chunk, matched, budget):
+def phrases(query):
+    return [x.lower() for x in re.findall(r'"([^"\n]+)"', query)]
+
+
+def snippet(chunk, matched, budget, quoted=()):
     lines = chunk.source.splitlines(keepends=True)
     if len(chunk.source.encode()) <= budget:
         return chunk.start, chunk.end, chunk.source
+    if quoted:
+        sizes = [len(line.encode()) for line in lines]
+        for lo in range(len(lines)):
+            size = 0
+            for hi in range(lo, len(lines)):
+                size += sizes[hi]
+                if size > budget:
+                    break
+                value = "".join(lines[lo:hi + 1])
+                if all(phrase in value.lower() for phrase in quoted):
+                    return chunk.start + lo, chunk.start + hi, value
+        return None
     wanted = set(matched)
     evidence = sorted(range(len(lines)), key=lambda i: (
         -len(set(tokens(lines[i])) & wanted), i))
@@ -233,61 +277,120 @@ def snippet(chunk, matched, budget):
     return None
 
 
-def search(query, root, *, limit=5, budget=4000, max_files=3000,
-           max_read=16_000_000, max_file=192_000, literal=False, kind="all", policy=None, snapshots=None):
+def scan_scope(root, kind, policy, skipped):
+    names, git_policy = discover(root)
+
+    def candidates():
+        for name in names:
+            if not eligible(name):
+                continue
+            if policy is not None and not policy.permits(name):
+                skipped["scope_policy"] += 1
+                continue
+            is_doc = name.lower().endswith(".md")
+            if (kind == "code" and is_doc) or (kind == "docs" and not is_doc):
+                continue
+            yield name
+
+    return candidates(), git_policy
+
+
+def scan_files(root, *, max_files, max_read, max_file, kind, policy, skipped, totals):
     root = Path(root).resolve(strict=True)
     if not root.is_dir():
         raise ValueError("search root must be a directory")
-    names, git_policy = discover(root)
-    skipped = Counter()
-    chunks, read, scanned = [], 0, 0
-    for name in (n for n in names if eligible(n)):
-        if policy is not None and not policy.permits(name):
-            skipped["scope_policy"] += 1
-            continue
-        is_doc = name.endswith(".md")
-        if (kind == "code" and is_doc) or (kind == "docs" and not is_doc):
-            continue
-        if scanned >= max_files or read >= max_read:
+    names, git_policy = scan_scope(root, kind, policy, skipped)
+    totals["git_ignore"] = git_policy
+    for name in names:
+        if totals["scanned_files"] >= max_files or totals["scanned_bytes"] >= max_read:
             skipped["scan_limit"] = 1
             break
-        scanned += 1
-        remaining = max_read - read
+        totals["scanned_files"] += 1
+        remaining = max_read - totals["scanned_bytes"]
         cap = min(max_file, remaining - 1)
         source, size, reason = read_source(root, name, cap)
-        read += size
+        totals["scanned_bytes"] += size
         if reason:
             skipped["scan_limit" if reason == "file_limit" and remaining <= max_file else reason] += 1
-        if source is None:
-            continue
+        if source is not None:
+            yield name, source, size
+
+
+def collect_status(totals, skipped):
+    totals["partial"] = any(skipped[x] for x in ("scan_limit", "file_limit", "unreadable", "changed"))
+    totals["skipped"] = dict(skipped)
+
+
+def scan_state():
+    return dict(scanned_files=0, scanned_bytes=0)
+
+
+def inventory(root, *, max_files=3000, max_read=16_000_000,
+              max_file=192_000, kind="all", policy=None):
+    totals, skipped = scan_state(), Counter()
+    files = [dict(path=name, bytes=size) for name, _, size in scan_files(
+        root, max_files=max_files, max_read=max_read, max_file=max_file,
+        kind=kind, policy=policy, skipped=skipped, totals=totals)]
+    collect_status(totals, skipped)
+    return dict(schema_version=1, files=files, **totals)
+
+
+def search(query, root, *, limit=5, budget=4000, max_files=3000,
+           max_read=16_000_000, max_file=192_000, literal=False, kind="all", policy=None, snapshots=None):
+    totals, skipped = scan_state(), Counter()
+    quoted = phrases(query)
+    originals, weights = query_fields(query, tokens, STOP, ALIASES)
+    # A split identifier token is always a substring of the lowercased input.
+    # Skip parsing definitely irrelevant files; still count them for IDF.
+    pattern = (re.compile("|".join(map(re.escape, sorted(weights))))
+               if weights and not quoted and not literal and len(weights) <= 100 else None)
+    document_count = 0
+    chunks = []
+    for name, source, _ in scan_files(root, max_files=max_files, max_read=max_read,
+                                      max_file=max_file, kind=kind, policy=policy,
+                                      skipped=skipped, totals=totals):
+        document_count += bool(source.strip())
         if snapshots is None:
+            if (pattern and source.isascii() and not
+                    (pattern.search(name.lower()) or pattern.search(source.lower()))):
+                continue
             chunks.extend(split(name, source))
             continue
         digest = sha256(source.encode("utf-8")).hexdigest()
-        parsed = snapshots.get(name, digest)
+        parsed = snapshots.get(name, digest, source)
         if parsed is None:
             parsed = list(split(name, source))
             snapshots.put(name, digest, parsed)
         chunks.extend(parsed)
-    if snapshots is not None:
+    collect_status(totals, skipped)
+    if snapshots is not None and not totals["partial"]:
         snapshots.prune()
-    ranked = rank(query, chunks, literal)
+    ranked = rank(query, chunks, True) if literal else field_rank(
+        query, chunks, tokens=tokens, originals=originals, weights=weights, quoted=quoted,
+        document_count=document_count)
     hits, used, seen = [], 0, set()
+    leads = {}
+    lead_omitted = False
     for score, chunk, matched in ranked:
         if chunk.path in seen:
             continue
-        span = snippet(chunk, matched, min(budget - used, max(1, budget // limit)))
+        span = snippet(chunk, matched, min(budget - used, max(1, budget // limit)), quoted)
         if not span:
+            if len(leads) < limit:
+                leads.setdefault(chunk.path, dict(path=chunk.path, start_line=chunk.start,
+                    end_line=chunk.end, reason="excerpt_budget"))
+            elif chunk.path not in leads:
+                lead_omitted = True
             continue
         start, end, source = span
         used += len(source.encode())
         seen.add(chunk.path)
+        leads.pop(chunk.path, None)
         hits.append(dict(path=chunk.path, start_line=start, end_line=end,
                          symbol=chunk.symbol or None, score=round(score, 6),
                          matched_terms=matched, source=source))
-        if len(hits) == limit or used >= budget:
+        if len(hits) == limit:
             break
     return dict(schema_version=1, engine="local-bm25" if literal else "local-hybrid",
-                git_ignore=git_policy, scanned_files=scanned, scanned_bytes=read,
-                partial=any(skipped[x] for x in ("scan_limit", "file_limit", "unreadable")),
-                skipped=dict(skipped), excerpt_bytes=used, results=hits)
+                excerpt_bytes=used, results=hits, evidence_truncated=bool(leads) or lead_omitted,
+                reading_leads=list(leads.values()), **totals)

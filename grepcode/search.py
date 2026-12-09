@@ -138,8 +138,17 @@ def read_source(root, name, cap):
             raw = source.read(cap + 1)
             after = os.fstat(source.fileno())
             current = path.lstat()
-            fingerprint = snapshot_key(before)
-            if any(snapshot_key(info) != fingerprint for info in (initial, after, current)):
+            if snapshot_key(after) != snapshot_key(before):
+                return None, len(raw), "changed"
+            if not stat.S_ISREG(current.st_mode):
+                return None, len(raw), "changed"
+            if os.name == "posix" and any(
+                    snapshot_key(info) != snapshot_key(before) for info in (initial, current)):
+                return None, len(raw), "changed"
+            if os.name != "posix" and any(
+                    info.st_size != before.st_size or (info.st_ino and before.st_ino
+                    and info.st_dev == before.st_dev and info.st_ino != before.st_ino)
+                    for info in (initial, current)):
                 return None, len(raw), "changed"
     except (OSError, ValueError):
         return None, 0, "unreadable"

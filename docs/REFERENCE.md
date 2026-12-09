@@ -21,11 +21,11 @@ On Windows, replace `python3` with `py -3`. To install the `grepcode` command in
 | | Jevgrep | GREPCODE |
 |---|---|---|
 | Relevance | Jev model via a configured provider | Local keyword statistics, identifier splitting, and a small dictionary of related terms |
-| Source handling | Selected source sent to the configured service | No network requests or source uploads |
+| Source handling | Selected source sent to the configured service | No network by default; explicit `--online` sends bounded data |
 | Evidence | Precise source chunks and richer parsing across languages | Exact excerpts, line ranges, matched terms, and machine-readable JSON |
 | Best use | Broader meaning-based discovery when provider use is acceptable | A private first pass with no account or setup |
 
-GREPCODE is independent, not a drop-in fork. It doesn't have Jevgrep's model-based relevance judgments, relationship discovery, or full multi-language parsing. Python has AST-aware declaration boundaries, including methods. Exact Java identifier queries also look for a matching method declaration, including common annotations and generic return types. This is bounded pattern matching, not a Java parser; other results use simple declaration detection and text windows. No embeddings or LLM are involved. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
+GREPCODE is independent, not a drop-in fork. It does not implement Jevgrep's broad model-based candidate discovery, relationship discovery, or full multi-language parsing. Python has AST-aware declaration boundaries, including methods. Exact Java identifier queries also look for a matching method declaration, including common annotations and generic return types. This is bounded pattern matching, not a Java parser; other results use simple declaration detection and text windows. No embeddings or LLM are involved in default search. See [online reranking](ONLINE.md) for the opt-in embedding shortlist. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
 
 ## Output and scope
 
@@ -61,7 +61,7 @@ The first run builds a local SQLite snapshot cache. Every invocation rechecks el
 
 New caches retain file names, terms, symbols, hashes and line ranges, but **do not store verbatim excerpts**. Excerpts are reconstructed from current source after digest verification. Search terms can still reveal proprietary information. A v0.2 cache used a different format and may still contain old plaintext snippets: choose a new cache path rather than opening it with this version, and handle the old file under your retention policy. Use a dedicated private non-synced directory, mode 0700 on POSIX, or a profile directory protected by your Windows ACL. Do not commit or share it. Keep caching off where retention is not approved. The CLI is not a security boundary against a malicious local user or a filesystem adversary.
 
-See [Team pilot and release gates](TEAM-PILOT.md) for rollout, benchmarking and positioning. This is not an enterprise SaaS; there is no SSO, RBAC, encryption at rest, or external provider mode.
+See [Team pilot and release gates](TEAM-PILOT.md) for rollout, benchmarking and positioning. This is not an enterprise SaaS; there is no SSO, RBAC, encryption at rest,. Online mode is disabled by default and denied by supplied policies unless explicitly allowed.
 
 ## Verification
 

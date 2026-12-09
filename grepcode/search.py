@@ -12,6 +12,7 @@ import shutil
 import stat
 import subprocess
 from hashlib import sha256
+from itertools import chain
 from .ranking import field_rank, query_fields
 from .precision import evidence_gate
 from .lines import source_lines
@@ -467,7 +468,11 @@ def pack_excerpts(ranked, limit, budget, quoted, originals, exact, qualifies):
 
 def search(query, root, *, limit=5, budget=4000, max_files=3000,
            max_read=16_000_000, max_file=192_000, literal=False, kind="all", policy=None, snapshots=None,
-           strong_only=False):
+           strong_only=False, online=None):
+    if online is not None and policy and not policy.online:
+        raise ValueError("team policy does not permit online reranking")
+    if online is not None and literal:
+        raise ValueError("literal search does not support online reranking")
     totals, skipped = scan_state(), Counter()
     quoted = phrases(query)
     exact = query.strip().casefold()
@@ -511,9 +516,65 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
     result = dict(schema_version=1, engine="local-bm25" if literal else "local-hybrid",
                   excerpt_bytes=used, results=hits, evidence_truncated=bool(leads) or lead_omitted,
                   reading_leads=leads, **totals)
+    if online is not None:
+        apply_online(result, ranked, query, limit, budget, quoted, originals, exact, qualifies, online)
     if strong_only:
         result["evidence_mode"] = "strong"
-        result["status"] = ("partial" if totals["partial"] else "matches" if hits else
+        result["status"] = ("partial" if totals["partial"] else "matches" if result["results"] else
                             "evidence_truncated" if result["evidence_truncated"] else
                             "no_strong_match")
     return result
+
+
+def apply_online(result, ranked, query, limit, budget, quoted, originals, exact, qualifies, online):
+    from .online import CANDIDATES, CANDIDATE_BYTES, MODEL, rerank
+
+    if result["partial"]:
+        result["online"] = dict(provider="openrouter", model=MODEL, status="partial_scan",
+                                candidates=0, request_bytes=0, wait_ms=0)
+        return
+    hits = result["results"]
+    pool = {}
+
+    def candidates():
+        # Prefer existing offline spans; add bounded alternatives without a second scan.
+        extra, _, _, _ = pack_excerpts(
+            ranked, CANDIDATES, CANDIDATES * CANDIDATE_BYTES, quoted, originals, exact, qualifies)
+        for hit in (*hits[:CANDIDATES], *extra):
+            if hit["path"] not in pool:
+                pool[hit["path"]] = hit
+                yield hit
+
+    order, status = rerank(query, candidates, budget=budget, **online)
+    result["online"] = status
+    if not order:
+        return
+
+    # Non-uploaded results stay in their original slots. Reuse existing exact spans,
+    # and keep the original response if reranking would lose any result slot.
+    selected = []
+    promote = iter(order)
+    reranked = set(order)
+    used = 0
+    existing = {hit["path"] for hit in hits}
+    for hit in chain(hits, (pool[path] for path in order if path not in existing)):
+        if len(selected) >= limit:
+            break
+        if hit["path"] in reranked:
+            path = next(promote, None)
+            if path is None:
+                break
+            hit = pool[path]
+        size = len(hit["source"].encode())
+        if used + size > budget:
+            status["status"] = "budget_preserved"
+            return
+        selected.append(hit)
+        used += size
+    if len(selected) < len(hits):
+        status["status"] = "budget_preserved"
+        return
+    selected_paths = {hit["path"] for hit in selected}
+    result["results"] = selected
+    result["excerpt_bytes"] = used
+    result["reading_leads"] = [lead for lead in result["reading_leads"] if lead["path"] not in selected_paths]

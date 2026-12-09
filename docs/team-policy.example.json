@@ -8,5 +8,6 @@
     "max_file_bytes": 192000,
     "max_excerpt_bytes": 4000
   },
-  "allow_cache": false
+  "allow_cache": false,
+  "allow_online": false
 }

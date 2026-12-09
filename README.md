@@ -2,20 +2,20 @@
   <img src="assets/grepcode-hero.webp" alt="A search beam isolates matching lines across layers of source code." width="840">
   <h1>GREPCODE</h1>
   <p><strong>Ask what the code does. Get the lines that show it.</strong></p>
-  <p>Offline code search for developers and teams that want to keep their source on their own machines.</p>
+  <p>Local-first code search with optional online reranking.</p>
   <p>
     <a href="https://github.com/PCTEJA/GREPCODE/actions/workflows/ci.yml"><img alt="CLI tests" src="https://github.com/PCTEJA/GREPCODE/actions/workflows/ci.yml/badge.svg"></a>
     <a href="https://www.python.org/downloads/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-6ab0ff?style=flat-square"></a>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-71e4bd?style=flat-square"></a>
   </p>
-  <p><a href="#quickstart">Quickstart</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#team-pilot">Team pilot</a> · <a href="docs/REFERENCE.md">CLI reference</a></p>
+  <p><a href="#quickstart">Quickstart</a> · <a href="#optional-online-reranking">Online mode</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#team-pilot">Team pilot</a> · <a href="docs/REFERENCE.md">CLI reference</a></p>
 </div>
 
 ---
 
 You know the behavior you’re looking for. You don’t know the function name. GREPCODE turns a question into a shortlist of files, with exact line numbers and source excerpts you can verify yourself.
 
-It ranks files using source terms, paths, definitions, and a small dictionary of related terms. **No model download, API key, or source upload.** Use `rg` for a symbol you already know; try GREPCODE when you only know what the code should do.
+It ranks files using source terms, paths, definitions, and a small dictionary of related terms. **By default: no model download, API key, or source upload.** Use `rg` for a symbol you already know; try GREPCODE when you only know what the code should do.
 
 ## Quickstart
 
@@ -54,6 +54,16 @@ python3 -m grepcode "Where are requests retried?" ./your-repo --json --max-json-
 
 Use `--strong-only` when a weak guess is worse than no result. Leave it off for discovery. The inventory runs the same scope and readability checks as search. In JSON, an incomplete scan, a matching excerpt that did not fit, and a clipped response are reported separately.
 
+## Optional online reranking
+
+On public or approved code, `--online` makes one bounded OpenRouter request to rerank a local shortlist. Exact source lines still come from your checkout. If the provider is unavailable, GREPCODE keeps its offline results.
+
+```sh
+python3 -m grepcode "Where are request retries handled?" ./public-repo --online --json
+```
+
+This sends the query and selected excerpts to the provider and requires `OPENROUTER_API_KEY`. Skip the flag to keep everything local. [Setup, data sharing, and benchmark instructions](docs/ONLINE.md).
+
 ## Team pilot
 
 | Control | What you get |
@@ -63,7 +73,7 @@ Use `--strong-only` when a weak guess is worse than no result. Leave it off for 
 | **Repeat searches** | An opt-in local SQLite cache reuses parsing work after checking each current file’s content. It retains sensitive search terms and locations but not verbatim excerpt payloads, and stays off by default. |
 | **CI behavior** | `--require-complete` returns exit code 3 if a search is partial, even when it found results. |
 
-This is a **single-user CLI ready to pilot**, not a managed enterprise service. It ships no SSO, RBAC, cache encryption, or hosted reranker. Read the [rollout guide](docs/TEAM-PILOT.md) before enabling caching on work code.
+This is a **single-user CLI ready to pilot**, not a managed enterprise service. It ships no SSO, RBAC, or cache encryption. A supplied team policy denies online mode by default. Read the [rollout guide](docs/TEAM-PILOT.md) before enabling caching on work code.
 
 ## Benchmarks
 
@@ -82,6 +92,6 @@ The expected file ranked first in only 5 of 18 questions across both repos. Trea
 
 ## Upstream credit
 
-GREPCODE is independently implemented and inspired by [David Zhang’s Jevgrep](https://github.com/dzhng/jevgrep). Jevgrep uses a provider-backed model to judge relevance; GREPCODE trades some of that flexibility for offline operation and requires no model key. It isn’t a drop-in fork or a claim of higher retrieval quality.
+GREPCODE is independently implemented and inspired by [David Zhang’s Jevgrep](https://github.com/dzhng/jevgrep). Jevgrep uses a provider-backed model to judge relevance; GREPCODE can run without a provider and can optionally rerank a bounded local shortlist. It isn’t a drop-in fork or a claim of higher retrieval quality.
 
 [MIT license](LICENSE) · [Run the tests](docs/REFERENCE.md#verification)

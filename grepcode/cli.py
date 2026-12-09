@@ -80,6 +80,11 @@ def main(argv=None):
     parser.add_argument("--max-file-bytes", type=positive, default=192_000)
     parser.add_argument("--policy", type=Path, help="explicit versioned team scope policy")
     parser.add_argument("--cache", type=Path, help="opt in to an on-disk snapshot cache")
+    if not files_mode:
+        parser.add_argument("--online", action="store_true",
+                            help="send the query and bounded source excerpts to OpenRouter (opt in)")
+        parser.add_argument("--online-timeout-ms", type=positive,
+                            help="wait at most this long for the provider (default 1200; max 5000)")
     parser.add_argument("--audit", action="store_true", help="emit a content-free JSON event to stderr")
     parser.add_argument("--require-complete", action="store_true", help="exit 3 on an incomplete scan")
     parser.add_argument("--version", action="version", version="grepcode 0.3.0rc1")
@@ -90,6 +95,9 @@ def main(argv=None):
         parser.error("files does not use --cache, --literal or --strong-only")
     if not files_mode and not args.query.strip():
         parser.error("query cannot be blank")
+    if not files_mode and args.online_timeout_ms is not None and (
+            not args.online or args.online_timeout_ms > 5000):
+        parser.error("--online-timeout-ms requires --online and must not exceed 5000")
     started = perf_counter()
     try:
         policy = load_policy(args.policy) if args.policy else None
@@ -100,6 +108,9 @@ def main(argv=None):
                         max_files=caps["max_files"], max_read=caps["max_read_bytes"],
                         max_file=caps["max_file_bytes"], literal=args.literal, strong_only=args.strong_only,
                         kind=args.kind, policy=policy)
+        if not files_mode and args.online:
+            settings["online"] = dict(key=os.environ.get("OPENROUTER_API_KEY", ""),
+                                      timeout=(args.online_timeout_ms or 1200) / 1000)
         cache_stats = None
         if files_mode:
             result = inventory(args.root, max_files=settings["max_files"],
@@ -135,6 +146,8 @@ def main(argv=None):
                               elapsed_ms=round((perf_counter() - started) * 1000, 2),
                               cache=cache_stats, status="partial" if result["partial"] else "complete")),
               file=sys.stderr)
+    if "online" in result and not args.json:
+        print(f'Online reranking: {result["online"]["status"]}', file=sys.stderr)
     if args.json:
         sys.stdout.write(json_output + "\n")
     elif files_mode:

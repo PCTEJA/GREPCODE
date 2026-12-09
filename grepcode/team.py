@@ -28,6 +28,7 @@ class Policy:
     limits: dict
     digest: str
     cache: bool
+    online: bool = False
 
     def permits(self, name):
         return (not self.allow or any(fnmatchcase(name, p) for p in self.allow)) and not any(
@@ -48,7 +49,7 @@ def load_policy(path):
         return data
 
     data = json.loads(raw, object_pairs_hook=unique)
-    keys = {"version", "allow", "deny", "limits", "allow_cache"}
+    keys = {"version", "allow", "deny", "limits", "allow_cache", "allow_online"}
     if (not isinstance(data, dict) or data.keys() - keys or
             type(data.get("version")) is not int or data["version"] != 1):
         raise ValueError("expected a version 1 policy with known fields only")
@@ -66,7 +67,10 @@ def load_policy(path):
     cache = data.get("allow_cache", False)
     if type(cache) is not bool:
         raise ValueError("policy allow_cache must be boolean")
-    return Policy(*lists, limits, sha256(raw).hexdigest(), cache)
+    online = data.get("allow_online", False)
+    if type(online) is not bool:
+        raise ValueError("policy allow_online must be boolean")
+    return Policy(*lists, limits, sha256(raw).hexdigest(), cache, online)
 
 
 @contextmanager

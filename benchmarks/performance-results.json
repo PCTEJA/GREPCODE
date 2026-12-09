@@ -1,0 +1,1863 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "logical_cpus": 9,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "baseline": "78e0e750386214c2018df3fa16dd1d2254a14ef2",
+  "candidate": "8fc757b9f0dbdacbb98b1c8737f042042eb4de6f",
+  "candidate_tracked_changes": false,
+  "pins": {
+    "hold-its": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "hold-jq": "be0ec9e84a104fe2b2a95c0f92ebde7b08205d5e",
+    "hold-mux": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265",
+    "hold-rg": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+    "jevgrep": "52a499c628ca64a159f7b6166c52fcfa51e9e1ec",
+    "click": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  "summary": {
+    "baseline": {
+      "n": 76,
+      "p50_ms": 252.11,
+      "p95_ms": 467.09,
+      "median_peak_rss_kib": 20710.0,
+      "max_peak_rss_kib": 34596
+    },
+    "candidate": {
+      "n": 76,
+      "p50_ms": 231.14,
+      "p95_ms": 427.575,
+      "median_peak_rss_kib": 20438.0,
+      "max_peak_rss_kib": 32024
+    }
+  },
+  "repositories": {
+    "hold-its": {
+      "baseline": {
+        "n": 10,
+        "p50_ms": 70.44,
+        "p95_ms": 86.897,
+        "median_peak_rss_kib": 14240.0,
+        "max_peak_rss_kib": 14284
+      },
+      "candidate": {
+        "n": 10,
+        "p50_ms": 71.71,
+        "p95_ms": 100.742,
+        "median_peak_rss_kib": 14150.0,
+        "max_peak_rss_kib": 14316
+      }
+    },
+    "hold-jq": {
+      "baseline": {
+        "n": 10,
+        "p50_ms": 347.44,
+        "p95_ms": 424.416,
+        "median_peak_rss_kib": 27862.0,
+        "max_peak_rss_kib": 28396
+      },
+      "candidate": {
+        "n": 10,
+        "p50_ms": 284.53,
+        "p95_ms": 312.766,
+        "median_peak_rss_kib": 22314.0,
+        "max_peak_rss_kib": 22616
+      }
+    },
+    "hold-mux": {
+      "baseline": {
+        "n": 10,
+        "p50_ms": 95.16,
+        "p95_ms": 126.754,
+        "median_peak_rss_kib": 14976.0,
+        "max_peak_rss_kib": 15104
+      },
+      "candidate": {
+        "n": 10,
+        "p50_ms": 84.08,
+        "p95_ms": 96.707,
+        "median_peak_rss_kib": 14464.0,
+        "max_peak_rss_kib": 14592
+      }
+    },
+    "hold-rg": {
+      "baseline": {
+        "n": 10,
+        "p50_ms": 410.62,
+        "p95_ms": 449.573,
+        "median_peak_rss_kib": 33078.0,
+        "max_peak_rss_kib": 34596
+      },
+      "candidate": {
+        "n": 10,
+        "p50_ms": 342.58,
+        "p95_ms": 385.757,
+        "median_peak_rss_kib": 25560.0,
+        "max_peak_rss_kib": 26600
+      }
+    },
+    "jevgrep": {
+      "baseline": {
+        "n": 20,
+        "p50_ms": 228.98,
+        "p95_ms": 254.791,
+        "median_peak_rss_kib": 20560.0,
+        "max_peak_rss_kib": 20736
+      },
+      "candidate": {
+        "n": 20,
+        "p50_ms": 199.37,
+        "p95_ms": 232.955,
+        "median_peak_rss_kib": 20286.0,
+        "max_peak_rss_kib": 20476
+      }
+    },
+    "click": {
+      "baseline": {
+        "n": 16,
+        "p50_ms": 431.89,
+        "p95_ms": 476.5,
+        "median_peak_rss_kib": 34000.0,
+        "max_peak_rss_kib": 34148
+      },
+      "candidate": {
+        "n": 16,
+        "p50_ms": 406.97,
+        "p95_ms": 523.536,
+        "median_peak_rss_kib": 31888.0,
+        "max_peak_rss_kib": 32024
+      }
+    }
+  },
+  "observations": [
+    {
+      "repo": "jevgrep",
+      "query": "Where are file type categories classified by extension or shebang?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 268.747,
+        "rss_kib": 20440,
+        "sha256": "6d9a3026d53319540aecc65c05ce595f2fde5b938de2c15b2dd75b3650a4f5f1",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 292.183,
+        "rss_kib": 20680,
+        "sha256": "6d9a3026d53319540aecc65c05ce595f2fde5b938de2c15b2dd75b3650a4f5f1",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 363.216,
+        "rss_kib": 26596,
+        "sha256": "85d621d32d51218397b1ac52d8165ab0043737810696a5d542976ef45207c828",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 422.714,
+        "rss_kib": 34596,
+        "sha256": "85d621d32d51218397b1ac52d8165ab0043737810696a5d542976ef45207c828",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where do file reads check symlinks and protected paths?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 230.774,
+        "rss_kib": 20608,
+        "sha256": "8c5bb5021f200ef44827befac6a176c84fb2f4ea8add26e2a1f0cbd7f8a99c05",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 212.454,
+        "rss_kib": 20248,
+        "sha256": "8c5bb5021f200ef44827befac6a176c84fb2f4ea8add26e2a1f0cbd7f8a99c05",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does the router evict a Least Frequently Used cache entry?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 85.858,
+        "rss_kib": 14464,
+        "sha256": "78a8aa8ecc24bc8ac72e05069689a1265fb959cceee618567a095744bf13aed8",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 94.46,
+        "rss_kib": 14976,
+        "sha256": "78a8aa8ecc24bc8ac72e05069689a1265fb959cceee618567a095744bf13aed8",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is ripgrep's configuration environment variable read?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 443.57,
+        "rss_kib": 34284,
+        "sha256": "d1e86a137e64d89dab8d7309a7a7b66cb10908c9db5129460b715f3e1f62afc9",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 362.956,
+        "rss_kib": 26516,
+        "sha256": "d1e86a137e64d89dab8d7309a7a7b66cb10908c9db5129460b715f3e1f62afc9",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are provider request retries and backoff handled?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 193.127,
+        "rss_kib": 20252,
+        "sha256": "84f57022f299c23fcca6b0d4184efbf5416c507ed38985e2333abbbc4dc6bb92",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 254.791,
+        "rss_kib": 20560,
+        "sha256": "84f57022f299c23fcca6b0d4184efbf5416c507ed38985e2333abbbc4dc6bb92",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where does retrieval prune weak navigation branches?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 180.839,
+        "rss_kib": 19968,
+        "sha256": "29446df2002d8947c12f19b1fe40d1bfc1cacefed24e7ab8795872080e6c5b06",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 221.074,
+        "rss_kib": 20204,
+        "sha256": "29446df2002d8947c12f19b1fe40d1bfc1cacefed24e7ab8795872080e6c5b06",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where does the CLI choose the endpoint for a selected provider?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 221.259,
+        "rss_kib": 20420,
+        "sha256": "b53ed3eeb928284365c5bbd20768ca5e06085c4527eb2c448ea9b735f6e134b4",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 216.891,
+        "rss_kib": 20624,
+        "sha256": "b53ed3eeb928284365c5bbd20768ca5e06085c4527eb2c448ea9b735f6e134b4",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are argument tokens parsed into options?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 476.5,
+        "rss_kib": 34096,
+        "sha256": "d7ad87712a3cda0c535448451980ea7cc8144a35f3d60c9013511342314bb4b6",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 523.536,
+        "rss_kib": 31912,
+        "sha256": "d7ad87712a3cda0c535448451980ea7cc8144a35f3d60c9013511342314bb4b6",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are duplicate model judgments cached?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 232.955,
+        "rss_kib": 20268,
+        "sha256": "7e9889b84d2706775b9aebb883b7d1d6310d07a1994e2f8b4bae6ce2516618d3",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 240.575,
+        "rss_kib": 20504,
+        "sha256": "7e9889b84d2706775b9aebb883b7d1d6310d07a1994e2f8b4bae6ce2516618d3",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are options and arguments registered by decorators?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 474.546,
+        "rss_kib": 33920,
+        "sha256": "26b58d78e11210b986bb132fdcb7e019e2a39896b2cde92254dce67c1ad307fe",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 483.583,
+        "rss_kib": 31740,
+        "sha256": "26b58d78e11210b986bb132fdcb7e019e2a39896b2cde92254dce67c1ad307fe",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is a database connection pool rebalanced?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 61.905,
+        "rss_kib": 13696,
+        "sha256": "6cbd0a94ed17b86776a024a50fe3dbd9f49c7414dca36cc59521291c563fa471",
+        "hits": 0
+      },
+      "candidate": {
+        "ms": 95.995,
+        "rss_kib": 13696,
+        "sha256": "6cbd0a94ed17b86776a024a50fe3dbd9f49c7414dca36cc59521291c563fa471",
+        "hits": 0
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 385.757,
+        "rss_kib": 26600,
+        "sha256": "85d621d32d51218397b1ac52d8165ab0043737810696a5d542976ef45207c828",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 449.573,
+        "rss_kib": 34588,
+        "sha256": "85d621d32d51218397b1ac52d8165ab0043737810696a5d542976ef45207c828",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does the input reader yield the next item?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 424.416,
+        "rss_kib": 27860,
+        "sha256": "cd86540679ffb5f8133a05c8308ea6c5b40a33ccc6d1e11c9da1fbf497d81e0c",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 299.547,
+        "rss_kib": 22380,
+        "sha256": "cd86540679ffb5f8133a05c8308ea6c5b40a33ccc6d1e11c9da1fbf497d81e0c",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where is the parser worker started and cancelled?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 217.271,
+        "rss_kib": 20476,
+        "sha256": "14e9775a115fc408ed770a28841d47e77f92dedf678d812f6f8cc571d61e0ac1",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 249.424,
+        "rss_kib": 20716,
+        "sha256": "14e9775a115fc408ed770a28841d47e77f92dedf678d812f6f8cc571d61e0ac1",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "jv_parse",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 289.637,
+        "rss_kib": 22616,
+        "sha256": "3c132aecb4f2ab2e0d3b8e159faf9725186a81d35855ef65531a50d5ecc327ec",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 354.531,
+        "rss_kib": 28396,
+        "sha256": "3c132aecb4f2ab2e0d3b8e159faf9725186a81d35855ef65531a50d5ecc327ec",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where does validation check the permitted age of a signed payload?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 81.449,
+        "rss_kib": 14280,
+        "sha256": "960d0b9d45cd2ea6b076ecfd7e1e1da8ec8670f94adc3de1df72f75931069907",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 66.568,
+        "rss_kib": 14240,
+        "sha256": "960d0b9d45cd2ea6b076ecfd7e1e1da8ec8670f94adc3de1df72f75931069907",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are values converted into typed command line parameters?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 410.554,
+        "rss_kib": 31928,
+        "sha256": "9aa001d653982e8ff971dee87ca9dfe1f087532d804290b995e696e49a36da9a",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 423.311,
+        "rss_kib": 34148,
+        "sha256": "9aa001d653982e8ff971dee87ca9dfe1f087532d804290b995e696e49a36da9a",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is padding restored before base64 decoding?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 100.742,
+        "rss_kib": 14080,
+        "sha256": "8775e0985afdc13ebad2b4bdaa340f5e60ac8b4713d51ba43b54b836ed9f319d",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 66.377,
+        "rss_kib": 13972,
+        "sha256": "8775e0985afdc13ebad2b4bdaa340f5e60ac8b4713d51ba43b54b836ed9f319d",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is padding restored before base64 decoding?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 70.324,
+        "rss_kib": 14080,
+        "sha256": "8775e0985afdc13ebad2b4bdaa340f5e60ac8b4713d51ba43b54b836ed9f319d",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 72.016,
+        "rss_kib": 13976,
+        "sha256": "8775e0985afdc13ebad2b4bdaa340f5e60ac8b4713d51ba43b54b836ed9f319d",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are error messages for a missing parameter formatted?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 391.989,
+        "rss_kib": 32024,
+        "sha256": "2cd66f25d5644d5c49608aa5b21c53e08bb4d165767397afb8b15b6d093d2ead",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 467.09,
+        "rss_kib": 34076,
+        "sha256": "2cd66f25d5644d5c49608aa5b21c53e08bb4d165767397afb8b15b6d093d2ead",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is hyperlink formatting implemented for search results?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 311.902,
+        "rss_kib": 24692,
+        "sha256": "994ceea7317b3c71335bdbe51e9f7768ebb7862f051f55e82237bdb34f78f442",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 382.526,
+        "rss_kib": 31632,
+        "sha256": "994ceea7317b3c71335bdbe51e9f7768ebb7862f051f55e82237bdb34f78f442",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where is a request path cleaned before dispatch?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 74.938,
+        "rss_kib": 14464,
+        "sha256": "f27948efed608a399f73376961c78f30928fc470a3e6fd17f18b2a95fc758564",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 82.888,
+        "rss_kib": 15104,
+        "sha256": "f27948efed608a399f73376961c78f30928fc470a3e6fd17f18b2a95fc758564",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where are allowed HTTP methods collected for CORS middleware?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 126.754,
+        "rss_kib": 14976,
+        "sha256": "6d090271788dbbd27f1a9c6e13de00cc6a7abedd894dfd9eb1f8aa8f42657088",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 87.756,
+        "rss_kib": 14464,
+        "sha256": "6d090271788dbbd27f1a9c6e13de00cc6a7abedd894dfd9eb1f8aa8f42657088",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where does validation check the permitted age of a signed payload?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 77.405,
+        "rss_kib": 14244,
+        "sha256": "960d0b9d45cd2ea6b076ecfd7e1e1da8ec8670f94adc3de1df72f75931069907",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 73.526,
+        "rss_kib": 14284,
+        "sha256": "960d0b9d45cd2ea6b076ecfd7e1e1da8ec8670f94adc3de1df72f75931069907",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does the input reader yield the next item?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 330.913,
+        "rss_kib": 27864,
+        "sha256": "cd86540679ffb5f8133a05c8308ea6c5b40a33ccc6d1e11c9da1fbf497d81e0c",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 284.441,
+        "rss_kib": 22248,
+        "sha256": "cd86540679ffb5f8133a05c8308ea6c5b40a33ccc6d1e11c9da1fbf497d81e0c",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is the regular expression matcher public API defined?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 317.086,
+        "rss_kib": 25024,
+        "sha256": "2c07389725b5c4ff733bfdaac3c9ce63477d283e15e2afe97badf9b1d1c89c0f",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 365.466,
+        "rss_kib": 32164,
+        "sha256": "2c07389725b5c4ff733bfdaac3c9ce63477d283e15e2afe97badf9b1d1c89c0f",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are duplicate model judgments cached?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 228.46,
+        "rss_kib": 20500,
+        "sha256": "7e9889b84d2706775b9aebb883b7d1d6310d07a1994e2f8b4bae6ce2516618d3",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 178.375,
+        "rss_kib": 20316,
+        "sha256": "7e9889b84d2706775b9aebb883b7d1d6310d07a1994e2f8b4bae6ce2516618d3",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does the router evict a Least Frequently Used cache entry?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 113.335,
+        "rss_kib": 14976,
+        "sha256": "78a8aa8ecc24bc8ac72e05069689a1265fb959cceee618567a095744bf13aed8",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 82.297,
+        "rss_kib": 14464,
+        "sha256": "78a8aa8ecc24bc8ac72e05069689a1265fb959cceee618567a095744bf13aed8",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Which module inventories eligible files?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 223.657,
+        "rss_kib": 20144,
+        "sha256": "9a68243ce409b2cab145a4f8096d26226654149e5e8b589e600dd6caece8d663",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 185.708,
+        "rss_kib": 20132,
+        "sha256": "9a68243ce409b2cab145a4f8096d26226654149e5e8b589e600dd6caece8d663",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where do file reads check symlinks and protected paths?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 201.823,
+        "rss_kib": 20316,
+        "sha256": "8c5bb5021f200ef44827befac6a176c84fb2f4ea8add26e2a1f0cbd7f8a99c05",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 222.518,
+        "rss_kib": 20608,
+        "sha256": "8c5bb5021f200ef44827befac6a176c84fb2f4ea8add26e2a1f0cbd7f8a99c05",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are source units split into bounded chunks?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 199.379,
+        "rss_kib": 20276,
+        "sha256": "d5cf50b857aa269c2abd10ed61d44314ebf64b4f29c5a680f96a2c46cb236910",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 233.176,
+        "rss_kib": 20672,
+        "sha256": "d5cf50b857aa269c2abd10ed61d44314ebf64b4f29c5a680f96a2c46cb236910",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are options and arguments registered by decorators?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 367.302,
+        "rss_kib": 31868,
+        "sha256": "26b58d78e11210b986bb132fdcb7e019e2a39896b2cde92254dce67c1ad307fe",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 467.014,
+        "rss_kib": 33804,
+        "sha256": "26b58d78e11210b986bb132fdcb7e019e2a39896b2cde92254dce67c1ad307fe",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is ripgrep's configuration environment variable read?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 408.669,
+        "rss_kib": 34536,
+        "sha256": "d1e86a137e64d89dab8d7309a7a7b66cb10908c9db5129460b715f3e1f62afc9",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 342.106,
+        "rss_kib": 26520,
+        "sha256": "d1e86a137e64d89dab8d7309a7a7b66cb10908c9db5129460b715f3e1f62afc9",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are file type categories classified by extension or shebang?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 220.203,
+        "rss_kib": 20436,
+        "sha256": "6d9a3026d53319540aecc65c05ce595f2fde5b938de2c15b2dd75b3650a4f5f1",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 229.492,
+        "rss_kib": 20696,
+        "sha256": "6d9a3026d53319540aecc65c05ce595f2fde5b938de2c15b2dd75b3650a4f5f1",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where are allowed HTTP methods collected for CORS middleware?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 76.172,
+        "rss_kib": 14464,
+        "sha256": "6d090271788dbbd27f1a9c6e13de00cc6a7abedd894dfd9eb1f8aa8f42657088",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 86.129,
+        "rss_kib": 14976,
+        "sha256": "6d090271788dbbd27f1a9c6e13de00cc6a7abedd894dfd9eb1f8aa8f42657088",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where is a command tested with simulated terminal input?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 417.479,
+        "rss_kib": 33888,
+        "sha256": "7e2e85d644a16aeec1111c3774a88b9db2ac3bfdd75dbc302131ff40477d6702",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 427.575,
+        "rss_kib": 31816,
+        "sha256": "7e2e85d644a16aeec1111c3774a88b9db2ac3bfdd75dbc302131ff40477d6702",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where is the parser worker started and cancelled?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 247.106,
+        "rss_kib": 20704,
+        "sha256": "14e9775a115fc408ed770a28841d47e77f92dedf678d812f6f8cc571d61e0ac1",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 229.325,
+        "rss_kib": 20388,
+        "sha256": "14e9775a115fc408ed770a28841d47e77f92dedf678d812f6f8cc571d61e0ac1",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are terminal escape codes stripped from text?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 412.079,
+        "rss_kib": 31828,
+        "sha256": "948e016aaeae058e1358516ba57bafe7739f895c5efafd9c82241216595fbaac",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 435.215,
+        "rss_kib": 33916,
+        "sha256": "948e016aaeae058e1358516ba57bafe7739f895c5efafd9c82241216595fbaac",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are request tokens estimated for a rate budget?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 212.111,
+        "rss_kib": 20308,
+        "sha256": "db3c3fd6114627aa13d99ec47f9b1177b8a412b3b8765ea4f20835403a1d6683",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 231.002,
+        "rss_kib": 20244,
+        "sha256": "db3c3fd6114627aa13d99ec47f9b1177b8a412b3b8765ea4f20835403a1d6683",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where are path template braces checked for balance?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 85.624,
+        "rss_kib": 14848,
+        "sha256": "e4a465e46d98331a0c2178db7811d041ab2d6ff9d9783cf24f783c41ab01585f",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 87.419,
+        "rss_kib": 14464,
+        "sha256": "e4a465e46d98331a0c2178db7811d041ab2d6ff9d9783cf24f783c41ab01585f",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where does the main command catch abort and exit?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 392.271,
+        "rss_kib": 34128,
+        "sha256": "a44ce1c28484987f74a8688323f7acba0f6d6bb2a9415447a256a86e57964a54",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 371.687,
+        "rss_kib": 32020,
+        "sha256": "a44ce1c28484987f74a8688323f7acba0f6d6bb2a9415447a256a86e57964a54",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does a route apply its middleware chain to a handler?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 73.971,
+        "rss_kib": 14592,
+        "sha256": "b805260a263a4be77112ab21f1a3cdac84794d51c3af947cede734d84e311143",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 99.041,
+        "rss_kib": 15104,
+        "sha256": "b805260a263a4be77112ab21f1a3cdac84794d51c3af947cede734d84e311143",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where is a parsed JSON value rendered into a string?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 271.413,
+        "rss_kib": 22484,
+        "sha256": "a32a839718585e9677412adf5d96259df1e7c2f113ad0329a184f288b3117676",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 343.991,
+        "rss_kib": 28236,
+        "sha256": "a32a839718585e9677412adf5d96259df1e7c2f113ad0329a184f288b3117676",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where does retrieval prune weak navigation branches?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 154.884,
+        "rss_kib": 19968,
+        "sha256": "29446df2002d8947c12f19b1fe40d1bfc1cacefed24e7ab8795872080e6c5b06",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 200.659,
+        "rss_kib": 20204,
+        "sha256": "29446df2002d8947c12f19b1fe40d1bfc1cacefed24e7ab8795872080e6c5b06",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Find the constant-time signature comparison.",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 65.71,
+        "rss_kib": 14268,
+        "sha256": "66773af34739e66f0be18ee0651391b1d9bfdca8501b891cb71b0969c89870a3",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 65.78,
+        "rss_kib": 14148,
+        "sha256": "66773af34739e66f0be18ee0651391b1d9bfdca8501b891cb71b0969c89870a3",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are terminal escape codes stripped from text?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 385.043,
+        "rss_kib": 31840,
+        "sha256": "948e016aaeae058e1358516ba57bafe7739f895c5efafd9c82241216595fbaac",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 428.462,
+        "rss_kib": 33924,
+        "sha256": "948e016aaeae058e1358516ba57bafe7739f895c5efafd9c82241216595fbaac",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is hyperlink formatting implemented for search results?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 412.575,
+        "rss_kib": 31628,
+        "sha256": "994ceea7317b3c71335bdbe51e9f7768ebb7862f051f55e82237bdb34f78f442",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 320.726,
+        "rss_kib": 24684,
+        "sha256": "994ceea7317b3c71335bdbe51e9f7768ebb7862f051f55e82237bdb34f78f442",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is a URL-friendly payload compressed if it saves space?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 86.897,
+        "rss_kib": 14240,
+        "sha256": "7145341ed60300bd4984f58a62890435db0c8f36258e4ecc223c5dae806209d4",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 66.793,
+        "rss_kib": 14316,
+        "sha256": "7145341ed60300bd4984f58a62890435db0c8f36258e4ecc223c5dae806209d4",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where does the library paginate terminal output?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 450.085,
+        "rss_kib": 33180,
+        "sha256": "c8d79735f18a3f8e3fedaa83a02d6d916cedf9785e10bc21c0b05b7c4fdda832",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 423.2,
+        "rss_kib": 31504,
+        "sha256": "c8d79735f18a3f8e3fedaa83a02d6d916cedf9785e10bc21c0b05b7c4fdda832",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where does the main command catch abort and exit?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 443.773,
+        "rss_kib": 31924,
+        "sha256": "a44ce1c28484987f74a8688323f7acba0f6d6bb2a9415447a256a86e57964a54",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 470.439,
+        "rss_kib": 34124,
+        "sha256": "a44ce1c28484987f74a8688323f7acba0f6d6bb2a9415447a256a86e57964a54",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where is a module library loaded from disk?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 350.889,
+        "rss_kib": 25568,
+        "sha256": "e842c99d23c3dec0cb6ab0ce75eab1f4314d7259138a2bc522f3d2b78d21c6b4",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 294.317,
+        "rss_kib": 20712,
+        "sha256": "e842c99d23c3dec0cb6ab0ce75eab1f4314d7259138a2bc522f3d2b78d21c6b4",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does a WebSocket client send a ping frame?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 330.129,
+        "rss_kib": 25724,
+        "sha256": "bda3cce5974fc076044301186b4e05361508eb9e320111cb5e33ef2b894d403e",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 284.626,
+        "rss_kib": 20992,
+        "sha256": "bda3cce5974fc076044301186b4e05361508eb9e320111cb5e33ef2b894d403e",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where does the library paginate terminal output?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 350.486,
+        "rss_kib": 31484,
+        "sha256": "c8d79735f18a3f8e3fedaa83a02d6d916cedf9785e10bc21c0b05b7c4fdda832",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 416.297,
+        "rss_kib": 33184,
+        "sha256": "c8d79735f18a3f8e3fedaa83a02d6d916cedf9785e10bc21c0b05b7c4fdda832",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where are path template braces checked for balance?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 92.021,
+        "rss_kib": 14464,
+        "sha256": "e4a465e46d98331a0c2178db7811d041ab2d6ff9d9783cf24f783c41ab01585f",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 106.086,
+        "rss_kib": 14848,
+        "sha256": "e4a465e46d98331a0c2178db7811d041ab2d6ff9d9783cf24f783c41ab01585f",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is a URL-friendly payload compressed if it saves space?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 72.358,
+        "rss_kib": 14240,
+        "sha256": "7145341ed60300bd4984f58a62890435db0c8f36258e4ecc223c5dae806209d4",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 73.172,
+        "rss_kib": 14280,
+        "sha256": "7145341ed60300bd4984f58a62890435db0c8f36258e4ecc223c5dae806209d4",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does a route apply its middleware chain to a handler?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 74.84,
+        "rss_kib": 14464,
+        "sha256": "b805260a263a4be77112ab21f1a3cdac84794d51c3af947cede734d84e311143",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 85.989,
+        "rss_kib": 15104,
+        "sha256": "b805260a263a4be77112ab21f1a3cdac84794d51c3af947cede734d84e311143",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where is a command tested with simulated terminal input?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 428.575,
+        "rss_kib": 33888,
+        "sha256": "7e2e85d644a16aeec1111c3774a88b9db2ac3bfdd75dbc302131ff40477d6702",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 385.445,
+        "rss_kib": 31804,
+        "sha256": "7e2e85d644a16aeec1111c3774a88b9db2ac3bfdd75dbc302131ff40477d6702",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Which module inventories eligible files?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 221.745,
+        "rss_kib": 20140,
+        "sha256": "9a68243ce409b2cab145a4f8096d26226654149e5e8b589e600dd6caece8d663",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 188.587,
+        "rss_kib": 20128,
+        "sha256": "9a68243ce409b2cab145a4f8096d26226654149e5e8b589e600dd6caece8d663",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where is a request path cleaned before dispatch?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 95.87,
+        "rss_kib": 14976,
+        "sha256": "f27948efed608a399f73376961c78f30928fc470a3e6fd17f18b2a95fc758564",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 96.707,
+        "rss_kib": 14464,
+        "sha256": "f27948efed608a399f73376961c78f30928fc470a3e6fd17f18b2a95fc758564",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does ripgrep train its neural embedding model?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 404.392,
+        "rss_kib": 33080,
+        "sha256": "1afa0a8dc24d9bdd09150071c29a81245152cb141dd3c131a84a95c234b2ae47",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 343.057,
+        "rss_kib": 25560,
+        "sha256": "1afa0a8dc24d9bdd09150071c29a81245152cb141dd3c131a84a95c234b2ae47",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are values converted into typed command line parameters?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 441.994,
+        "rss_kib": 34148,
+        "sha256": "9aa001d653982e8ff971dee87ca9dfe1f087532d804290b995e696e49a36da9a",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 411.753,
+        "rss_kib": 31936,
+        "sha256": "9aa001d653982e8ff971dee87ca9dfe1f087532d804290b995e696e49a36da9a",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are request tokens estimated for a rate budget?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 185.871,
+        "rss_kib": 20296,
+        "sha256": "db3c3fd6114627aa13d99ec47f9b1177b8a412b3b8765ea4f20835403a1d6683",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 213.562,
+        "rss_kib": 20488,
+        "sha256": "db3c3fd6114627aa13d99ec47f9b1177b8a412b3b8765ea4f20835403a1d6683",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where is a parsed JSON value rendered into a string?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 280.711,
+        "rss_kib": 22488,
+        "sha256": "a32a839718585e9677412adf5d96259df1e7c2f113ad0329a184f288b3117676",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 359.081,
+        "rss_kib": 28240,
+        "sha256": "a32a839718585e9677412adf5d96259df1e7c2f113ad0329a184f288b3117676",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where is a module library loaded from disk?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 303.298,
+        "rss_kib": 25564,
+        "sha256": "e842c99d23c3dec0cb6ab0ce75eab1f4314d7259138a2bc522f3d2b78d21c6b4",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 247.581,
+        "rss_kib": 20712,
+        "sha256": "e842c99d23c3dec0cb6ab0ce75eab1f4314d7259138a2bc522f3d2b78d21c6b4",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Find the constant-time signature comparison.",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 68.867,
+        "rss_kib": 14264,
+        "sha256": "66773af34739e66f0be18ee0651391b1d9bfdca8501b891cb71b0969c89870a3",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 73.097,
+        "rss_kib": 14152,
+        "sha256": "66773af34739e66f0be18ee0651391b1d9bfdca8501b891cb71b0969c89870a3",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "jv_parse",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 312.766,
+        "rss_kib": 22492,
+        "sha256": "3c132aecb4f2ab2e0d3b8e159faf9725186a81d35855ef65531a50d5ecc327ec",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 371.793,
+        "rss_kib": 28396,
+        "sha256": "3c132aecb4f2ab2e0d3b8e159faf9725186a81d35855ef65531a50d5ecc327ec",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where does the CLI choose the endpoint for a selected provider?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 194.479,
+        "rss_kib": 20420,
+        "sha256": "b53ed3eeb928284365c5bbd20768ca5e06085c4527eb2c448ea9b735f6e134b4",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 223.732,
+        "rss_kib": 20448,
+        "sha256": "b53ed3eeb928284365c5bbd20768ca5e06085c4527eb2c448ea9b735f6e134b4",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is a database connection pool rebalanced?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 54.912,
+        "rss_kib": 13696,
+        "sha256": "6cbd0a94ed17b86776a024a50fe3dbd9f49c7414dca36cc59521291c563fa471",
+        "hits": 0
+      },
+      "baseline": {
+        "ms": 49.303,
+        "rss_kib": 13696,
+        "sha256": "6cbd0a94ed17b86776a024a50fe3dbd9f49c7414dca36cc59521291c563fa471",
+        "hits": 0
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are provider request retries and backoff handled?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 198.634,
+        "rss_kib": 20260,
+        "sha256": "84f57022f299c23fcca6b0d4184efbf5416c507ed38985e2333abbbc4dc6bb92",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 202.064,
+        "rss_kib": 20560,
+        "sha256": "84f57022f299c23fcca6b0d4184efbf5416c507ed38985e2333abbbc4dc6bb92",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "jevgrep",
+      "query": "Where are source units split into bounded chunks?",
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 235.458,
+        "rss_kib": 20736,
+        "sha256": "d5cf50b857aa269c2abd10ed61d44314ebf64b4f29c5a680f96a2c46cb236910",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 199.36,
+        "rss_kib": 20276,
+        "sha256": "d5cf50b857aa269c2abd10ed61d44314ebf64b4f29c5a680f96a2c46cb236910",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is the regular expression matcher public API defined?",
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 300.512,
+        "rss_kib": 25028,
+        "sha256": "2c07389725b5c4ff733bfdaac3c9ce63477d283e15e2afe97badf9b1d1c89c0f",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 375.162,
+        "rss_kib": 32168,
+        "sha256": "2c07389725b5c4ff733bfdaac3c9ce63477d283e15e2afe97badf9b1d1c89c0f",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does a WebSocket client send a ping frame?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 248.572,
+        "rss_kib": 20992,
+        "sha256": "bda3cce5974fc076044301186b4e05361508eb9e320111cb5e33ef2b894d403e",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 306.426,
+        "rss_kib": 25724,
+        "sha256": "bda3cce5974fc076044301186b4e05361508eb9e320111cb5e33ef2b894d403e",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are argument tokens parsed into options?",
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "ms": 403.384,
+        "rss_kib": 31908,
+        "sha256": "d7ad87712a3cda0c535448451980ea7cc8144a35f3d60c9013511342314bb4b6",
+        "hits": 5
+      },
+      "baseline": {
+        "ms": 410.297,
+        "rss_kib": 34080,
+        "sha256": "d7ad87712a3cda0c535448451980ea7cc8144a35f3d60c9013511342314bb4b6",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "click",
+      "query": "Where are error messages for a missing parameter formatted?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 402.332,
+        "rss_kib": 34092,
+        "sha256": "2cd66f25d5644d5c49608aa5b21c53e08bb4d165767397afb8b15b6d093d2ead",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 387.442,
+        "rss_kib": 32024,
+        "sha256": "2cd66f25d5644d5c49608aa5b21c53e08bb4d165767397afb8b15b6d093d2ead",
+        "hits": 5
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does ripgrep train its neural embedding model?",
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "ms": 442.629,
+        "rss_kib": 33076,
+        "sha256": "1afa0a8dc24d9bdd09150071c29a81245152cb141dd3c131a84a95c234b2ae47",
+        "hits": 5
+      },
+      "candidate": {
+        "ms": 365.264,
+        "rss_kib": 25560,
+        "sha256": "1afa0a8dc24d9bdd09150071c29a81245152cb141dd3c131a84a95c234b2ae47",
+        "hits": 5
+      }
+    }
+  ],
+  "additional_modes": [
+    {
+      "repo": "hold-its",
+      "flags": [
+        "--literal"
+      ],
+      "sha256": "acf149894c48a6b02c81da54be16d0cb50272e30d3a02901d03f859b11aa4cb3"
+    },
+    {
+      "repo": "hold-its",
+      "flags": [
+        "--strong-only"
+      ],
+      "sha256": "4c9a374edd380274ecd4c63279fc38ea1c16ce1e91d14991a42ac06c689a2c67"
+    },
+    {
+      "repo": "hold-its",
+      "flags": [
+        "--max-excerpt-bytes",
+        "640"
+      ],
+      "sha256": "6a602deb4e932d0f3234764d6fabbe9a5cd959854e240c53382a217c85c306f9"
+    },
+    {
+      "repo": "hold-jq",
+      "flags": [
+        "--literal"
+      ],
+      "sha256": "a0790a7bfb04f19ec4c38186d46f9ad918d915cd981e7fd4017488a56eea6759"
+    },
+    {
+      "repo": "hold-jq",
+      "flags": [
+        "--strong-only"
+      ],
+      "sha256": "a038b2128bf8ff7b8a543d8a720c3c0aa941d5fa2d8c700d03696021bdb8e127"
+    },
+    {
+      "repo": "hold-jq",
+      "flags": [
+        "--max-excerpt-bytes",
+        "640"
+      ],
+      "sha256": "59ffd287f89e2d3f37ab05a1a34f44b13802e5d016049ce1a38424c15cd7aed7"
+    },
+    {
+      "repo": "hold-mux",
+      "flags": [
+        "--literal"
+      ],
+      "sha256": "c3f76985406d6ed3419702eb5f63aebf5b5c660d8e6753d5f2d1a674183f3b7c"
+    },
+    {
+      "repo": "hold-mux",
+      "flags": [
+        "--strong-only"
+      ],
+      "sha256": "3111346e2106eba5f84f7c07b557db0571a3efa847d9d29b84ee98d234244be0"
+    },
+    {
+      "repo": "hold-mux",
+      "flags": [
+        "--max-excerpt-bytes",
+        "640"
+      ],
+      "sha256": "1f56b531aa4ea0a4519fe3f04b1caee8bd76ce0d146a98107a2c3cdc0f5b3490"
+    },
+    {
+      "repo": "hold-rg",
+      "flags": [
+        "--literal"
+      ],
+      "sha256": "dded574323b05306316ce3070a44c6129818a3df1b22889580009b2de517bd79"
+    },
+    {
+      "repo": "hold-rg",
+      "flags": [
+        "--strong-only"
+      ],
+      "sha256": "bd8efcf6c71a96732d5b05f168f465db45d58b391a78b240738cfe5e609d67ff"
+    },
+    {
+      "repo": "hold-rg",
+      "flags": [
+        "--max-excerpt-bytes",
+        "640"
+      ],
+      "sha256": "4b0db0e0d4a3b2fd875bd17447af0c72e0ff4e365a869557c8c90854f345bdbf"
+    },
+    {
+      "repo": "jevgrep",
+      "flags": [
+        "--literal"
+      ],
+      "sha256": "844ebd62b61bdbc3c8dfbbc87be831a044eef23135dc209064e8c522b97a2d1b"
+    },
+    {
+      "repo": "jevgrep",
+      "flags": [
+        "--strong-only"
+      ],
+      "sha256": "5df3552fbc89ce1f000c3598071f849d880fa00e433985ec196a6bae17d7f154"
+    },
+    {
+      "repo": "jevgrep",
+      "flags": [
+        "--max-excerpt-bytes",
+        "640"
+      ],
+      "sha256": "b73a576cc46a406448f73c557df659b10fc19fe86484afd8934b8cd54315c53f"
+    },
+    {
+      "repo": "click",
+      "flags": [
+        "--literal"
+      ],
+      "sha256": "2b70dcafe2e38df86cc7a15992c8c6c62ab020e3c2e2f61f506a8958f9c95bd5"
+    },
+    {
+      "repo": "click",
+      "flags": [
+        "--strong-only"
+      ],
+      "sha256": "380e22de662483ebf8987f10c520cb57337db2df286f1a3ef6cb380ff6af0546"
+    },
+    {
+      "repo": "click",
+      "flags": [
+        "--max-excerpt-bytes",
+        "640"
+      ],
+      "sha256": "554933d6bb9e87af7845c9ac2a53b7427046fb45d6a64625ef19900bf7f03d7e"
+    }
+  ]
+}

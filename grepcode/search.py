@@ -3,6 +3,7 @@
 import ast
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache, partial
 from math import log
 import os
 from pathlib import Path, PureWindowsPath
@@ -71,13 +72,28 @@ class Chunk:
     labels: frozenset
 
 
-def tokens(text):
+def word_parts(word):
+    if word.islower() or word.isdigit():
+        return (word,)
+    normalized = word.lower()
+    parts = CAMEL.split(word)
+    if len(parts) == 1:
+        return (normalized,)
+    return (normalized, *(part.lower() for part in parts))
+
+
+def tokens(text, split_word=word_parts):
     for match in TOKEN.finditer(text):
-        word = match[0]
-        parts = CAMEL.split(word)
-        yield word.lower()
-        if len(parts) > 1:
-            yield from (p.lower() for p in parts)
+        yield from split_word(match[0])
+
+
+def search_tokenizer():
+    cached = lru_cache(maxsize=4096)(word_parts)
+
+    def split_word(word):
+        return cached(word) if len(word) <= 64 else word_parts(word)
+
+    return partial(tokens, split_word=split_word)
 
 
 def discover(root):
@@ -187,7 +203,7 @@ def spans(source, lines, path):
     return found
 
 
-def split(path, source):
+def split(path, source, tokenize=tokens):
     lines = source_lines(source)
     marks = dict(spans(source, lines, path))
     marks.setdefault(0, "")
@@ -200,8 +216,8 @@ def split(path, source):
             if not any(line.strip() for line in lines[left:right]):
                 continue
             data = "".join(lines[left:right])
-            yield Chunk(path, left + 1, right, data, label, Counter(tokens(data)),
-                        frozenset(tokens(path + " " + label)))
+            yield Chunk(path, left + 1, right, data, label, Counter(tokenize(data)),
+                        frozenset(tokenize(path + " " + label)))
             if right == end:
                 break
 
@@ -371,7 +387,8 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
            strong_only=False):
     totals, skipped = scan_state(), Counter()
     quoted = phrases(query)
-    originals, weights = query_fields(query, tokens, STOP, ALIASES)
+    tokenize = search_tokenizer()
+    originals, weights = query_fields(query, tokenize, STOP, ALIASES)
     # A split identifier token is always a substring of the lowercased input.
     # Skip parsing definitely irrelevant files; still count them for IDF.
     pattern = (re.compile("|".join(map(re.escape, sorted(weights))))
@@ -386,19 +403,19 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
             if (pattern and source.isascii() and not
                     (pattern.search(name.lower()) or pattern.search(source.lower()))):
                 continue
-            chunks.extend(split(name, source))
+            chunks.extend(split(name, source, tokenize))
             continue
         digest = sha256(source.encode("utf-8")).hexdigest()
         parsed = snapshots.get(name, digest, source)
         if parsed is None:
-            parsed = list(split(name, source))
+            parsed = list(split(name, source, tokenize))
             snapshots.put(name, digest, parsed)
         chunks.extend(parsed)
     collect_status(totals, skipped)
     if snapshots is not None and not totals["partial"]:
         snapshots.prune()
     ranked = rank(query, chunks, True) if literal else field_rank(
-        query, chunks, tokens=tokens, originals=originals, weights=weights, quoted=quoted,
+        query, chunks, tokens=tokenize, originals=originals, weights=weights, quoted=quoted,
         document_count=document_count)
     qualifies = (evidence_gate(query, originals, quoted, ALIASES, literal=literal)
                  if strong_only else None)

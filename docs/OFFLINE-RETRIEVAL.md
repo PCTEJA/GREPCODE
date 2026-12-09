@@ -64,3 +64,21 @@ With a tight source-byte cap, GREPCODE now looks for a contiguous window that co
 With a **640-byte total excerpt cap** on 12 new navigation probes from the four pinned transfer repositories, the expected line appeared in **6/12** excerpts, up from **5/12**, with the same expected-file top-five rate (**11/12**). With the normal cap on the existing transfer probes, expected file and line counts were unchanged (**15/16** and **8/16**). This is a small paired diagnostic, not a speed claim or representative quality estimate.
 
 Reproduce against [the prior main commit](https://github.com/PCTEJA/GREPCODE/tree/8d18b61b94bc99113aa974244c56d2fefc803162) with `python benchmarks/transfer.py /path/to/baseline . /path/to/corpora --compact`. See [questions](../benchmarks/compact.json) and [raw results](../benchmarks/compact-results.json).
+
+## Offline speed and memory
+
+GREPCODE now reuses normalized identifiers within each search. The in-memory cache is bounded to 4,096 entries, skips words longer than 64 characters, and is discarded at the end of the search. It adds no on-disk storage or network traffic.
+
+On one Linux host (AMD EPYC 9V74, Python 3.12), 38 queries repeated twice across six pinned public checkouts produced **76 pairs with byte-for-byte identical JSON**. Another 18 pairs verified literal, strong-only and compact modes. These are same-host comparisons with the previous GREPCODE, not tests of Jevgrep's hosted model.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Median CLI time, pooled | 252.11 ms | 231.14 ms |
+| p95 CLI time, pooled | 467.09 ms | 427.58 ms |
+| Maximum observed process peak RSS | 33.8 MiB | 31.3 MiB |
+| ripgrep checkout: median CLI time | 410.62 ms | 342.58 ms |
+| ripgrep checkout: median process peak RSS | 32.3 MiB | 25.0 MiB |
+
+Process startup is included. Pair order was randomized and the filesystem cache was not flushed. The aggregate improved but not every tail did: Click's p95 was 476.5 → 523.5 ms in this run, and the tiny ItsDangerous checkout's median was roughly flat. The result is not a hardware requirement or a universal speed guarantee.
+
+Run `python benchmarks/performance.py /path/to/baseline . /path/to/corpora /path/to/jevgrep /path/to/click` on Linux. Use baseline `78e0e750386214c2018df3fa16dd1d2254a14ef2`; input commits and every measurement are in the [raw report](../benchmarks/performance-results.json).

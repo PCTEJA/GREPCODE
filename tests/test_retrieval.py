@@ -7,7 +7,7 @@ from contextlib import closing
 from tempfile import TemporaryDirectory
 import unittest
 
-from grepcode.search import inventory, search
+from grepcode.search import inventory, search, search_tokenizer
 from grepcode.team import load_policy
 
 
@@ -143,6 +143,15 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual((first["start_line"], first["end_line"]), (3, 4))
         self.assertEqual(first["source"], "retry = job\r\ndeadline = cfg\r\n")
         self.assertLessEqual(output["excerpt_bytes"], 32)
+
+    def test_search_tokenizer_keeps_case_boundaries_and_bypasses_long_terms(self):
+        normalize = search_tokenizer()
+        long_word = "x" * 100
+        token_list = list(normalize(f"HTTP2API retryJob {long_word} HTTP2API 123"))
+        self.assertEqual(token_list, [
+            "http2api", "http2", "api", "retryjob", "retry", "job",
+            long_word, "http2api", "http2", "api", "123",
+        ])
 
     def test_prefilter_keeps_identifier_and_cache_parity(self):
         self.put("functional.py", "def unrelated(): pass\n")

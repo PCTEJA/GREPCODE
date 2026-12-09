@@ -56,3 +56,11 @@ python benchmarks/transfer.py ../grepcode-v02 . /path/to/corpora
 The questions are single-author probes on ItsDangerous, jq, Gorilla Mux and ripgrep, not a representative holdout or a head-to-head against Jevgrep. Turn the flag off when discovery matters more than avoiding guesses. The rule checks the containing source chunk; review what the returned lines actually show. Line numbering now preserves physical newlines even when a source string contains a Unicode separator, with cache parity tested. Cache format changed; use a fresh path for older caches.
 
 Reproduce with `python benchmarks/transfer.py . . /path/to/corpora --precision`. See [questions](../benchmarks/precision.json) and [raw results](../benchmarks/precision-results.json).
+
+## Compact excerpts
+
+With a tight source-byte cap, GREPCODE now looks for a contiguous window that covers more direct query terms together. For a clearly matched symbol it also prefers lines that contain that name. Source lines and byte caps remain unchanged, and quoted matching keeps its previous behavior.
+
+With a **640-byte total excerpt cap** on 12 new navigation probes from the four pinned transfer repositories, the expected line appeared in **6/12** excerpts, up from **5/12**, with the same expected-file top-five rate (**11/12**). With the normal cap on the existing transfer probes, expected file and line counts were unchanged (**15/16** and **8/16**). This is a small paired diagnostic, not a speed claim or representative quality estimate.
+
+Reproduce against [the prior main commit](https://github.com/PCTEJA/GREPCODE/tree/8d18b61b94bc99113aa974244c56d2fefc803162) with `python benchmarks/transfer.py /path/to/baseline . /path/to/corpora --compact`. See [questions](../benchmarks/compact.json) and [raw results](../benchmarks/compact-results.json).

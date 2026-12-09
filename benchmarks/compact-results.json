@@ -1,0 +1,1121 @@
+{
+  "cohort": "single-author compact excerpt probes, not a blind holdout",
+  "max_excerpt_bytes": 640,
+  "arms": {
+    "baseline": "normal",
+    "candidate": "normal"
+  },
+  "baseline_commit": "8d18b61b94bc99113aa974244c56d2fefc803162",
+  "candidate_commit": "83e8e08d8ac8e888c4ac8a07aabe738520ec3ebd",
+  "candidate_tracked_changes": false,
+  "summary": {
+    "baseline": {
+      "n": 12,
+      "failures": 0,
+      "top1": 9,
+      "top5": 11,
+      "mrr_at_5": 0.8333,
+      "p50_ms": 226.35,
+      "p95_ms": 440.128,
+      "correct_span": 5,
+      "no_answer_n": 0,
+      "no_answer_failures": 0,
+      "no_answer_false_positives": 0
+    },
+    "candidate": {
+      "n": 12,
+      "failures": 0,
+      "top1": 9,
+      "top5": 11,
+      "mrr_at_5": 0.8333,
+      "p50_ms": 223.89,
+      "p95_ms": 438.224,
+      "correct_span": 6,
+      "no_answer_n": 0,
+      "no_answer_failures": 0,
+      "no_answer_false_positives": 0
+    }
+  },
+  "observations": [
+    {
+      "repo": "hold-its",
+      "query": "Where does the signer derive a key from the secret and salt?",
+      "path": "src/itsdangerous/signer.py",
+      "line": 182,
+      "candidate": {
+        "status": "ok",
+        "ms": 90.33,
+        "bytes": 1624,
+        "paths": [
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/serializer.py",
+          "tests/test_itsdangerous/test_signer.py",
+          "tests/test_itsdangerous/test_serializer.py",
+          "src/itsdangerous/timed.py"
+        ],
+        "spans": [
+          [
+            "src/itsdangerous/signer.py",
+            182,
+            182
+          ],
+          [
+            "src/itsdangerous/serializer.py",
+            208,
+            210
+          ],
+          [
+            "tests/test_itsdangerous/test_signer.py",
+            76,
+            79
+          ],
+          [
+            "tests/test_itsdangerous/test_serializer.py",
+            186,
+            187
+          ],
+          [
+            "src/itsdangerous/timed.py",
+            201,
+            204
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 66.643,
+        "bytes": 1696,
+        "paths": [
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/serializer.py",
+          "tests/test_itsdangerous/test_signer.py",
+          "tests/test_itsdangerous/test_serializer.py",
+          "src/itsdangerous/timed.py"
+        ],
+        "spans": [
+          [
+            "src/itsdangerous/signer.py",
+            203,
+            205
+          ],
+          [
+            "src/itsdangerous/serializer.py",
+            190,
+            192
+          ],
+          [
+            "tests/test_itsdangerous/test_signer.py",
+            76,
+            79
+          ],
+          [
+            "tests/test_itsdangerous/test_serializer.py",
+            186,
+            187
+          ],
+          [
+            "src/itsdangerous/timed.py",
+            198,
+            202
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where does the serializer build a signer for a given salt?",
+      "path": "src/itsdangerous/serializer.py",
+      "line": 278,
+      "baseline": {
+        "status": "ok",
+        "ms": 70.604,
+        "bytes": 1654,
+        "paths": [
+          "src/itsdangerous/serializer.py",
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/timed.py",
+          "tests/test_itsdangerous/test_serializer.py",
+          "src/itsdangerous/__init__.py"
+        ],
+        "spans": [
+          [
+            "src/itsdangerous/serializer.py",
+            40,
+            41
+          ],
+          [
+            "src/itsdangerous/signer.py",
+            132,
+            133
+          ],
+          [
+            "src/itsdangerous/timed.py",
+            170,
+            171
+          ],
+          [
+            "tests/test_itsdangerous/test_serializer.py",
+            122,
+            124
+          ],
+          [
+            "src/itsdangerous/__init__.py",
+            9,
+            10
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 72.952,
+        "bytes": 1672,
+        "paths": [
+          "src/itsdangerous/serializer.py",
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/timed.py",
+          "tests/test_itsdangerous/test_serializer.py",
+          "src/itsdangerous/__init__.py"
+        ],
+        "spans": [
+          [
+            "src/itsdangerous/serializer.py",
+            40,
+            41
+          ],
+          [
+            "src/itsdangerous/signer.py",
+            154,
+            159
+          ],
+          [
+            "src/itsdangerous/timed.py",
+            170,
+            171
+          ],
+          [
+            "tests/test_itsdangerous/test_serializer.py",
+            122,
+            124
+          ],
+          [
+            "src/itsdangerous/__init__.py",
+            13,
+            14
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where does a timestamp signer get its current timestamp?",
+      "path": "src/itsdangerous/timed.py",
+      "line": 29,
+      "baseline": {
+        "status": "ok",
+        "ms": 77.232,
+        "bytes": 1588,
+        "paths": [
+          "src/itsdangerous/timed.py",
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/__init__.py",
+          "tests/test_itsdangerous/test_timed.py",
+          "tests/test_itsdangerous/test_signer.py"
+        ],
+        "spans": [
+          [
+            "src/itsdangerous/timed.py",
+            29,
+            31
+          ],
+          [
+            "src/itsdangerous/signer.py",
+            215,
+            216
+          ],
+          [
+            "src/itsdangerous/__init__.py",
+            14,
+            15
+          ],
+          [
+            "tests/test_itsdangerous/test_timed.py",
+            29,
+            29
+          ],
+          [
+            "tests/test_itsdangerous/test_signer.py",
+            14,
+            17
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 72.2,
+        "bytes": 1598,
+        "paths": [
+          "src/itsdangerous/timed.py",
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/__init__.py",
+          "tests/test_itsdangerous/test_timed.py",
+          "tests/test_itsdangerous/test_signer.py"
+        ],
+        "spans": [
+          [
+            "src/itsdangerous/timed.py",
+            29,
+            31
+          ],
+          [
+            "src/itsdangerous/signer.py",
+            218,
+            221
+          ],
+          [
+            "src/itsdangerous/__init__.py",
+            15,
+            16
+          ],
+          [
+            "tests/test_itsdangerous/test_timed.py",
+            29,
+            29
+          ],
+          [
+            "tests/test_itsdangerous/test_signer.py",
+            14,
+            17
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does jq load the entire input file?",
+      "path": "src/jv_file.c",
+      "line": 12,
+      "baseline": {
+        "status": "ok",
+        "ms": 349.609,
+        "bytes": 1410,
+        "paths": [
+          "tests/jq_fuzz_load_file.c",
+          "src/jv_file.c",
+          "src/main.c",
+          "src/linker.c",
+          "src/util.c"
+        ],
+        "spans": [
+          [
+            "tests/jq_fuzz_load_file.c",
+            12,
+            18
+          ],
+          [
+            "src/jv_file.c",
+            12,
+            12
+          ],
+          [
+            "src/main.c",
+            96,
+            96
+          ],
+          [
+            "src/linker.c",
+            416,
+            416
+          ],
+          [
+            "src/util.c",
+            322,
+            322
+          ]
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 361.764,
+        "bytes": 1406,
+        "paths": [
+          "tests/jq_fuzz_load_file.c",
+          "src/jv_file.c",
+          "src/main.c",
+          "src/linker.c",
+          "src/util.c"
+        ],
+        "spans": [
+          [
+            "tests/jq_fuzz_load_file.c",
+            16,
+            20
+          ],
+          [
+            "src/jv_file.c",
+            12,
+            12
+          ],
+          [
+            "src/main.c",
+            96,
+            96
+          ],
+          [
+            "src/linker.c",
+            416,
+            416
+          ],
+          [
+            "src/util.c",
+            322,
+            322
+          ]
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "jq_init",
+      "path": "src/execute.c",
+      "line": 1075,
+      "candidate": {
+        "status": "ok",
+        "ms": 357.443,
+        "bytes": 1599,
+        "paths": [
+          "src/execute.c",
+          "src/util.c",
+          "src/jv_alloc.c",
+          "src/lexer.c",
+          "src/lexer.h"
+        ],
+        "spans": [
+          [
+            "src/execute.c",
+            1075,
+            1080
+          ],
+          [
+            "src/util.c",
+            265,
+            266
+          ],
+          [
+            "src/jv_alloc.c",
+            76,
+            82
+          ],
+          [
+            "src/lexer.c",
+            100,
+            107
+          ],
+          [
+            "src/lexer.h",
+            104,
+            111
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 344.181,
+        "bytes": 1521,
+        "paths": [
+          "src/execute.c",
+          "src/util.c",
+          "src/jv_alloc.c",
+          "src/lexer.c",
+          "src/lexer.h"
+        ],
+        "spans": [
+          [
+            "src/execute.c",
+            1075,
+            1080
+          ],
+          [
+            "src/util.c",
+            265,
+            266
+          ],
+          [
+            "src/jv_alloc.c",
+            70,
+            71
+          ],
+          [
+            "src/lexer.c",
+            97,
+            103
+          ],
+          [
+            "src/lexer.h",
+            101,
+            107
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does jq read a nested value by a path?",
+      "path": "src/jv_aux.c",
+      "line": 405,
+      "candidate": {
+        "status": "ok",
+        "ms": 438.224,
+        "bytes": 1592,
+        "paths": [
+          "src/execute.c",
+          "src/util.c",
+          "docs/content/tutorial/default.yml",
+          "src/main.c",
+          "src/linker.c"
+        ],
+        "spans": [
+          [
+            "src/execute.c",
+            266,
+            268
+          ],
+          [
+            "src/util.c",
+            84,
+            86
+          ],
+          [
+            "docs/content/tutorial/default.yml",
+            330,
+            334
+          ],
+          [
+            "src/main.c",
+            99,
+            99
+          ],
+          [
+            "src/linker.c",
+            89,
+            93
+          ]
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 356.637,
+        "bytes": 1524,
+        "paths": [
+          "src/execute.c",
+          "src/util.c",
+          "docs/content/tutorial/default.yml",
+          "src/main.c",
+          "src/linker.c"
+        ],
+        "spans": [
+          [
+            "src/execute.c",
+            235,
+            235
+          ],
+          [
+            "src/util.c",
+            83,
+            85
+          ],
+          [
+            "docs/content/tutorial/default.yml",
+            323,
+            323
+          ],
+          [
+            "src/main.c",
+            92,
+            92
+          ],
+          [
+            "src/linker.c",
+            58,
+            58
+          ]
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does the router register a route by name?",
+      "path": "mux.go",
+      "line": 323,
+      "baseline": {
+        "status": "ok",
+        "ms": 108.516,
+        "bytes": 1552,
+        "paths": [
+          "doc.go",
+          "mux.go",
+          "route.go",
+          "middleware_test.go",
+          "old_test.go"
+        ],
+        "spans": [
+          [
+            "doc.go",
+            28,
+            31
+          ],
+          [
+            "mux.go",
+            323,
+            326
+          ],
+          [
+            "route.go",
+            17,
+            19
+          ],
+          [
+            "middleware_test.go",
+            472,
+            473
+          ],
+          [
+            "old_test.go",
+            548,
+            551
+          ]
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 86.615,
+        "bytes": 1555,
+        "paths": [
+          "doc.go",
+          "mux.go",
+          "route.go",
+          "middleware_test.go",
+          "old_test.go"
+        ],
+        "spans": [
+          [
+            "doc.go",
+            44,
+            46
+          ],
+          [
+            "mux.go",
+            323,
+            326
+          ],
+          [
+            "route.go",
+            21,
+            26
+          ],
+          [
+            "middleware_test.go",
+            488,
+            492
+          ],
+          [
+            "old_test.go",
+            547,
+            549
+          ]
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does a route mark itself as build-only?",
+      "path": "route.go",
+      "line": 126,
+      "baseline": {
+        "status": "ok",
+        "ms": 82.655,
+        "bytes": 1500,
+        "paths": [
+          "route.go",
+          "mux.go",
+          "doc.go",
+          "regexp.go",
+          "mux_test.go"
+        ],
+        "spans": [
+          [
+            "route.go",
+            126,
+            130
+          ],
+          [
+            "mux.go",
+            390,
+            393
+          ],
+          [
+            "doc.go",
+            216,
+            218
+          ],
+          [
+            "regexp.go",
+            26,
+            31
+          ],
+          [
+            "mux_test.go",
+            1163,
+            1166
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 90.198,
+        "bytes": 1474,
+        "paths": [
+          "route.go",
+          "mux.go",
+          "doc.go",
+          "regexp.go",
+          "mux_test.go"
+        ],
+        "spans": [
+          [
+            "route.go",
+            126,
+            130
+          ],
+          [
+            "mux.go",
+            390,
+            393
+          ],
+          [
+            "doc.go",
+            216,
+            218
+          ],
+          [
+            "regexp.go",
+            36,
+            38
+          ],
+          [
+            "mux_test.go",
+            1163,
+            1166
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does a route add a custom request matcher?",
+      "path": "route.go",
+      "line": 382,
+      "baseline": {
+        "status": "ok",
+        "ms": 90.309,
+        "bytes": 1603,
+        "paths": [
+          "route.go",
+          "doc.go",
+          "mux.go",
+          "old_test.go",
+          "mux_test.go"
+        ],
+        "spans": [
+          [
+            "route.go",
+            285,
+            293
+          ],
+          [
+            "doc.go",
+            96,
+            99
+          ],
+          [
+            "mux.go",
+            349,
+            352
+          ],
+          [
+            "old_test.go",
+            416,
+            419
+          ],
+          [
+            "mux_test.go",
+            2898,
+            2898
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 80.026,
+        "bytes": 1717,
+        "paths": [
+          "route.go",
+          "doc.go",
+          "mux.go",
+          "old_test.go",
+          "mux_test.go"
+        ],
+        "spans": [
+          [
+            "route.go",
+            285,
+            293
+          ],
+          [
+            "doc.go",
+            97,
+            100
+          ],
+          [
+            "mux.go",
+            350,
+            353
+          ],
+          [
+            "old_test.go",
+            416,
+            419
+          ],
+          [
+            "mux_test.go",
+            2914,
+            2918
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does the line buffer configure binary detection?",
+      "path": "crates/searcher/src/line_buffer.rs",
+      "line": 330,
+      "candidate": {
+        "status": "ok",
+        "ms": 414.886,
+        "bytes": 1756,
+        "paths": [
+          "crates/searcher/src/line_buffer.rs",
+          "crates/searcher/src/searcher/mod.rs",
+          "crates/printer/src/json.rs",
+          "crates/core/flags/hiargs.rs",
+          "crates/core/search.rs"
+        ],
+        "spans": [
+          [
+            "crates/searcher/src/line_buffer.rs",
+            51,
+            52
+          ],
+          [
+            "crates/searcher/src/searcher/mod.rs",
+            853,
+            856
+          ],
+          [
+            "crates/printer/src/json.rs",
+            963,
+            966
+          ],
+          [
+            "crates/core/flags/hiargs.rs",
+            1313,
+            1316
+          ],
+          [
+            "crates/core/search.rs",
+            139,
+            141
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 369.873,
+        "bytes": 1774,
+        "paths": [
+          "crates/searcher/src/line_buffer.rs",
+          "crates/searcher/src/searcher/mod.rs",
+          "crates/printer/src/json.rs",
+          "crates/core/flags/hiargs.rs",
+          "crates/core/search.rs"
+        ],
+        "spans": [
+          [
+            "crates/searcher/src/line_buffer.rs",
+            51,
+            52
+          ],
+          [
+            "crates/searcher/src/searcher/mod.rs",
+            853,
+            856
+          ],
+          [
+            "crates/printer/src/json.rs",
+            963,
+            966
+          ],
+          [
+            "crates/core/flags/hiargs.rs",
+            1310,
+            1314
+          ],
+          [
+            "crates/core/search.rs",
+            139,
+            141
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does gitignore add and parse one rule line?",
+      "path": "crates/ignore/src/gitignore.rs",
+      "line": 513,
+      "candidate": {
+        "status": "ok",
+        "ms": 380.228,
+        "bytes": 1678,
+        "paths": [
+          "crates/ignore/src/gitignore.rs",
+          "crates/ignore/src/incremental.rs",
+          "crates/ignore/src/dir.rs",
+          "crates/core/flags/parse.rs",
+          "crates/ignore/benches/workloads.rs"
+        ],
+        "spans": [
+          [
+            "crates/ignore/src/gitignore.rs",
+            503,
+            508
+          ],
+          [
+            "crates/ignore/src/incremental.rs",
+            840,
+            842
+          ],
+          [
+            "crates/ignore/src/dir.rs",
+            1570,
+            1571
+          ],
+          [
+            "crates/core/flags/parse.rs",
+            72,
+            74
+          ],
+          [
+            "crates/ignore/benches/workloads.rs",
+            319,
+            321
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 397.936,
+        "bytes": 1638,
+        "paths": [
+          "crates/ignore/src/gitignore.rs",
+          "crates/ignore/src/incremental.rs",
+          "crates/ignore/src/dir.rs",
+          "crates/core/flags/parse.rs",
+          "crates/ignore/benches/workloads.rs"
+        ],
+        "spans": [
+          [
+            "crates/ignore/src/gitignore.rs",
+            503,
+            508
+          ],
+          [
+            "crates/ignore/src/incremental.rs",
+            837,
+            838
+          ],
+          [
+            "crates/ignore/src/dir.rs",
+            1570,
+            1571
+          ],
+          [
+            "crates/core/flags/parse.rs",
+            71,
+            72
+          ],
+          [
+            "crates/ignore/benches/workloads.rs",
+            319,
+            321
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does the searcher set a line terminator?",
+      "path": "crates/searcher/src/searcher/mod.rs",
+      "line": 349,
+      "candidate": {
+        "status": "ok",
+        "ms": 373.509,
+        "bytes": 1719,
+        "paths": [
+          "crates/searcher/src/searcher/mod.rs",
+          "crates/searcher/src/line_buffer.rs",
+          "crates/searcher/src/searcher/glue.rs",
+          "crates/searcher/src/testutil.rs",
+          "crates/printer/src/summary.rs"
+        ],
+        "spans": [
+          [
+            "crates/searcher/src/searcher/mod.rs",
+            1129,
+            1130
+          ],
+          [
+            "crates/searcher/src/line_buffer.rs",
+            160,
+            163
+          ],
+          [
+            "crates/searcher/src/searcher/glue.rs",
+            1529,
+            1529
+          ],
+          [
+            "crates/searcher/src/testutil.rs",
+            43,
+            46
+          ],
+          [
+            "crates/printer/src/summary.rs",
+            555,
+            556
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 440.128,
+        "bytes": 1800,
+        "paths": [
+          "crates/searcher/src/searcher/mod.rs",
+          "crates/searcher/src/line_buffer.rs",
+          "crates/searcher/src/searcher/glue.rs",
+          "crates/searcher/src/testutil.rs",
+          "crates/printer/src/summary.rs"
+        ],
+        "spans": [
+          [
+            "crates/searcher/src/searcher/mod.rs",
+            1130,
+            1132
+          ],
+          [
+            "crates/searcher/src/line_buffer.rs",
+            160,
+            163
+          ],
+          [
+            "crates/searcher/src/searcher/glue.rs",
+            1510,
+            1512
+          ],
+          [
+            "crates/searcher/src/testutil.rs",
+            43,
+            46
+          ],
+          [
+            "crates/printer/src/summary.rs",
+            555,
+            556
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    }
+  ]
+}

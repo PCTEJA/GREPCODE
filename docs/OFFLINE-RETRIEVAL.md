@@ -92,3 +92,10 @@ On 14 labeled probes across the pinned Gson and jsoup checkouts, the expected fi
 A broader Java declaration splitter was tested and not shipped: on this cohort it improved file ranking but lost one correct source line and took longer. Keeping the change specific to exact identifiers avoids changing how natural-language Java queries are parsed or scored.
 
 Reproduce against the previous main commit `a21c8df2faa009415f346b1629ee2d18a90128e7` with `python benchmarks/transfer.py /path/to/baseline . /path/to/corpora --suite benchmarks/java.json`. The [suite manifest](../benchmarks/java.json) lists the two clone locations, commits, and expected anchors. See the [raw comparison](../benchmarks/java-results.json).
+
+
+## Reusing the excerpt budget
+
+GREPCODE previously omitted matches when a source line exceeded its per-result share, even if the overall budget still had room. It now uses leftover bytes to retrieve those matches in empty result slots. It does not evict excerpts that already fit or relax the total UTF-8 byte cap. A quoted query still needs all of its phrases in the returned excerpt.
+
+Three new CLI regression cases reproduced the omission: a wide UTF-8 line with CRLF, two wide matches alongside a short result, and two quoted phrases separated by context. All three pass after the change. A fourth check confirms that a real total-budget shortfall still returns a reading lead. The existing compact and Java suites (24 answerable queries combined) kept the same expected-file and line counts.

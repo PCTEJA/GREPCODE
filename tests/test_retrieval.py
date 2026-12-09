@@ -174,6 +174,42 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(refreshed["cache"], {"hits": 2, "misses": 0})
         self.assertEqual(refreshed["results"], search("directMatch", self.root)["results"])
 
+    def test_budget_reclaims_unused_share_for_wide_utf8_line(self):
+        expected = 'value = "rare phrase ' + "λ" * 90 + '"\r\n'
+        self.put("wide.py", expected)
+        _, result = self.cli('"rare phrase"', self.root, "--json",
+                             "--max-excerpt-bytes", "240", "--strong-only")
+        self.assertEqual(result["status"], "matches")
+        self.assertEqual(result["results"][0]["source"], expected)
+        self.assertEqual(result["excerpt_bytes"], len(expected.encode()))
+        self.assertEqual(result["reading_leads"], [])
+
+    def test_budget_recovers_two_files_without_removing_a_short_match(self):
+        self.put("z_short.py", 'topic = "priority lane"\n')
+        for path in ("a_wide.py", "b_wide.py"):
+            self.put(path, 'topic = "priority lane ' + "x" * 70 + '"\n')
+        _, result = self.cli('"priority lane"', self.root, "--json", "--max-excerpt-bytes", 230)
+        self.assertEqual({hit["path"] for hit in result["results"]},
+                         {"a_wide.py", "b_wide.py", "z_short.py"})
+        self.assertLessEqual(result["excerpt_bytes"], 230)
+        self.assertFalse(result["evidence_truncated"])
+
+    def test_budget_keeps_lead_when_whole_cap_is_too_small(self):
+        self.put("wide.py", 'topic = "priority lane ' + "x" * 100 + '"\n')
+        _, result = self.cli('"priority lane"', self.root, "--json", "--max-excerpt-bytes", 100)
+        self.assertEqual(result["results"], [])
+        self.assertTrue(result["evidence_truncated"])
+        self.assertEqual(result["reading_leads"][0]["path"], "wide.py")
+
+    def test_budget_keeps_all_quoted_phrases_in_rescued_excerpt(self):
+        expected = 'tokens = "first phrase"\n' + '# ' + 'y' * 40 + '\n' + 'other = "last phrase"\n'
+        self.put("lines.py", "# unrelated comment\n" + expected + "# extra context\n")
+        _, result = self.cli('"first phrase" "last phrase"', self.root, "--json",
+                             "--max-excerpt-bytes", 120)
+        first = result["results"][0]
+        self.assertEqual((first["start_line"], first["end_line"]), (2, 4))
+        self.assertEqual(first["source"], expected)
+
     def test_prefilter_keeps_identifier_and_cache_parity(self):
         self.put("functional.py", "def unrelated(): pass\n")
         self.put("http.py", "def HTTPConnection(): return 1\n")

@@ -52,7 +52,7 @@ python3 -m grepcode files ./your-repo --kind code --json
 python3 -m grepcode "Where are requests retried?" ./your-repo --json --max-json-bytes 8192
 ```
 
-The inventory runs the same scope and readability checks as search. In JSON, an incomplete scan, a matching excerpt that did not fit, and a clipped response are reported separately.
+Use `--strong-only` when a weak guess is worse than no result. Leave it off for discovery. The inventory runs the same scope and readability checks as search. In JSON, an incomplete scan, a matching excerpt that did not fit, and a clipped response are reported separately.
 
 ## Team pilot
 

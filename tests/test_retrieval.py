@@ -104,6 +104,36 @@ class RetrievalTests(unittest.TestCase):
         result = search("Where are requests retried?", self.root)
         self.assertEqual(result["results"][0]["symbol"], "send_with_retry")
 
+    def test_verbatim_lines_with_python_unicode_separators(self):
+        self.put("unicode.py", "label = 'a\u2028b'\r\ndef process_entry():\r\n    return label")
+        cache = Path(self.work.name) / "private" / "snap.db"
+        _, unindexed = self.cli("process_entry", self.root, "--json")
+        self.cli("process_entry", self.root, "--json", "--cache", cache)
+        _, cached = self.cli("process_entry", self.root, "--json", "--cache", cache)
+        self.assertEqual(unindexed["results"], cached["results"])
+        first = cached["results"][0]
+        self.assertEqual((first["start_line"], first["end_line"]), (2, 3))
+        self.assertEqual(first["source"], "def process_entry():\r\n    return label")
+
+    def test_strong_search_abstains_without_asserting_absence(self):
+        self.put("router.py", "def route_request(request): pass\n")
+        _, loose = self.cli("route request compress zstandard", self.root, "--json")
+        self.assertTrue(loose["results"])
+        _, strict = self.cli("route request compress zstandard", self.root, "--json", "--strong-only")
+        self.assertEqual(strict["status"], "matches")  # Two of four terms are observable.
+        _, abstained = self.cli("route encrypt zstandard payload keys", self.root, "--json", "--strong-only")
+        self.assertEqual(abstained["status"], "no_strong_match")
+        self.assertFalse(abstained["partial"])
+        self.assertEqual(abstained["results"], [])
+
+    def test_strong_search_keeps_incomplete_and_clipped_evidence_distinct(self):
+        self.put("main.py", "def route_request():\n    return 'stable phrase'\n")
+        _, small = self.cli('"stable phrase"', self.root, "--json", "--strong-only",
+                            "--max-excerpt-bytes", "1")
+        self.assertEqual(small["status"], "evidence_truncated")
+        _, partial = self.cli("unseen", self.root, "--json", "--strong-only", "--max-file-bytes", "1")
+        self.assertEqual(partial["status"], "partial")
+
     def test_prefilter_keeps_identifier_and_cache_parity(self):
         self.put("functional.py", "def unrelated(): pass\n")
         self.put("http.py", "def HTTPConnection(): return 1\n")

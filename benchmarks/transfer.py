@@ -29,8 +29,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("baseline", "candidate", "corpora"):
         parser.add_argument(arg, type=lambda x: Path(x).resolve())
+    parser.add_argument("--precision", action="store_true", help="compare regular and strong-only search")
     args = parser.parse_args()
     manifest = json.loads(Path(__file__).with_name("transfer.json").read_text(encoding="utf-8"))
+    if args.precision:
+        precision = json.loads(Path(__file__).with_name("precision.json").read_text(encoding="utf-8"))
+        manifest = {name: dict(manifest[name], **entry) for name, entry in precision.items()}
     rng = random.Random(559)
     rows = []
     for name, data in manifest.items():
@@ -43,7 +47,8 @@ def main():
             rng.shuffle(arms)
             row = dict(repo=name, query=query, path=path, line=lineno)
             for arm in arms:
-                run = invoke(getattr(args, arm), root, query, max_file=1_000_000)
+                extra = ("--strong-only",) if args.precision and arm == "candidate" else ()
+                run = invoke(getattr(args, arm), root, query, max_file=1_000_000, extra=extra)
                 paths = run["paths"]
                 spans = run.pop("spans", [])
                 row[arm] = dict(run, no_answer=path is None,
@@ -52,7 +57,9 @@ def main():
                                                 for p, start, end in spans) if path else False)
             rows.append(row)
     print(json.dumps(dict(
-        cohort="single-author transfer probes, not an independently adjudicated holdout",
+        cohort=("single-author precision probes, not a blind holdout" if args.precision else
+                "single-author transfer probes, not an independently adjudicated holdout"),
+        arms={"baseline": "normal", "candidate": "strong-only" if args.precision else "normal"},
         baseline_commit=git(args.baseline, "rev-parse", "HEAD"),
         candidate_commit=git(args.candidate, "rev-parse", "HEAD"),
         candidate_tracked_changes=bool(git(args.candidate, "status", "--porcelain", "-uno")),

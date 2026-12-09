@@ -1,0 +1,46 @@
+{
+  "hold-its": {
+    "cases": [
+      ["Where does timestamp signing reject signatures with an age less than zero?", "src/itsdangerous/timed.py", "if age < 0"],
+      ["Where does the serializer iterate through fallback signers?", "src/itsdangerous/serializer.py", "for fallback in self.fallback_signers"],
+      ["Where does base64 encoding strip trailing equals signs?", "src/itsdangerous/encoding.py", "rstrip"],
+      ["How do signature validation failures report the original payload?", "src/itsdangerous/exc.py", "class BadSignature"],
+      ["Where does the serializer rotate SQLite credentials?", null, null],
+      ["Where does the signer flush gzip blocks to an HTTP stream?", null, null],
+      ["Where is the PostgreSQL connection pool retry budget applied?", null, null]
+    ]
+  },
+  "hold-jq": {
+    "cases": [
+      ["Which function prints a JSON string with escaped characters?", "src/jv_print.c", "jvp_dump_string("],
+      ["jv_parse_sized", "src/jv_parse.c", "jv jv_parse_sized(const"],
+      ["Where does the parser reject an invalid numeric literal?", "src/jv_parse.c", "Invalid numeric literal"],
+      ["Which function returns the next UTF-8 codepoint?", "src/jv_unicode.c", "jvp_utf8_next("],
+      ["Where does the JSON parser reassemble TCP packets?", null, null],
+      ["Where is the browser cookie cache encrypted and indexed?", null, null],
+      ["Where does the query interpreter acquire a PostgreSQL connection lease?", null, null]
+    ]
+  },
+  "hold-mux": {
+    "cases": [
+      ["How does StrictSlash configure trailing-slash redirects?", "mux.go", "func (r *Router) StrictSlash("],
+      ["Where is each captured regex variable copied into the output map?", "regexp.go", "func extractVars("],
+      ["Where are path variables retrieved from a request context?", "mux.go", "func Vars("],
+      ["Where does Route URLHost assemble a URL using its host template?", "route.go", "func (r *Route) URLHost("],
+      ["Where does the middleware decompress a Zstandard request body?", null, null],
+      ["Where are URL route variables written to a Redis cache?", null, null],
+      ["Where does the router verify a JWT signature against its refresh key?", null, null]
+    ]
+  },
+  "hold-rg": {
+    "cases": [
+      ["Where does grep use memory maps for files?", "crates/searcher/src/searcher/mmap.rs", "Mmap"],
+      ["Where is a glob transformed into a regex?", "crates/globset/src/glob.rs", "to_regex"],
+      ["Where are default file type definitions stored?", "crates/ignore/src/default_types.rs", "DEFAULT_TYPES"],
+      ["Where does the printer serialize matched lines as JSON messages?", "crates/printer/src/json.rs", "Message::Match"],
+      ["Where does ripgrep send matched lines to an Elasticsearch cluster?", null, null],
+      ["Where does the matcher backpropagate neural loss?", null, null],
+      ["Where are GitHub webhook requests signed and verified?", null, null]
+    ]
+  }
+}

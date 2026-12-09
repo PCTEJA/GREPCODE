@@ -7,6 +7,7 @@ import sqlite3
 from time import perf_counter
 
 from .search import Chunk, inventory, search
+from .lines import source_lines
 from .team import DEFAULTS, Snapshots, load_policy, open_cache
 
 
@@ -67,6 +68,8 @@ def main(argv=None):
     parser.add_argument("root", nargs="?", default=".", type=Path)
     parser.add_argument("--json", action="store_true", help="emit schema-versioned JSON")
     parser.add_argument("--max-json-bytes", type=positive, help="limit complete JSON output including newline")
+    parser.add_argument("--strong-only", action="store_true",
+                        help="withhold matches with weak local query evidence")
     parser.add_argument("--literal", action="store_true",
                         help="use lexical BM25 without synonym expansion or symbol boosts")
     parser.add_argument("--kind", choices=("all", "code", "docs"), default="all")
@@ -83,8 +86,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.max_json_bytes is not None and (not args.json or args.max_json_bytes < 512):
         parser.error("--max-json-bytes requires --json and at least 512 bytes")
-    if files_mode and (args.cache or args.literal):
-        parser.error("files does not use --cache or --literal")
+    if files_mode and (args.cache or args.literal or args.strong_only):
+        parser.error("files does not use --cache, --literal or --strong-only")
     if not files_mode and not args.query.strip():
         parser.error("query cannot be blank")
     started = perf_counter()
@@ -95,7 +98,7 @@ def main(argv=None):
             caps = {k: min(v, policy.limits.get(k, v)) for k, v in caps.items()}
         settings = dict(limit=args.limit, budget=caps["max_excerpt_bytes"],
                         max_files=caps["max_files"], max_read=caps["max_read_bytes"],
-                        max_file=caps["max_file_bytes"], literal=args.literal,
+                        max_file=caps["max_file_bytes"], literal=args.literal, strong_only=args.strong_only,
                         kind=args.kind, policy=policy)
         cache_stats = None
         if files_mode:
@@ -145,7 +148,8 @@ def main(argv=None):
             path = json.dumps(hit["path"], ensure_ascii=True) if not hit["path"].isprintable() else hit["path"]
             print(f'{path}:{hit["start_line"]}-{hit["end_line"]} '
                   f'[{", ".join(hit["matched_terms"])}]')
-            for lineno, line in enumerate(hit["source"].splitlines(), hit["start_line"]):
+            for lineno, line in enumerate(source_lines(hit["source"]), hit["start_line"]):
+                line = line.rstrip("\r\n")
                 display = "".join(c if c.isprintable() or c == "\t" else repr(c)[1:-1] for c in line)
                 print(f"  {lineno:>5} {display}")
         for lead in result["reading_leads"]:
@@ -154,7 +158,7 @@ def main(argv=None):
                 path = json.dumps(path, ensure_ascii=True)
             print(f'{path}:{lead["start_line"]}-{lead["end_line"]} [match did not fit excerpt budget]')
         if not result["results"] and not result["reading_leads"]:
-            print("No matching excerpts.")
+            print("No strong matches in the scanned files." if args.strong_only else "No matching excerpts.")
         if result["partial"] and not args.audit:
             print(f'Search incomplete: {result["skipped"]}', file=sys.stderr)
     return 3 if args.require_complete and result["partial"] else 0

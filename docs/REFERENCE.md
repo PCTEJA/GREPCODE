@@ -48,6 +48,8 @@ The [example policy](team-policy.example.json) uses `allow` and `deny` glob list
 
 `--audit` writes a JSON event to **stderr** without the query, repository path, filenames, source, or credentials. Result JSON still contains source. Route the streams separately. `--require-complete` returns exit 3 for a partial search even if it found results. Exit 2 indicates invalid input or an operational error. A complete result only covers files eligible under the chosen scope.
 
+Add `--strong-only` for a more conservative search. It checks for an exact definition, an explicit quoted phrase, or multiple distinct query concepts in the same source chunk. Path matches alone do not count toward the gate. Machine clients can distinguish `no_strong_match`, `partial`, `evidence_truncated`, and `matches` via `status`; use the separate `output_truncated` flag when applying a JSON cap. A no-strong-match response is not evidence that the implementation doesn't exist. Retry without the flag to see weaker candidates.
+
 ### Optional cache
 
 ```sh

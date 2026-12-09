@@ -12,6 +12,8 @@ import stat
 import subprocess
 from hashlib import sha256
 from .ranking import field_rank, query_fields
+from .precision import evidence_gate
+from .lines import source_lines
 
 SUFFIXES = frozenset((
     ".c .cc .cpp .cs .css .go .h .hpp .html .java .js .jsx .kt .lua .md "
@@ -186,7 +188,7 @@ def spans(source, lines, path):
 
 
 def split(path, source):
-    lines = source.splitlines(keepends=True)
+    lines = source_lines(source)
     marks = dict(spans(source, lines, path))
     marks.setdefault(0, "")
     marks[len(lines)] = ""
@@ -248,7 +250,7 @@ def phrases(query):
 
 
 def snippet(chunk, matched, budget, quoted=()):
-    lines = chunk.source.splitlines(keepends=True)
+    lines = source_lines(chunk.source)
     if len(chunk.source.encode()) <= budget:
         return chunk.start, chunk.end, chunk.source
     if quoted:
@@ -345,7 +347,8 @@ def inventory(root, *, max_files=3000, max_read=16_000_000,
 
 
 def search(query, root, *, limit=5, budget=4000, max_files=3000,
-           max_read=16_000_000, max_file=192_000, literal=False, kind="all", policy=None, snapshots=None):
+           max_read=16_000_000, max_file=192_000, literal=False, kind="all", policy=None, snapshots=None,
+           strong_only=False):
     totals, skipped = scan_state(), Counter()
     quoted = phrases(query)
     originals, weights = query_fields(query, tokens, STOP, ALIASES)
@@ -377,11 +380,15 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
     ranked = rank(query, chunks, True) if literal else field_rank(
         query, chunks, tokens=tokens, originals=originals, weights=weights, quoted=quoted,
         document_count=document_count)
+    qualifies = (evidence_gate(query, originals, quoted, ALIASES, literal=literal)
+                 if strong_only else None)
     hits, used, seen = [], 0, set()
     leads = {}
     lead_omitted = False
     for score, chunk, matched in ranked:
         if chunk.path in seen:
+            continue
+        if qualifies is not None and not qualifies(chunk):
             continue
         span = snippet(chunk, matched, min(budget - used, max(1, budget // limit)), quoted)
         if not span:
@@ -400,6 +407,12 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
                          matched_terms=matched, source=source))
         if len(hits) == limit:
             break
-    return dict(schema_version=1, engine="local-bm25" if literal else "local-hybrid",
-                excerpt_bytes=used, results=hits, evidence_truncated=bool(leads) or lead_omitted,
-                reading_leads=list(leads.values()), **totals)
+    result = dict(schema_version=1, engine="local-bm25" if literal else "local-hybrid",
+                  excerpt_bytes=used, results=hits, evidence_truncated=bool(leads) or lead_omitted,
+                  reading_leads=list(leads.values()), **totals)
+    if strong_only:
+        result["evidence_mode"] = "strong"
+        result["status"] = ("partial" if totals["partial"] else "matches" if hits else
+                            "evidence_truncated" if result["evidence_truncated"] else
+                            "no_strong_match")
+    return result

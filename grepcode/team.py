@@ -11,8 +11,10 @@ from pathlib import Path
 import sqlite3
 import stat
 
+from .lines import source_lines
+
 APP_ID = 0x47524344
-FORMAT = 2
+FORMAT = 3
 DEFAULTS = {
     "max_files": 3000, "max_read_bytes": 16_000_000,
     "max_file_bytes": 192_000, "max_excerpt_bytes": 4000,
@@ -122,7 +124,7 @@ class Snapshots:
             return None
         self.hits += 1
         self.kept.add(name)
-        lines = source.splitlines(keepends=True)
+        lines = source_lines(source)
         rows = json.loads(val[0])
         chunks = []
         for start, end, symbol, terms, labels in rows:

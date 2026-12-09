@@ -17,12 +17,12 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
 
 
-def invoke(engine, corpus, query, max_file=192_000):
+def invoke(engine, corpus, query, max_file=192_000, extra=()):
     started = time.perf_counter_ns()
     try:
         proc = subprocess.run([sys.executable, "-m", "grepcode", query, str(corpus),
                               "--json", "--kind", "code", "--require-complete",
-                              "--max-file-bytes", str(max_file)],
+                              "--max-file-bytes", str(max_file), *extra],
                              cwd=engine, capture_output=True, timeout=30)
         elapsed = (time.perf_counter_ns() - started) / 1e6
         if proc.returncode:

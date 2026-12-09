@@ -117,9 +117,13 @@ class Snapshots:
     def __init__(self, db, chunk_type):
         self.db, self.chunk_type = db, chunk_type
         self.hits = self.misses = 0
-        self.kept = set()
+        self.kept = {}
 
-    def get(self, name, stamp, source):
+    def remember(self, name, stamp):
+        self.kept[name] = stamp
+
+    def get(self, name, stamp, source, focus=None):
+        self.remember(name, stamp)
         val = self.db.execute(
             "SELECT payload FROM cached WHERE path=? AND stamp=?", (name, str(stamp))
         ).fetchone()
@@ -127,24 +131,25 @@ class Snapshots:
             self.misses += 1
             return None
         self.hits += 1
-        self.kept.add(name)
         lines = source_lines(source)
         rows = json.loads(val[0])
         chunks = []
         for start, end, symbol, terms, labels in rows:
             if not 1 <= start <= end <= len(lines):
                 raise ValueError("invalid ranges in cache; choose a new cache path")
+            if focus is not None and focus.isdisjoint(terms) and focus.isdisjoint(labels):
+                continue
             chunks.append(self.chunk_type(name, start, end, "".join(lines[start - 1:end]),
                                           symbol, Counter(terms), frozenset(labels)))
         return chunks
 
     def put(self, name, stamp, chunks):
+        self.remember(name, stamp)
         rows = [[c.start, c.end, c.symbol, dict(c.terms), sorted(c.labels)] for c in chunks]
         self.db.execute("INSERT OR REPLACE INTO cached VALUES (?, ?, ?)",
                         (name, str(stamp), json.dumps(rows, ensure_ascii=True, separators=(",", ":"))))
-        self.kept.add(name)
 
     def prune(self):
-        existing = self.db.execute("SELECT path FROM cached").fetchall()
+        existing = self.db.execute("SELECT path, stamp FROM cached").fetchall()
         self.db.executemany("DELETE FROM cached WHERE path=?",
-                            (row for row in existing if row[0] not in self.kept))
+                            ((name,) for name, stamp in existing if self.kept.get(name) != stamp))

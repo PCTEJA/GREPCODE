@@ -1,0 +1,2393 @@
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "",
+  "python": "3.12.16",
+  "baseline": "eeae1c30600bdc2cfbac16763ae86f3ca614281a",
+  "repeats": 3,
+  "repositories": {
+    "hold-its": {
+      "pin": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "cold": {
+        "query": "Where does validation check the permitted age of a signed payload?",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 77.43,
+          "cache": {
+            "hits": 0,
+            "misses": 17
+          },
+          "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+        },
+        "candidate": {
+          "ms": 69.67,
+          "cache": {
+            "hits": 0,
+            "misses": 12
+          },
+          "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+        }
+      },
+      "bytes_after_warmup": {
+        "baseline": 90112,
+        "candidate": 90112
+      },
+      "warm": [
+        {
+          "query": "Where is a database connection pool rebalanced?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 81.25,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "97f3a8edbd9a80fa2d5cb9fbd7902f02a2b9b572a1a036d8e73648a367515d7c"
+          },
+          "candidate": {
+            "ms": 67.04,
+            "cache": {
+              "hits": 1,
+              "misses": 0
+            },
+            "evidence": "97f3a8edbd9a80fa2d5cb9fbd7902f02a2b9b572a1a036d8e73648a367515d7c"
+          }
+        },
+        {
+          "query": "Where is a URL-friendly payload compressed if it saves space?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 63.5,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "df178f9e219b34c0155d60cc8722bcb62a9c637c7a5f847f1bb78a1ad8aaa4e3"
+          },
+          "candidate": {
+            "ms": 64.94,
+            "cache": {
+              "hits": 14,
+              "misses": 0
+            },
+            "evidence": "df178f9e219b34c0155d60cc8722bcb62a9c637c7a5f847f1bb78a1ad8aaa4e3"
+          }
+        },
+        {
+          "query": "Find the constant-time signature comparison.",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 65.38,
+            "cache": {
+              "hits": 11,
+              "misses": 0
+            },
+            "evidence": "21c70250273cb719e0fb43e1c1b652838b4a40ebcba1200515ee0ec81c9456b7"
+          },
+          "baseline": {
+            "ms": 63.69,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "21c70250273cb719e0fb43e1c1b652838b4a40ebcba1200515ee0ec81c9456b7"
+          }
+        },
+        {
+          "query": "Where is padding restored before base64 decoding?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 67.44,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "ad048c16884c2e2ad66d587e79e0ad4f867f7bc22b61dc75798876b50c6db411"
+          },
+          "candidate": {
+            "ms": 62.37,
+            "cache": {
+              "hits": 7,
+              "misses": 0
+            },
+            "evidence": "ad048c16884c2e2ad66d587e79e0ad4f867f7bc22b61dc75798876b50c6db411"
+          }
+        },
+        {
+          "query": "Where does validation check the permitted age of a signed payload?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 71.86,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+          },
+          "candidate": {
+            "ms": 78.88,
+            "cache": {
+              "hits": 12,
+              "misses": 0
+            },
+            "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+          }
+        },
+        {
+          "query": "Where does validation check the permitted age of a signed payload?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 86.4,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+          },
+          "candidate": {
+            "ms": 67.56,
+            "cache": {
+              "hits": 12,
+              "misses": 0
+            },
+            "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+          }
+        },
+        {
+          "query": "Where is a URL-friendly payload compressed if it saves space?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 78.39,
+            "cache": {
+              "hits": 14,
+              "misses": 0
+            },
+            "evidence": "df178f9e219b34c0155d60cc8722bcb62a9c637c7a5f847f1bb78a1ad8aaa4e3"
+          },
+          "baseline": {
+            "ms": 58.18,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "df178f9e219b34c0155d60cc8722bcb62a9c637c7a5f847f1bb78a1ad8aaa4e3"
+          }
+        },
+        {
+          "query": "Find the constant-time signature comparison.",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 66.83,
+            "cache": {
+              "hits": 11,
+              "misses": 0
+            },
+            "evidence": "21c70250273cb719e0fb43e1c1b652838b4a40ebcba1200515ee0ec81c9456b7"
+          },
+          "baseline": {
+            "ms": 89.96,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "21c70250273cb719e0fb43e1c1b652838b4a40ebcba1200515ee0ec81c9456b7"
+          }
+        },
+        {
+          "query": "Where is a database connection pool rebalanced?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 51.55,
+            "cache": {
+              "hits": 1,
+              "misses": 0
+            },
+            "evidence": "97f3a8edbd9a80fa2d5cb9fbd7902f02a2b9b572a1a036d8e73648a367515d7c"
+          },
+          "baseline": {
+            "ms": 52.87,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "97f3a8edbd9a80fa2d5cb9fbd7902f02a2b9b572a1a036d8e73648a367515d7c"
+          }
+        },
+        {
+          "query": "Where is padding restored before base64 decoding?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 55.67,
+            "cache": {
+              "hits": 7,
+              "misses": 0
+            },
+            "evidence": "ad048c16884c2e2ad66d587e79e0ad4f867f7bc22b61dc75798876b50c6db411"
+          },
+          "baseline": {
+            "ms": 63.77,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "ad048c16884c2e2ad66d587e79e0ad4f867f7bc22b61dc75798876b50c6db411"
+          }
+        },
+        {
+          "query": "Where is a URL-friendly payload compressed if it saves space?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 63.57,
+            "cache": {
+              "hits": 14,
+              "misses": 0
+            },
+            "evidence": "df178f9e219b34c0155d60cc8722bcb62a9c637c7a5f847f1bb78a1ad8aaa4e3"
+          },
+          "baseline": {
+            "ms": 62.57,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "df178f9e219b34c0155d60cc8722bcb62a9c637c7a5f847f1bb78a1ad8aaa4e3"
+          }
+        },
+        {
+          "query": "Where does validation check the permitted age of a signed payload?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 56.2,
+            "cache": {
+              "hits": 12,
+              "misses": 0
+            },
+            "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+          },
+          "baseline": {
+            "ms": 56.78,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "28db9a8ad263012f47e34a559ca1af617e74232a93f197c978aa833af731230f"
+          }
+        },
+        {
+          "query": "Where is a database connection pool rebalanced?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 54.56,
+            "cache": {
+              "hits": 1,
+              "misses": 0
+            },
+            "evidence": "97f3a8edbd9a80fa2d5cb9fbd7902f02a2b9b572a1a036d8e73648a367515d7c"
+          },
+          "baseline": {
+            "ms": 61.05,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "97f3a8edbd9a80fa2d5cb9fbd7902f02a2b9b572a1a036d8e73648a367515d7c"
+          }
+        },
+        {
+          "query": "Find the constant-time signature comparison.",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 60.58,
+            "cache": {
+              "hits": 11,
+              "misses": 0
+            },
+            "evidence": "21c70250273cb719e0fb43e1c1b652838b4a40ebcba1200515ee0ec81c9456b7"
+          },
+          "baseline": {
+            "ms": 59.12,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "21c70250273cb719e0fb43e1c1b652838b4a40ebcba1200515ee0ec81c9456b7"
+          }
+        },
+        {
+          "query": "Where is padding restored before base64 decoding?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 56.57,
+            "cache": {
+              "hits": 7,
+              "misses": 0
+            },
+            "evidence": "ad048c16884c2e2ad66d587e79e0ad4f867f7bc22b61dc75798876b50c6db411"
+          },
+          "baseline": {
+            "ms": 53.56,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "ad048c16884c2e2ad66d587e79e0ad4f867f7bc22b61dc75798876b50c6db411"
+          }
+        }
+      ],
+      "alternate_mode_parity": [
+        {
+          "query": "Where does validation check the permitted age of a signed payload?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 68.93,
+            "cache": {
+              "hits": 14,
+              "misses": 3
+            },
+            "evidence": "143e2e0bf7a17248568984c985996471780e1332868d62e733ba58be1771881d"
+          },
+          "baseline": {
+            "ms": 61.77,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "143e2e0bf7a17248568984c985996471780e1332868d62e733ba58be1771881d"
+          }
+        },
+        {
+          "query": "Where does validation check the permitted age of a signed payload?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 54.73,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "ab27bef11ca1a860f126786de5a3e3f762a290f0a177f0456ea1bdf55d342d73"
+          },
+          "candidate": {
+            "ms": 84.15,
+            "cache": {
+              "hits": 12,
+              "misses": 0
+            },
+            "evidence": "ab27bef11ca1a860f126786de5a3e3f762a290f0a177f0456ea1bdf55d342d73"
+          }
+        },
+        {
+          "query": "Where does validation check the permitted age of a signed payload?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 89.71,
+            "cache": {
+              "hits": 17,
+              "misses": 0
+            },
+            "evidence": "8699dd12e8e816c5a5109f3926e48255666e0054686ed6059e0442d9a15d29b1"
+          },
+          "candidate": {
+            "ms": 89.05,
+            "cache": {
+              "hits": 12,
+              "misses": 0
+            },
+            "evidence": "8699dd12e8e816c5a5109f3926e48255666e0054686ed6059e0442d9a15d29b1"
+          }
+        }
+      ],
+      "warm_summary": {
+        "baseline": {
+          "p50_ms": 63.5,
+          "p95_ms": 90.0
+        },
+        "candidate": {
+          "p50_ms": 63.6,
+          "p95_ms": 78.9
+        }
+      }
+    },
+    "hold-rg": {
+      "pin": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "cold": {
+        "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 420.34,
+          "cache": {
+            "hits": 0,
+            "misses": 121
+          },
+          "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+        },
+        "candidate": {
+          "ms": 456.02,
+          "cache": {
+            "hits": 0,
+            "misses": 106
+          },
+          "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+        }
+      },
+      "bytes_after_warmup": {
+        "baseline": 1974272,
+        "candidate": 1978368
+      },
+      "warm": [
+        {
+          "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 235.99,
+            "cache": {
+              "hits": 106,
+              "misses": 0
+            },
+            "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+          },
+          "baseline": {
+            "ms": 257.0,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+          }
+        },
+        {
+          "query": "Where is the regular expression matcher public API defined?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 202.5,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "694a46ce887b91f01d67d56810c3c78c0a69ff5bc853025e3de5f46ff85fcbf5"
+          },
+          "baseline": {
+            "ms": 232.68,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "694a46ce887b91f01d67d56810c3c78c0a69ff5bc853025e3de5f46ff85fcbf5"
+          }
+        },
+        {
+          "query": "Where does ripgrep train its neural embedding model?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 197.47,
+            "cache": {
+              "hits": 92,
+              "misses": 0
+            },
+            "evidence": "91bfd249814b013a07c2145fbc27442d2b01d538f9152e9c10b512f8e841c349"
+          },
+          "baseline": {
+            "ms": 230.46,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "91bfd249814b013a07c2145fbc27442d2b01d538f9152e9c10b512f8e841c349"
+          }
+        },
+        {
+          "query": "Where does ripgrep train its neural embedding model?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 168.08,
+            "cache": {
+              "hits": 92,
+              "misses": 0
+            },
+            "evidence": "91bfd249814b013a07c2145fbc27442d2b01d538f9152e9c10b512f8e841c349"
+          },
+          "baseline": {
+            "ms": 201.39,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "91bfd249814b013a07c2145fbc27442d2b01d538f9152e9c10b512f8e841c349"
+          }
+        },
+        {
+          "query": "Where is ripgrep's configuration environment variable read?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 233.98,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "835d699cdc4d8db65347b5deee85df32d01221ddc98aa08392a7ef6fac344d33"
+          },
+          "baseline": {
+            "ms": 219.39,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "835d699cdc4d8db65347b5deee85df32d01221ddc98aa08392a7ef6fac344d33"
+          }
+        },
+        {
+          "query": "Where does ripgrep train its neural embedding model?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 232.73,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "91bfd249814b013a07c2145fbc27442d2b01d538f9152e9c10b512f8e841c349"
+          },
+          "candidate": {
+            "ms": 182.75,
+            "cache": {
+              "hits": 92,
+              "misses": 0
+            },
+            "evidence": "91bfd249814b013a07c2145fbc27442d2b01d538f9152e9c10b512f8e841c349"
+          }
+        },
+        {
+          "query": "Where is the regular expression matcher public API defined?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 204.9,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "694a46ce887b91f01d67d56810c3c78c0a69ff5bc853025e3de5f46ff85fcbf5"
+          },
+          "candidate": {
+            "ms": 189.18,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "694a46ce887b91f01d67d56810c3c78c0a69ff5bc853025e3de5f46ff85fcbf5"
+          }
+        },
+        {
+          "query": "Where is ripgrep's configuration environment variable read?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 197.26,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "835d699cdc4d8db65347b5deee85df32d01221ddc98aa08392a7ef6fac344d33"
+          },
+          "baseline": {
+            "ms": 224.72,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "835d699cdc4d8db65347b5deee85df32d01221ddc98aa08392a7ef6fac344d33"
+          }
+        },
+        {
+          "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 232.39,
+            "cache": {
+              "hits": 106,
+              "misses": 0
+            },
+            "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+          },
+          "baseline": {
+            "ms": 209.5,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+          }
+        },
+        {
+          "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 223.98,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+          },
+          "candidate": {
+            "ms": 212.92,
+            "cache": {
+              "hits": 106,
+              "misses": 0
+            },
+            "evidence": "068ca98f5c7ae647ae843a23f68c97afafce0570e96bbd66a12fc6cff2ffa0bc"
+          }
+        },
+        {
+          "query": "Where is the regular expression matcher public API defined?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 163.76,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "694a46ce887b91f01d67d56810c3c78c0a69ff5bc853025e3de5f46ff85fcbf5"
+          },
+          "baseline": {
+            "ms": 263.87,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "694a46ce887b91f01d67d56810c3c78c0a69ff5bc853025e3de5f46ff85fcbf5"
+          }
+        },
+        {
+          "query": "Where is hyperlink formatting implemented for search results?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 276.16,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "cc962a8027f8fabbd9729c75551edbc8147417fb61ca2e0e0925581936dd1262"
+          },
+          "candidate": {
+            "ms": 150.73,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "cc962a8027f8fabbd9729c75551edbc8147417fb61ca2e0e0925581936dd1262"
+          }
+        },
+        {
+          "query": "Where is hyperlink formatting implemented for search results?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 171.3,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "cc962a8027f8fabbd9729c75551edbc8147417fb61ca2e0e0925581936dd1262"
+          },
+          "baseline": {
+            "ms": 203.95,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "cc962a8027f8fabbd9729c75551edbc8147417fb61ca2e0e0925581936dd1262"
+          }
+        },
+        {
+          "query": "Where is hyperlink formatting implemented for search results?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 186.22,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "cc962a8027f8fabbd9729c75551edbc8147417fb61ca2e0e0925581936dd1262"
+          },
+          "candidate": {
+            "ms": 173.5,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "cc962a8027f8fabbd9729c75551edbc8147417fb61ca2e0e0925581936dd1262"
+          }
+        },
+        {
+          "query": "Where is ripgrep's configuration environment variable read?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 204.24,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "835d699cdc4d8db65347b5deee85df32d01221ddc98aa08392a7ef6fac344d33"
+          },
+          "baseline": {
+            "ms": 203.61,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "835d699cdc4d8db65347b5deee85df32d01221ddc98aa08392a7ef6fac344d33"
+          }
+        }
+      ],
+      "alternate_mode_parity": [
+        {
+          "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 188.15,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "a038ae96bf5c7b9179e785ff229d1382284aaca520c1e9dd405d76a385c5c031"
+          },
+          "baseline": {
+            "ms": 210.12,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "a038ae96bf5c7b9179e785ff229d1382284aaca520c1e9dd405d76a385c5c031"
+          }
+        },
+        {
+          "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 251.58,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "452101304f9a4dfbccb2bbdb77599af74fbc837ac1415a590bf80095a094d644"
+          },
+          "candidate": {
+            "ms": 217.28,
+            "cache": {
+              "hits": 106,
+              "misses": 0
+            },
+            "evidence": "452101304f9a4dfbccb2bbdb77599af74fbc837ac1415a590bf80095a094d644"
+          }
+        },
+        {
+          "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 223.18,
+            "cache": {
+              "hits": 121,
+              "misses": 0
+            },
+            "evidence": "f3c929ff5a7a8be7cb35b5542581ba5e99f9409d6c7d200c736e1ac9b5285b5d"
+          },
+          "candidate": {
+            "ms": 218.12,
+            "cache": {
+              "hits": 106,
+              "misses": 0
+            },
+            "evidence": "f3c929ff5a7a8be7cb35b5542581ba5e99f9409d6c7d200c736e1ac9b5285b5d"
+          }
+        }
+      ],
+      "warm_summary": {
+        "baseline": {
+          "p50_ms": 224.0,
+          "p95_ms": 276.2
+        },
+        "candidate": {
+          "p50_ms": 197.3,
+          "p95_ms": 236.0
+        }
+      }
+    },
+    "jevgrep": {
+      "pin": "52a499c628ca64a159f7b6166c52fcfa51e9e1ec",
+      "cold": {
+        "query": "Where are provider request retries and backoff handled?",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 208.7,
+          "cache": {
+            "hits": 0,
+            "misses": 62
+          },
+          "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+        },
+        "baseline": {
+          "ms": 277.68,
+          "cache": {
+            "hits": 0,
+            "misses": 110
+          },
+          "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+        }
+      },
+      "bytes_after_warmup": {
+        "baseline": 827392,
+        "candidate": 827392
+      },
+      "warm": [
+        {
+          "query": "Which module inventories eligible files?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 108.19,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "27f882a952fc57f35b2017ade8949292724d1b2c4cc9d6da8046be9515e381c0"
+          },
+          "candidate": {
+            "ms": 136.96,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "27f882a952fc57f35b2017ade8949292724d1b2c4cc9d6da8046be9515e381c0"
+          }
+        },
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 138.98,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+          },
+          "candidate": {
+            "ms": 110.42,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+          }
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 103.8,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "f51fb1de860411842f98d875d8541b3893b453ff30d75fe2b6afd1e6106efe3d"
+          },
+          "candidate": {
+            "ms": 95.18,
+            "cache": {
+              "hits": 38,
+              "misses": 0
+            },
+            "evidence": "f51fb1de860411842f98d875d8541b3893b453ff30d75fe2b6afd1e6106efe3d"
+          }
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 144.14,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "88f34f096d8e08d9659044ec6b3b60a9bca18f766d6e54d2f1f38f6f504ebc6d"
+          },
+          "candidate": {
+            "ms": 122.63,
+            "cache": {
+              "hits": 79,
+              "misses": 0
+            },
+            "evidence": "88f34f096d8e08d9659044ec6b3b60a9bca18f766d6e54d2f1f38f6f504ebc6d"
+          }
+        },
+        {
+          "query": "Which module inventories eligible files?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 94.18,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "27f882a952fc57f35b2017ade8949292724d1b2c4cc9d6da8046be9515e381c0"
+          },
+          "baseline": {
+            "ms": 133.9,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "27f882a952fc57f35b2017ade8949292724d1b2c4cc9d6da8046be9515e381c0"
+          }
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 108.91,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "a2884061ab32268f683aab0f5396a0713da6541b846e8feff7c2ee3834a33a1a"
+          },
+          "candidate": {
+            "ms": 123.66,
+            "cache": {
+              "hits": 80,
+              "misses": 0
+            },
+            "evidence": "a2884061ab32268f683aab0f5396a0713da6541b846e8feff7c2ee3834a33a1a"
+          }
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 115.45,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "1867c63da32770b9a629d433edf31eca569ee247c9afb7e8647fbb2a869e259c"
+          },
+          "candidate": {
+            "ms": 124.21,
+            "cache": {
+              "hits": 82,
+              "misses": 0
+            },
+            "evidence": "1867c63da32770b9a629d433edf31eca569ee247c9afb7e8647fbb2a869e259c"
+          }
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 112.8,
+            "cache": {
+              "hits": 79,
+              "misses": 0
+            },
+            "evidence": "88f34f096d8e08d9659044ec6b3b60a9bca18f766d6e54d2f1f38f6f504ebc6d"
+          },
+          "baseline": {
+            "ms": 139.15,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "88f34f096d8e08d9659044ec6b3b60a9bca18f766d6e54d2f1f38f6f504ebc6d"
+          }
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 127.1,
+            "cache": {
+              "hits": 80,
+              "misses": 0
+            },
+            "evidence": "a2884061ab32268f683aab0f5396a0713da6541b846e8feff7c2ee3834a33a1a"
+          },
+          "baseline": {
+            "ms": 109.24,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "a2884061ab32268f683aab0f5396a0713da6541b846e8feff7c2ee3834a33a1a"
+          }
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 179.64,
+            "cache": {
+              "hits": 57,
+              "misses": 0
+            },
+            "evidence": "6284082f4d0195f4acfbd6d058955d1d071f042fdb0c35da275141e450468fb5"
+          },
+          "baseline": {
+            "ms": 133.36,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "6284082f4d0195f4acfbd6d058955d1d071f042fdb0c35da275141e450468fb5"
+          }
+        },
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 140.1,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+          },
+          "baseline": {
+            "ms": 117.75,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+          }
+        },
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 122.0,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+          },
+          "candidate": {
+            "ms": 114.2,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "86dee1fd4b87d72c6a6ba096715ec8a6407dc4a496b4eed6fbafc4fcfd9a87e8"
+          }
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 118.61,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "f51fb1de860411842f98d875d8541b3893b453ff30d75fe2b6afd1e6106efe3d"
+          },
+          "candidate": {
+            "ms": 118.78,
+            "cache": {
+              "hits": 38,
+              "misses": 0
+            },
+            "evidence": "f51fb1de860411842f98d875d8541b3893b453ff30d75fe2b6afd1e6106efe3d"
+          }
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 105.2,
+            "cache": {
+              "hits": 57,
+              "misses": 0
+            },
+            "evidence": "6284082f4d0195f4acfbd6d058955d1d071f042fdb0c35da275141e450468fb5"
+          },
+          "baseline": {
+            "ms": 153.23,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "6284082f4d0195f4acfbd6d058955d1d071f042fdb0c35da275141e450468fb5"
+          }
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 145.45,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "2bc43ffdbbf145f5197fa59f2ae97ad45d1d6e2e64a9e6b09628265bcd16172e"
+          },
+          "candidate": {
+            "ms": 113.52,
+            "cache": {
+              "hits": 94,
+              "misses": 0
+            },
+            "evidence": "2bc43ffdbbf145f5197fa59f2ae97ad45d1d6e2e64a9e6b09628265bcd16172e"
+          }
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 133.42,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "f22f37e14e6bf3ce31a190038f07536abd4d97c768d62efaf405191c58d684c8"
+          },
+          "baseline": {
+            "ms": 135.72,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "f22f37e14e6bf3ce31a190038f07536abd4d97c768d62efaf405191c58d684c8"
+          }
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 138.14,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "2bc43ffdbbf145f5197fa59f2ae97ad45d1d6e2e64a9e6b09628265bcd16172e"
+          },
+          "candidate": {
+            "ms": 136.65,
+            "cache": {
+              "hits": 94,
+              "misses": 0
+            },
+            "evidence": "2bc43ffdbbf145f5197fa59f2ae97ad45d1d6e2e64a9e6b09628265bcd16172e"
+          }
+        },
+        {
+          "query": "Where does retrieval prune weak navigation branches?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 143.08,
+            "cache": {
+              "hits": 38,
+              "misses": 0
+            },
+            "evidence": "f51fb1de860411842f98d875d8541b3893b453ff30d75fe2b6afd1e6106efe3d"
+          },
+          "baseline": {
+            "ms": 114.38,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "f51fb1de860411842f98d875d8541b3893b453ff30d75fe2b6afd1e6106efe3d"
+          }
+        },
+        {
+          "query": "Where do file reads check symlinks and protected paths?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 112.22,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "a2884061ab32268f683aab0f5396a0713da6541b846e8feff7c2ee3834a33a1a"
+          },
+          "candidate": {
+            "ms": 132.15,
+            "cache": {
+              "hits": 80,
+              "misses": 0
+            },
+            "evidence": "a2884061ab32268f683aab0f5396a0713da6541b846e8feff7c2ee3834a33a1a"
+          }
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 149.51,
+            "cache": {
+              "hits": 82,
+              "misses": 0
+            },
+            "evidence": "1867c63da32770b9a629d433edf31eca569ee247c9afb7e8647fbb2a869e259c"
+          },
+          "baseline": {
+            "ms": 115.98,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "1867c63da32770b9a629d433edf31eca569ee247c9afb7e8647fbb2a869e259c"
+          }
+        },
+        {
+          "query": "Where are file type categories classified by extension or shebang?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 119.58,
+            "cache": {
+              "hits": 94,
+              "misses": 0
+            },
+            "evidence": "2bc43ffdbbf145f5197fa59f2ae97ad45d1d6e2e64a9e6b09628265bcd16172e"
+          },
+          "baseline": {
+            "ms": 120.45,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "2bc43ffdbbf145f5197fa59f2ae97ad45d1d6e2e64a9e6b09628265bcd16172e"
+          }
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 102.11,
+            "cache": {
+              "hits": 55,
+              "misses": 0
+            },
+            "evidence": "565ce43876989e357d7a5ec6deb64954ed09d4507ed5227c3fda69c783a16717"
+          },
+          "baseline": {
+            "ms": 132.86,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "565ce43876989e357d7a5ec6deb64954ed09d4507ed5227c3fda69c783a16717"
+          }
+        },
+        {
+          "query": "Where are source units split into bounded chunks?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 133.23,
+            "cache": {
+              "hits": 82,
+              "misses": 0
+            },
+            "evidence": "1867c63da32770b9a629d433edf31eca569ee247c9afb7e8647fbb2a869e259c"
+          },
+          "baseline": {
+            "ms": 127.9,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "1867c63da32770b9a629d433edf31eca569ee247c9afb7e8647fbb2a869e259c"
+          }
+        },
+        {
+          "query": "Which module inventories eligible files?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 99.93,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "27f882a952fc57f35b2017ade8949292724d1b2c4cc9d6da8046be9515e381c0"
+          },
+          "baseline": {
+            "ms": 114.53,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "27f882a952fc57f35b2017ade8949292724d1b2c4cc9d6da8046be9515e381c0"
+          }
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 148.6,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "f22f37e14e6bf3ce31a190038f07536abd4d97c768d62efaf405191c58d684c8"
+          },
+          "candidate": {
+            "ms": 141.8,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "f22f37e14e6bf3ce31a190038f07536abd4d97c768d62efaf405191c58d684c8"
+          }
+        },
+        {
+          "query": "Where is the parser worker started and cancelled?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 163.34,
+            "cache": {
+              "hits": 79,
+              "misses": 0
+            },
+            "evidence": "88f34f096d8e08d9659044ec6b3b60a9bca18f766d6e54d2f1f38f6f504ebc6d"
+          },
+          "baseline": {
+            "ms": 142.85,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "88f34f096d8e08d9659044ec6b3b60a9bca18f766d6e54d2f1f38f6f504ebc6d"
+          }
+        },
+        {
+          "query": "Where are request tokens estimated for a rate budget?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 102.95,
+            "cache": {
+              "hits": 57,
+              "misses": 0
+            },
+            "evidence": "6284082f4d0195f4acfbd6d058955d1d071f042fdb0c35da275141e450468fb5"
+          },
+          "baseline": {
+            "ms": 145.45,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "6284082f4d0195f4acfbd6d058955d1d071f042fdb0c35da275141e450468fb5"
+          }
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 122.74,
+            "cache": {
+              "hits": 55,
+              "misses": 0
+            },
+            "evidence": "565ce43876989e357d7a5ec6deb64954ed09d4507ed5227c3fda69c783a16717"
+          },
+          "baseline": {
+            "ms": 123.62,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "565ce43876989e357d7a5ec6deb64954ed09d4507ed5227c3fda69c783a16717"
+          }
+        },
+        {
+          "query": "Where does the CLI choose the endpoint for a selected provider?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 112.59,
+            "cache": {
+              "hits": 76,
+              "misses": 0
+            },
+            "evidence": "f22f37e14e6bf3ce31a190038f07536abd4d97c768d62efaf405191c58d684c8"
+          },
+          "baseline": {
+            "ms": 123.82,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "f22f37e14e6bf3ce31a190038f07536abd4d97c768d62efaf405191c58d684c8"
+          }
+        },
+        {
+          "query": "Where are duplicate model judgments cached?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 116.93,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "565ce43876989e357d7a5ec6deb64954ed09d4507ed5227c3fda69c783a16717"
+          },
+          "candidate": {
+            "ms": 102.02,
+            "cache": {
+              "hits": 55,
+              "misses": 0
+            },
+            "evidence": "565ce43876989e357d7a5ec6deb64954ed09d4507ed5227c3fda69c783a16717"
+          }
+        }
+      ],
+      "alternate_mode_parity": [
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 115.91,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "6cfbdb8663b1432d26afbf47285e071529039a5a515860ab990f7a1c56f75f89"
+          },
+          "candidate": {
+            "ms": 138.67,
+            "cache": {
+              "hits": 108,
+              "misses": 2
+            },
+            "evidence": "6cfbdb8663b1432d26afbf47285e071529039a5a515860ab990f7a1c56f75f89"
+          }
+        },
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 108.33,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "323807dcb1b41e5dbc97d3dc474f9c752b29ce255040fa3f4834188e37960460"
+          },
+          "baseline": {
+            "ms": 113.86,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "323807dcb1b41e5dbc97d3dc474f9c752b29ce255040fa3f4834188e37960460"
+          }
+        },
+        {
+          "query": "Where are provider request retries and backoff handled?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 138.02,
+            "cache": {
+              "hits": 62,
+              "misses": 0
+            },
+            "evidence": "b97a9aa2e2a74ef4a3c1f255667f66591c8aaf73198112468c11aae42a7d99a0"
+          },
+          "baseline": {
+            "ms": 143.62,
+            "cache": {
+              "hits": 110,
+              "misses": 0
+            },
+            "evidence": "b97a9aa2e2a74ef4a3c1f255667f66591c8aaf73198112468c11aae42a7d99a0"
+          }
+        }
+      ],
+      "warm_summary": {
+        "baseline": {
+          "p50_ms": 123.7,
+          "p95_ms": 148.6
+        },
+        "candidate": {
+          "p50_ms": 122.7,
+          "p95_ms": 163.3
+        }
+      }
+    },
+    "click": {
+      "pin": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "cold": {
+        "query": "Where are terminal escape codes stripped from text?",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 445.2,
+          "cache": {
+            "hits": 0,
+            "misses": 54
+          },
+          "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+        },
+        "baseline": {
+          "ms": 521.69,
+          "cache": {
+            "hits": 0,
+            "misses": 102
+          },
+          "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+        }
+      },
+      "bytes_after_warmup": {
+        "baseline": 1011712,
+        "candidate": 1003520
+      },
+      "warm": [
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 112.6,
+            "cache": {
+              "hits": 54,
+              "misses": 0
+            },
+            "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+          },
+          "baseline": {
+            "ms": 117.92,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+          }
+        },
+        {
+          "query": "Where are error messages for a missing parameter formatted?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 137.23,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "200e6d0d4306f33c469fa5705201ff12a6d99eb9531ee308ce77f5b28de29ea1"
+          },
+          "candidate": {
+            "ms": 105.12,
+            "cache": {
+              "hits": 68,
+              "misses": 0
+            },
+            "evidence": "200e6d0d4306f33c469fa5705201ff12a6d99eb9531ee308ce77f5b28de29ea1"
+          }
+        },
+        {
+          "query": "Where are error messages for a missing parameter formatted?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 112.79,
+            "cache": {
+              "hits": 68,
+              "misses": 0
+            },
+            "evidence": "200e6d0d4306f33c469fa5705201ff12a6d99eb9531ee308ce77f5b28de29ea1"
+          },
+          "baseline": {
+            "ms": 140.15,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "200e6d0d4306f33c469fa5705201ff12a6d99eb9531ee308ce77f5b28de29ea1"
+          }
+        },
+        {
+          "query": "Where does the main command catch abort and exit?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 140.04,
+            "cache": {
+              "hits": 68,
+              "misses": 0
+            },
+            "evidence": "7c8bff79ac99ade4d2877caacd3734736ca767f0bab8adaaf04a5c73f6f1fca2"
+          },
+          "baseline": {
+            "ms": 136.35,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "7c8bff79ac99ade4d2877caacd3734736ca767f0bab8adaaf04a5c73f6f1fca2"
+          }
+        },
+        {
+          "query": "Where are options and arguments registered by decorators?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 121.48,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "f4cb42a330939ad8ef68ae04c22fb90e80e48a5df4fa500f33f7301b4c546c6f"
+          },
+          "candidate": {
+            "ms": 120.15,
+            "cache": {
+              "hits": 47,
+              "misses": 0
+            },
+            "evidence": "f4cb42a330939ad8ef68ae04c22fb90e80e48a5df4fa500f33f7301b4c546c6f"
+          }
+        },
+        {
+          "query": "Where are argument tokens parsed into options?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 136.14,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "6e9ed5edd1b6d9a84efe18331e15e147af84ef34d6f3ad297b34a4092da2aae0"
+          },
+          "candidate": {
+            "ms": 120.3,
+            "cache": {
+              "hits": 57,
+              "misses": 0
+            },
+            "evidence": "6e9ed5edd1b6d9a84efe18331e15e147af84ef34d6f3ad297b34a4092da2aae0"
+          }
+        },
+        {
+          "query": "Where are options and arguments registered by decorators?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 137.35,
+            "cache": {
+              "hits": 47,
+              "misses": 0
+            },
+            "evidence": "f4cb42a330939ad8ef68ae04c22fb90e80e48a5df4fa500f33f7301b4c546c6f"
+          },
+          "baseline": {
+            "ms": 123.19,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "f4cb42a330939ad8ef68ae04c22fb90e80e48a5df4fa500f33f7301b4c546c6f"
+          }
+        },
+        {
+          "query": "Where is a command tested with simulated terminal input?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 142.02,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "b2aecb7e129fefdb0e0c581eed879ea7b2fffd121ecc3dbdbe3956fb2ca0cb6b"
+          },
+          "candidate": {
+            "ms": 153.54,
+            "cache": {
+              "hits": 66,
+              "misses": 0
+            },
+            "evidence": "b2aecb7e129fefdb0e0c581eed879ea7b2fffd121ecc3dbdbe3956fb2ca0cb6b"
+          }
+        },
+        {
+          "query": "Where is a command tested with simulated terminal input?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 192.29,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "b2aecb7e129fefdb0e0c581eed879ea7b2fffd121ecc3dbdbe3956fb2ca0cb6b"
+          },
+          "candidate": {
+            "ms": 131.31,
+            "cache": {
+              "hits": 66,
+              "misses": 0
+            },
+            "evidence": "b2aecb7e129fefdb0e0c581eed879ea7b2fffd121ecc3dbdbe3956fb2ca0cb6b"
+          }
+        },
+        {
+          "query": "Where does the library paginate terminal output?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 159.36,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "46cbd228e07c069f1036c5130327105734be5fc46df966eec69818567e3fbbba"
+          },
+          "candidate": {
+            "ms": 118.99,
+            "cache": {
+              "hits": 41,
+              "misses": 0
+            },
+            "evidence": "46cbd228e07c069f1036c5130327105734be5fc46df966eec69818567e3fbbba"
+          }
+        },
+        {
+          "query": "Where does the library paginate terminal output?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 153.5,
+            "cache": {
+              "hits": 41,
+              "misses": 0
+            },
+            "evidence": "46cbd228e07c069f1036c5130327105734be5fc46df966eec69818567e3fbbba"
+          },
+          "baseline": {
+            "ms": 136.56,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "46cbd228e07c069f1036c5130327105734be5fc46df966eec69818567e3fbbba"
+          }
+        },
+        {
+          "query": "Where are options and arguments registered by decorators?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 147.47,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "f4cb42a330939ad8ef68ae04c22fb90e80e48a5df4fa500f33f7301b4c546c6f"
+          },
+          "candidate": {
+            "ms": 117.38,
+            "cache": {
+              "hits": 47,
+              "misses": 0
+            },
+            "evidence": "f4cb42a330939ad8ef68ae04c22fb90e80e48a5df4fa500f33f7301b4c546c6f"
+          }
+        },
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 175.58,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+          },
+          "candidate": {
+            "ms": 144.86,
+            "cache": {
+              "hits": 54,
+              "misses": 0
+            },
+            "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+          }
+        },
+        {
+          "query": "Where are error messages for a missing parameter formatted?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 171.51,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "200e6d0d4306f33c469fa5705201ff12a6d99eb9531ee308ce77f5b28de29ea1"
+          },
+          "candidate": {
+            "ms": 142.65,
+            "cache": {
+              "hits": 68,
+              "misses": 0
+            },
+            "evidence": "200e6d0d4306f33c469fa5705201ff12a6d99eb9531ee308ce77f5b28de29ea1"
+          }
+        },
+        {
+          "query": "Where are argument tokens parsed into options?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 149.78,
+            "cache": {
+              "hits": 57,
+              "misses": 0
+            },
+            "evidence": "6e9ed5edd1b6d9a84efe18331e15e147af84ef34d6f3ad297b34a4092da2aae0"
+          },
+          "baseline": {
+            "ms": 190.63,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "6e9ed5edd1b6d9a84efe18331e15e147af84ef34d6f3ad297b34a4092da2aae0"
+          }
+        },
+        {
+          "query": "Where are argument tokens parsed into options?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 149.19,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "6e9ed5edd1b6d9a84efe18331e15e147af84ef34d6f3ad297b34a4092da2aae0"
+          },
+          "candidate": {
+            "ms": 120.57,
+            "cache": {
+              "hits": 57,
+              "misses": 0
+            },
+            "evidence": "6e9ed5edd1b6d9a84efe18331e15e147af84ef34d6f3ad297b34a4092da2aae0"
+          }
+        },
+        {
+          "query": "Where does the library paginate terminal output?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 145.88,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "46cbd228e07c069f1036c5130327105734be5fc46df966eec69818567e3fbbba"
+          },
+          "candidate": {
+            "ms": 134.59,
+            "cache": {
+              "hits": 41,
+              "misses": 0
+            },
+            "evidence": "46cbd228e07c069f1036c5130327105734be5fc46df966eec69818567e3fbbba"
+          }
+        },
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 117.98,
+            "cache": {
+              "hits": 54,
+              "misses": 0
+            },
+            "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+          },
+          "baseline": {
+            "ms": 132.83,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "501d6c57c30c935bb0c1a1364c0a06e4e1560178135b5eb85ef8c87e09d03816"
+          }
+        },
+        {
+          "query": "Where does the main command catch abort and exit?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 143.66,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "7c8bff79ac99ade4d2877caacd3734736ca767f0bab8adaaf04a5c73f6f1fca2"
+          },
+          "candidate": {
+            "ms": 127.53,
+            "cache": {
+              "hits": 68,
+              "misses": 0
+            },
+            "evidence": "7c8bff79ac99ade4d2877caacd3734736ca767f0bab8adaaf04a5c73f6f1fca2"
+          }
+        },
+        {
+          "query": "Where are values converted into typed command line parameters?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 193.43,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "1c0133703859182be079669a7915bf3cd71bb542e8ada1b77ac46986715855ef"
+          },
+          "candidate": {
+            "ms": 116.18,
+            "cache": {
+              "hits": 72,
+              "misses": 0
+            },
+            "evidence": "1c0133703859182be079669a7915bf3cd71bb542e8ada1b77ac46986715855ef"
+          }
+        },
+        {
+          "query": "Where are values converted into typed command line parameters?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 134.69,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "1c0133703859182be079669a7915bf3cd71bb542e8ada1b77ac46986715855ef"
+          },
+          "candidate": {
+            "ms": 115.26,
+            "cache": {
+              "hits": 72,
+              "misses": 0
+            },
+            "evidence": "1c0133703859182be079669a7915bf3cd71bb542e8ada1b77ac46986715855ef"
+          }
+        },
+        {
+          "query": "Where does the main command catch abort and exit?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 153.7,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "7c8bff79ac99ade4d2877caacd3734736ca767f0bab8adaaf04a5c73f6f1fca2"
+          },
+          "candidate": {
+            "ms": 134.67,
+            "cache": {
+              "hits": 68,
+              "misses": 0
+            },
+            "evidence": "7c8bff79ac99ade4d2877caacd3734736ca767f0bab8adaaf04a5c73f6f1fca2"
+          }
+        },
+        {
+          "query": "Where is a command tested with simulated terminal input?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 109.55,
+            "cache": {
+              "hits": 66,
+              "misses": 0
+            },
+            "evidence": "b2aecb7e129fefdb0e0c581eed879ea7b2fffd121ecc3dbdbe3956fb2ca0cb6b"
+          },
+          "baseline": {
+            "ms": 138.16,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "b2aecb7e129fefdb0e0c581eed879ea7b2fffd121ecc3dbdbe3956fb2ca0cb6b"
+          }
+        },
+        {
+          "query": "Where are values converted into typed command line parameters?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 136.42,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "1c0133703859182be079669a7915bf3cd71bb542e8ada1b77ac46986715855ef"
+          },
+          "candidate": {
+            "ms": 133.45,
+            "cache": {
+              "hits": 72,
+              "misses": 0
+            },
+            "evidence": "1c0133703859182be079669a7915bf3cd71bb542e8ada1b77ac46986715855ef"
+          }
+        }
+      ],
+      "alternate_mode_parity": [
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "ms": 128.81,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "350f2460924b80e44e0fa1718e947886db3e5e36de07eea1b71a9faeb8870261"
+          },
+          "candidate": {
+            "ms": 138.5,
+            "cache": {
+              "hits": 84,
+              "misses": 18
+            },
+            "evidence": "350f2460924b80e44e0fa1718e947886db3e5e36de07eea1b71a9faeb8870261"
+          }
+        },
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 102.92,
+            "cache": {
+              "hits": 54,
+              "misses": 0
+            },
+            "evidence": "eaee08b057ff7c0a20a4ca41b5c301387e742c485c6c273db2fc0065d289e242"
+          },
+          "baseline": {
+            "ms": 136.35,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "eaee08b057ff7c0a20a4ca41b5c301387e742c485c6c273db2fc0065d289e242"
+          }
+        },
+        {
+          "query": "Where are terminal escape codes stripped from text?",
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "ms": 143.35,
+            "cache": {
+              "hits": 54,
+              "misses": 0
+            },
+            "evidence": "2ddbbf1d52cbe1b10f24669a15b639c9a82ddbcae87446d0e26e840b93ae6bf7"
+          },
+          "baseline": {
+            "ms": 189.24,
+            "cache": {
+              "hits": 102,
+              "misses": 0
+            },
+            "evidence": "2ddbbf1d52cbe1b10f24669a15b639c9a82ddbcae87446d0e26e840b93ae6bf7"
+          }
+        }
+      ],
+      "warm_summary": {
+        "baseline": {
+          "p50_ms": 141.1,
+          "p95_ms": 192.3
+        },
+        "candidate": {
+          "p50_ms": 124.0,
+          "p95_ms": 153.5
+        }
+      }
+    }
+  }
+}

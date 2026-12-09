@@ -483,6 +483,7 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
     # Skip parsing definitely irrelevant files; still count them for IDF.
     pattern = (re.compile("|".join(map(re.escape, sorted(weights))))
                if weights and not quoted and not literal and len(weights) <= 100 else None)
+    cache_focus = set(weights) if snapshots is not None and not literal and not quoted else None
     document_count = 0
     chunks = []
     python_sources = {} if related else None
@@ -494,14 +495,17 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
         document_count += bool(source.strip())
         if java_exact:
             chunks.extend(java_definition_chunks(name, source, java_exact, tokenize))
+        irrelevant = (pattern and source.isascii() and not
+                      (pattern.search(name.lower()) or pattern.search(source.lower())))
         if snapshots is None:
-            if (pattern and source.isascii() and not
-                    (pattern.search(name.lower()) or pattern.search(source.lower()))):
-                continue
-            chunks.extend(split(name, source, tokenize))
+            if not irrelevant:
+                chunks.extend(split(name, source, tokenize))
             continue
         digest = sha256(source.encode("utf-8")).hexdigest()
-        parsed = snapshots.get(name, digest, source)
+        if irrelevant:
+            snapshots.remember(name, digest)
+            continue
+        parsed = snapshots.get(name, digest, source, cache_focus)
         if parsed is None:
             parsed = list(split(name, source, tokenize))
             snapshots.put(name, digest, parsed)

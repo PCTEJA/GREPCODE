@@ -169,9 +169,12 @@ class RetrievalTests(unittest.TestCase):
         self.put("Lookup.java", "class Lookup {\n  Object directMatch() { return null; }\n}\n")
         self.put("lookup.py", "def directMatch(): return None\n")
         cache = Path(self.work.name) / "private" / "snap.db"
-        self.cli("unrelated", self.root, "--json", "--cache", cache)
+        _, irrelevant = self.cli("unrelated", self.root, "--json", "--cache", cache)
+        self.assertEqual(irrelevant["cache"], {"hits": 0, "misses": 0})
         _, refreshed = self.cli("directMatch", self.root, "--json", "--cache", cache)
-        self.assertEqual(refreshed["cache"], {"hits": 2, "misses": 0})
+        self.assertEqual(refreshed["cache"], {"hits": 0, "misses": 2})
+        _, warm = self.cli("directMatch", self.root, "--json", "--cache", cache)
+        self.assertEqual(warm["cache"], {"hits": 2, "misses": 0})
         self.assertEqual(refreshed["results"], search("directMatch", self.root)["results"])
 
     def test_budget_reclaims_unused_share_for_wide_utf8_line(self):
@@ -209,6 +212,33 @@ class RetrievalTests(unittest.TestCase):
         first = result["results"][0]
         self.assertEqual((first["start_line"], first["end_line"]), (2, 4))
         self.assertEqual(first["source"], expected)
+
+    def test_query_cache_reuses_current_rows_across_queries_and_drops_stale_rows(self):
+        self.put("a.py", "def retry_queue(): pass\n")
+        self.put("b.py", "def dashboard(): pass\n")
+        cache = Path(self.work.name) / "private" / "snap.db"
+        for query, expected in (("retry", (0, 1)), ("dashboard", (0, 1)),
+                                ("retry", (1, 0)), ("dashboard", (1, 0))):
+            _, current = self.cli(query, self.root, "--json", "--cache", cache)
+            self.assertEqual(current["cache"], dict(zip(("hits", "misses"), expected)))
+            self.assertEqual(current["results"], search(query, self.root)["results"])
+        self.put("a.py", "def other_queue(): pass\n")
+        self.cli("dashboard", self.root, "--json", "--cache", cache)
+        with closing(sqlite3.connect(cache)) as db:
+            self.assertEqual(db.execute("SELECT path FROM cached ORDER BY path").fetchall(), [("b.py",)])
+        _, edited = self.cli("other_queue", self.root, "--json", "--cache", cache)
+        self.assertEqual(edited["results"], search("other_queue", self.root)["results"])
+
+    def test_query_cache_keeps_unicode_quoted_literal_and_filename_scores(self):
+        self.put("request_retries.py", "value = 12\n")
+        self.put("unicode.py", "def café():\n    return 'rare phrase'\n")
+        cache = Path(self.work.name) / "private" / "snap.db"
+        for query, flags in (("retry", ()), ("café", ()), ('"rare phrase"', ()),
+                             ("value", ("--literal",))):
+            _, plain = self.cli(query, self.root, "--json", *flags)
+            for _ in range(2):
+                _, cached = self.cli(query, self.root, "--json", "--cache", cache, *flags)
+                self.assertEqual(plain["results"], cached["results"])
 
     def test_prefilter_keeps_identifier_and_cache_parity(self):
         self.put("functional.py", "def unrelated(): pass\n")

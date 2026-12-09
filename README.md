@@ -8,7 +8,7 @@
     <a href="https://www.python.org/downloads/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-6ab0ff?style=flat-square"></a>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-71e4bd?style=flat-square"></a>
   </p>
-  <p><a href="#quickstart">Quickstart</a> · <a href="#optional-online-reranking">Online mode</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#team-pilot">Team pilot</a> · <a href="docs/REFERENCE.md">CLI reference</a></p>
+  <p><a href="#quickstart">Quickstart</a> · <a href="#optional-online-reranking">Online mode</a> · <a href="#benchmarks">Benchmarks</a> · <a href="docs/COMPARISON.md">Jevgrep comparison</a> · <a href="#team-pilot">Team pilot</a> · <a href="docs/REFERENCE.md">CLI reference</a></p>
 </div>
 
 ---
@@ -78,6 +78,8 @@ This sends the query and selected excerpts to the provider and requires `OPENROU
 This is a **single-user CLI ready to pilot**, not a managed enterprise service. It ships no SSO, RBAC, or cache encryption. A supplied team policy denies online mode by default. Read the [rollout guide](docs/TEAM-PILOT.md) before enabling caching on work code.
 
 ## Benchmarks
+
+See the [Jevgrep comparison and reproducible runner](docs/COMPARISON.md) for what has and has not been measured. The query-aware cache reduced median warm-search latency from **136 ms to 123 ms** in 84 local pairs against previous GREPCODE, with identical ranked evidence. That is not a speed claim against hosted Jevgrep.
 
 See the [offline retrieval scorecard](docs/OFFLINE-RETRIEVAL.md) for the latest comparison with GREPCODE v0.2. The cache chart below is historical v0.2 evidence.
 

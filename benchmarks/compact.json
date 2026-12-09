@@ -1,0 +1,22 @@
+{
+  "hold-its": {"cases": [
+    ["Where does the signer derive a key from the secret and salt?", "src/itsdangerous/signer.py", "def derive_key("],
+    ["Where does the serializer build a signer for a given salt?", "src/itsdangerous/serializer.py", "def make_signer("],
+    ["Where does a timestamp signer get its current timestamp?", "src/itsdangerous/timed.py", "def get_timestamp("]
+  ]},
+  "hold-jq": {"cases": [
+    ["Where does jq load the entire input file?", "src/jv_file.c", "jv jv_load_file("],
+    ["jq_init", "src/execute.c", "jq_state *jq_init("],
+    ["Where does jq read a nested value by a path?", "src/jv_aux.c", "jv jv_getpath("]
+  ]},
+  "hold-mux": {"cases": [
+    ["Where does the router register a route by name?", "mux.go", "func (r *Router) Name("],
+    ["Where does a route mark itself as build-only?", "route.go", "func (r *Route) BuildOnly("],
+    ["Where does a route add a custom request matcher?", "route.go", "func (r *Route) MatcherFunc("]
+  ]},
+  "hold-rg": {"cases": [
+    ["Where does the line buffer configure binary detection?", "crates/searcher/src/line_buffer.rs", "fn set_binary_detection("],
+    ["Where does gitignore add and parse one rule line?", "crates/ignore/src/gitignore.rs", "pub fn add_line("],
+    ["Where does the searcher set a line terminator?", "crates/searcher/src/searcher/mod.rs", "pub fn line_terminator("]
+  ]}
+}

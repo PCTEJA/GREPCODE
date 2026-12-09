@@ -134,6 +134,16 @@ class RetrievalTests(unittest.TestCase):
         _, partial = self.cli("unseen", self.root, "--json", "--strong-only", "--max-file-bytes", "1")
         self.assertEqual(partial["status"], "partial")
 
+    def test_compact_window_prefers_direct_evidence_across_adjacent_lines(self):
+        self.put("limits.py", "# attempts backoff retries\n" + "# " + "x" * 58 + "\n"
+                  + "retry = job\r\ndeadline = cfg\r\n")
+        _, output = self.cli("retry deadline response", self.root, "--json", "-k", "1",
+                             "--max-excerpt-bytes", "32")
+        first = output["results"][0]
+        self.assertEqual((first["start_line"], first["end_line"]), (3, 4))
+        self.assertEqual(first["source"], "retry = job\r\ndeadline = cfg\r\n")
+        self.assertLessEqual(output["excerpt_bytes"], 32)
+
     def test_prefilter_keeps_identifier_and_cache_parity(self):
         self.put("functional.py", "def unrelated(): pass\n")
         self.put("http.py", "def HTTPConnection(): return 1\n")

@@ -29,12 +29,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("baseline", "candidate", "corpora"):
         parser.add_argument(arg, type=lambda x: Path(x).resolve())
-    parser.add_argument("--precision", action="store_true", help="compare regular and strong-only search")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--precision", action="store_true", help="compare regular and strong-only search")
+    modes.add_argument("--compact", action="store_true", help="compare evidence under a 640-byte cap")
     args = parser.parse_args()
     manifest = json.loads(Path(__file__).with_name("transfer.json").read_text(encoding="utf-8"))
-    if args.precision:
-        precision = json.loads(Path(__file__).with_name("precision.json").read_text(encoding="utf-8"))
-        manifest = {name: dict(manifest[name], **entry) for name, entry in precision.items()}
+    if args.precision or args.compact:
+        suite = "precision.json" if args.precision else "compact.json"
+        cases = json.loads(Path(__file__).with_name(suite).read_text(encoding="utf-8"))
+        manifest = {name: dict(manifest[name], **entry) for name, entry in cases.items()}
     rng = random.Random(559)
     rows = []
     for name, data in manifest.items():
@@ -48,9 +51,11 @@ def main():
             row = dict(repo=name, query=query, path=path, line=lineno)
             for arm in arms:
                 extra = ("--strong-only",) if args.precision and arm == "candidate" else ()
+                if args.compact:
+                    extra = ("--max-excerpt-bytes", "640")
                 run = invoke(getattr(args, arm), root, query, max_file=1_000_000, extra=extra)
                 paths = run["paths"]
-                spans = run.pop("spans", [])
+                spans = run.get("spans", [])
                 row[arm] = dict(run, no_answer=path is None,
                                rank=paths.index(path) + 1 if path in paths else None,
                                correct_span=any(p == path and start <= lineno <= end
@@ -58,7 +63,9 @@ def main():
             rows.append(row)
     print(json.dumps(dict(
         cohort=("single-author precision probes, not a blind holdout" if args.precision else
+                "single-author compact excerpt probes, not a blind holdout" if args.compact else
                 "single-author transfer probes, not an independently adjudicated holdout"),
+        max_excerpt_bytes=640 if args.compact else 4000,
         arms={"baseline": "normal", "candidate": "strong-only" if args.precision else "normal"},
         baseline_commit=git(args.baseline, "rev-parse", "HEAD"),
         candidate_commit=git(args.candidate, "rev-parse", "HEAD"),

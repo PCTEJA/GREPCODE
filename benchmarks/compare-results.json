@@ -1,0 +1,1566 @@
+{
+  "cohort": "18 pre-existing development questions; not a blind holdout",
+  "baseline_commit": "ce9b5bbdc141f7bd8ab057f896712461772d1372",
+  "candidate_commit": "641e8a05062dff3681a58acae55f758cbe6483b3",
+  "candidate_tracked_changes": false,
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "logical_cpus": 9,
+  "corpus_commits": {
+    "jevgrep": "52a499c628ca64a159f7b6166c52fcfa51e9e1ec",
+    "click": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  "provider_jevgrep": "not run",
+  "summary": {
+    "baseline": {
+      "n": 18,
+      "failures": 0,
+      "top1": 5,
+      "top5": 17,
+      "mrr_at_5": 0.4657,
+      "p50_ms": 325.08,
+      "p95_ms": 366.607
+    },
+    "candidate": {
+      "n": 18,
+      "failures": 0,
+      "top1": 9,
+      "top5": 17,
+      "mrr_at_5": 0.65,
+      "p50_ms": 255.93,
+      "p95_ms": 466.535
+    }
+  },
+  "observations": [
+    {
+      "repository": "jevgrep",
+      "query": "Where are provider request retries and backoff handled?",
+      "expected": "packages/core/src/evaluator.ts",
+      "baseline": {
+        "status": "ok",
+        "ms": 236.248,
+        "bytes": 5080,
+        "paths": [
+          "evals/implementation/swebench/installed.py",
+          "packages/core/test-node/provider-protocol.mjs",
+          "packages/core/src/evaluator.ts",
+          "evals/implementation/swebench/test_installed.py",
+          "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+        ],
+        "spans": [
+          [
+            "evals/implementation/swebench/installed.py",
+            662,
+            671
+          ],
+          [
+            "packages/core/test-node/provider-protocol.mjs",
+            90,
+            113
+          ],
+          [
+            "packages/core/src/evaluator.ts",
+            156,
+            175
+          ],
+          [
+            "evals/implementation/swebench/test_installed.py",
+            366,
+            376
+          ],
+          [
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts",
+            70,
+            77
+          ]
+        ],
+        "rank": 3
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 253.269,
+        "bytes": 5035,
+        "paths": [
+          "packages/core/src/evaluator.ts",
+          "evals/implementation/swebench/installed.py",
+          "test/helpers/provider.ts",
+          "evals/implementation/swebench/hierarchy-unit-locators-spike.ts",
+          "packages/core/test-node/provider-protocol.mjs"
+        ],
+        "spans": [
+          [
+            "packages/core/src/evaluator.ts",
+            156,
+            175
+          ],
+          [
+            "evals/implementation/swebench/installed.py",
+            658,
+            667
+          ],
+          [
+            "test/helpers/provider.ts",
+            4,
+            21
+          ],
+          [
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts",
+            70,
+            77
+          ],
+          [
+            "packages/core/test-node/provider-protocol.mjs",
+            146,
+            170
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where are duplicate model judgments cached?",
+      "expected": "packages/core/src/cache.ts",
+      "candidate": {
+        "status": "ok",
+        "ms": 236.526,
+        "bytes": 4571,
+        "paths": [
+          "packages/core/src/evaluator.ts",
+          "packages/core/src/filesystem.ts",
+          "packages/core/src/providers.ts",
+          "evals/implementation/swebench/installed.py",
+          "scripts/validate-release.mjs"
+        ],
+        "spans": [
+          [
+            "packages/core/src/evaluator.ts",
+            111,
+            133
+          ],
+          [
+            "packages/core/src/filesystem.ts",
+            258,
+            279
+          ],
+          [
+            "packages/core/src/providers.ts",
+            72,
+            77
+          ],
+          [
+            "evals/implementation/swebench/installed.py",
+            734,
+            743
+          ],
+          [
+            "scripts/validate-release.mjs",
+            39,
+            53
+          ]
+        ],
+        "rank": null
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 339.756,
+        "bytes": 4920,
+        "paths": [
+          "packages/core/src/evaluator.ts",
+          "evals/implementation/swebench/installed.py",
+          "packages/core/src/filesystem.ts",
+          "packages/core/src/source.ts",
+          "packages/core/test/cache.test.ts"
+        ],
+        "spans": [
+          [
+            "packages/core/src/evaluator.ts",
+            111,
+            133
+          ],
+          [
+            "evals/implementation/swebench/installed.py",
+            734,
+            743
+          ],
+          [
+            "packages/core/src/filesystem.ts",
+            258,
+            279
+          ],
+          [
+            "packages/core/src/source.ts",
+            53,
+            64
+          ],
+          [
+            "packages/core/test/cache.test.ts",
+            79,
+            95
+          ]
+        ],
+        "rank": null
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where does the CLI choose the endpoint for a selected provider?",
+      "expected": "packages/core/src/providers.ts",
+      "baseline": {
+        "status": "ok",
+        "ms": 248.793,
+        "bytes": 4590,
+        "paths": [
+          "apps/cli/src/auth.ts",
+          "apps/cli/src/args.ts",
+          "apps/cli/src/index.ts",
+          "apps/cli/test/auth.test.ts",
+          "packages/core/src/providers.ts"
+        ],
+        "spans": [
+          [
+            "apps/cli/src/auth.ts",
+            131,
+            149
+          ],
+          [
+            "apps/cli/src/args.ts",
+            222,
+            242
+          ],
+          [
+            "apps/cli/src/index.ts",
+            74,
+            91
+          ],
+          [
+            "apps/cli/test/auth.test.ts",
+            225,
+            247
+          ],
+          [
+            "packages/core/src/providers.ts",
+            88,
+            92
+          ]
+        ],
+        "rank": 5
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 258.593,
+        "bytes": 4487,
+        "paths": [
+          "apps/cli/src/auth.ts",
+          "apps/cli/src/args.ts",
+          "apps/cli/src/index.ts",
+          "packages/core/src/providers.ts",
+          "packages/core/src/evaluator.ts"
+        ],
+        "spans": [
+          [
+            "apps/cli/src/auth.ts",
+            131,
+            149
+          ],
+          [
+            "apps/cli/src/args.ts",
+            222,
+            242
+          ],
+          [
+            "apps/cli/src/index.ts",
+            74,
+            91
+          ],
+          [
+            "packages/core/src/providers.ts",
+            88,
+            92
+          ],
+          [
+            "packages/core/src/evaluator.ts",
+            100,
+            127
+          ]
+        ],
+        "rank": 4
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Which module inventories eligible files?",
+      "expected": "packages/core/src/inventory.ts",
+      "baseline": {
+        "status": "ok",
+        "ms": 311.301,
+        "bytes": 4286,
+        "paths": [
+          "apps/cli/test/render.test.ts",
+          "apps/cli/test/commands.test.ts",
+          "apps/cli/src/render.ts",
+          "packages/core/src/inventory.ts",
+          "evals/implementation/swebench/test_installed.py"
+        ],
+        "spans": [
+          [
+            "apps/cli/test/render.test.ts",
+            201,
+            216
+          ],
+          [
+            "apps/cli/test/commands.test.ts",
+            29,
+            42
+          ],
+          [
+            "apps/cli/src/render.ts",
+            156,
+            166
+          ],
+          [
+            "packages/core/src/inventory.ts",
+            15,
+            26
+          ],
+          [
+            "evals/implementation/swebench/test_installed.py",
+            21,
+            29
+          ]
+        ],
+        "rank": 4
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 214.258,
+        "bytes": 4099,
+        "paths": [
+          "apps/cli/src/render.ts",
+          "packages/core/src/filesystem.ts",
+          "packages/core/src/inventory.ts",
+          "apps/cli/src/args.ts",
+          "scripts/check-file-size.mjs"
+        ],
+        "spans": [
+          [
+            "apps/cli/src/render.ts",
+            156,
+            166
+          ],
+          [
+            "packages/core/src/filesystem.ts",
+            105,
+            111
+          ],
+          [
+            "packages/core/src/inventory.ts",
+            15,
+            26
+          ],
+          [
+            "apps/cli/src/args.ts",
+            268,
+            279
+          ],
+          [
+            "scripts/check-file-size.mjs",
+            1,
+            18
+          ]
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where are file type categories classified by extension or shebang?",
+      "expected": "packages/core/src/file-types.ts",
+      "baseline": {
+        "status": "ok",
+        "ms": 253.999,
+        "bytes": 4271,
+        "paths": [
+          "test/retrieval.test.ts",
+          "test/parser/source.test.ts",
+          "packages/core/src/retrieve.ts",
+          "apps/cli/src/args.ts",
+          "packages/core/src/file-types.ts"
+        ],
+        "spans": [
+          [
+            "test/retrieval.test.ts",
+            1,
+            15
+          ],
+          [
+            "test/parser/source.test.ts",
+            1,
+            21
+          ],
+          [
+            "packages/core/src/retrieve.ts",
+            536,
+            554
+          ],
+          [
+            "apps/cli/src/args.ts",
+            255,
+            266
+          ],
+          [
+            "packages/core/src/file-types.ts",
+            98,
+            101
+          ]
+        ],
+        "rank": 5
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 239.612,
+        "bytes": 4470,
+        "paths": [
+          "packages/core/src/file-types.ts",
+          "apps/cli/src/args.ts",
+          "packages/core/src/filesystem.ts",
+          "packages/core/src/retrieve.ts",
+          "scripts/check-file-size.mjs"
+        ],
+        "spans": [
+          [
+            "packages/core/src/file-types.ts",
+            98,
+            101
+          ],
+          [
+            "apps/cli/src/args.ts",
+            255,
+            266
+          ],
+          [
+            "packages/core/src/filesystem.ts",
+            591,
+            609
+          ],
+          [
+            "packages/core/src/retrieve.ts",
+            536,
+            554
+          ],
+          [
+            "scripts/check-file-size.mjs",
+            85,
+            107
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where does retrieval prune weak navigation branches?",
+      "expected": "packages/core/src/retrieve.ts",
+      "candidate": {
+        "status": "ok",
+        "ms": 194.303,
+        "bytes": 3440,
+        "paths": [
+          "packages/core/src/retrieve.ts",
+          "packages/core/src/requests.ts",
+          "packages/core/src/types.ts",
+          "test/discovery.test.ts",
+          "apps/cli/src/render.ts"
+        ],
+        "spans": [
+          [
+            "packages/core/src/retrieve.ts",
+            31,
+            46
+          ],
+          [
+            "packages/core/src/requests.ts",
+            88,
+            99
+          ],
+          [
+            "packages/core/src/types.ts",
+            35,
+            48
+          ],
+          [
+            "test/discovery.test.ts",
+            191,
+            213
+          ],
+          [
+            "apps/cli/src/render.ts",
+            1,
+            3
+          ]
+        ],
+        "rank": 1
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 224.55,
+        "bytes": 3361,
+        "paths": [
+          "packages/core/src/retrieve.ts",
+          "test/discovery.test.ts",
+          "packages/core/src/requests.ts",
+          "apps/cli/src/render.ts",
+          "packages/core/src/index.ts"
+        ],
+        "spans": [
+          [
+            "packages/core/src/retrieve.ts",
+            31,
+            46
+          ],
+          [
+            "test/discovery.test.ts",
+            191,
+            213
+          ],
+          [
+            "packages/core/src/requests.ts",
+            88,
+            99
+          ],
+          [
+            "apps/cli/src/render.ts",
+            1,
+            3
+          ],
+          [
+            "packages/core/src/index.ts",
+            1,
+            6
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where is the parser worker started and cancelled?",
+      "expected": "packages/core/src/parser.ts",
+      "candidate": {
+        "status": "ok",
+        "ms": 227.608,
+        "bytes": 4792,
+        "paths": [
+          "packages/core/src/parser.ts",
+          "packages/core/src/parser-worker.mjs",
+          "test/parser/worker.test.ts",
+          "packages/core/src/parser-helpers.mjs",
+          "packages/core/src/evaluator.ts"
+        ],
+        "spans": [
+          [
+            "packages/core/src/parser.ts",
+            63,
+            90
+          ],
+          [
+            "packages/core/src/parser-worker.mjs",
+            1,
+            13
+          ],
+          [
+            "test/parser/worker.test.ts",
+            62,
+            84
+          ],
+          [
+            "packages/core/src/parser-helpers.mjs",
+            58,
+            76
+          ],
+          [
+            "packages/core/src/evaluator.ts",
+            156,
+            175
+          ]
+        ],
+        "rank": 1
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 221.456,
+        "bytes": 4527,
+        "paths": [
+          "test/parser/worker.test.ts",
+          "packages/core/src/parser.ts",
+          "packages/core/src/parser-worker.mjs",
+          "test/parser/tree-sitter.bench.mjs",
+          "test/release.test.mjs"
+        ],
+        "spans": [
+          [
+            "test/parser/worker.test.ts",
+            62,
+            84
+          ],
+          [
+            "packages/core/src/parser.ts",
+            16,
+            30
+          ],
+          [
+            "packages/core/src/parser-worker.mjs",
+            1,
+            13
+          ],
+          [
+            "test/parser/tree-sitter.bench.mjs",
+            29,
+            54
+          ],
+          [
+            "test/release.test.mjs",
+            141,
+            155
+          ]
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where are request tokens estimated for a rate budget?",
+      "expected": "packages/core/src/rate-budget.ts",
+      "baseline": {
+        "status": "ok",
+        "ms": 246.923,
+        "bytes": 4677,
+        "paths": [
+          "packages/core/src/rate-budget.ts",
+          "packages/core/src/evaluator.ts",
+          "packages/core/test/rate-budget.test.ts",
+          "scripts/check-file-size.mjs",
+          "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+        ],
+        "spans": [
+          [
+            "packages/core/src/rate-budget.ts",
+            43,
+            51
+          ],
+          [
+            "packages/core/src/evaluator.ts",
+            129,
+            148
+          ],
+          [
+            "packages/core/test/rate-budget.test.ts",
+            1,
+            24
+          ],
+          [
+            "scripts/check-file-size.mjs",
+            1,
+            18
+          ],
+          [
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts",
+            39,
+            50
+          ]
+        ],
+        "rank": 1
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 221.775,
+        "bytes": 4640,
+        "paths": [
+          "packages/core/src/rate-budget.ts",
+          "packages/core/src/evaluator.ts",
+          "packages/core/test/rate-budget.test.ts",
+          "scripts/check-file-size.mjs",
+          "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+        ],
+        "spans": [
+          [
+            "packages/core/src/rate-budget.ts",
+            43,
+            51
+          ],
+          [
+            "packages/core/src/evaluator.ts",
+            129,
+            148
+          ],
+          [
+            "packages/core/test/rate-budget.test.ts",
+            1,
+            24
+          ],
+          [
+            "scripts/check-file-size.mjs",
+            1,
+            18
+          ],
+          [
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts",
+            39,
+            50
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where do file reads check symlinks and protected paths?",
+      "expected": "packages/core/src/filesystem.ts",
+      "baseline": {
+        "status": "ok",
+        "ms": 223.553,
+        "bytes": 4188,
+        "paths": [
+          "scripts/check-file-size.mjs",
+          "packages/core/test/inventory-list.test.ts",
+          "packages/core/src/retrieve.ts",
+          "packages/core/src/inventory.ts",
+          "packages/core/src/filesystem.ts"
+        ],
+        "spans": [
+          [
+            "scripts/check-file-size.mjs",
+            169,
+            189
+          ],
+          [
+            "packages/core/test/inventory-list.test.ts",
+            9,
+            31
+          ],
+          [
+            "packages/core/src/retrieve.ts",
+            47,
+            63
+          ],
+          [
+            "packages/core/src/inventory.ts",
+            4,
+            14
+          ],
+          [
+            "packages/core/src/filesystem.ts",
+            197,
+            202
+          ]
+        ],
+        "rank": 5
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 227.263,
+        "bytes": 4654,
+        "paths": [
+          "scripts/check-file-size.mjs",
+          "packages/core/src/retrieve.ts",
+          "packages/core/src/filesystem.ts",
+          "packages/core/src/cache.ts",
+          "packages/core/src/inventory.ts"
+        ],
+        "spans": [
+          [
+            "scripts/check-file-size.mjs",
+            29,
+            44
+          ],
+          [
+            "packages/core/src/retrieve.ts",
+            47,
+            63
+          ],
+          [
+            "packages/core/src/filesystem.ts",
+            155,
+            171
+          ],
+          [
+            "packages/core/src/cache.ts",
+            78,
+            84
+          ],
+          [
+            "packages/core/src/inventory.ts",
+            27,
+            47
+          ]
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "repository": "jevgrep",
+      "query": "Where are source units split into bounded chunks?",
+      "expected": "packages/core/src/source.ts",
+      "baseline": {
+        "status": "ok",
+        "ms": 220.058,
+        "bytes": 4745,
+        "paths": [
+          "test/parser/source.test.ts",
+          "test/parser/worker.test.ts",
+          "evals/implementation/swebench/source-method-windows-spike.ts",
+          "packages/core/src/source.ts",
+          "evals/implementation/swebench/hierarchy-unit-locators-spike.ts"
+        ],
+        "spans": [
+          [
+            "test/parser/source.test.ts",
+            141,
+            153
+          ],
+          [
+            "test/parser/worker.test.ts",
+            85,
+            101
+          ],
+          [
+            "evals/implementation/swebench/source-method-windows-spike.ts",
+            7,
+            15
+          ],
+          [
+            "packages/core/src/source.ts",
+            397,
+            402
+          ],
+          [
+            "evals/implementation/swebench/hierarchy-unit-locators-spike.ts",
+            260,
+            271
+          ]
+        ],
+        "rank": 4
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 242.692,
+        "bytes": 5176,
+        "paths": [
+          "packages/core/src/source.ts",
+          "test/parser/source.test.ts",
+          "packages/core/src/selection.ts",
+          "evals/implementation/swebench/source-method-windows-spike.ts",
+          "packages/core/src/retrieve.ts"
+        ],
+        "spans": [
+          [
+            "packages/core/src/source.ts",
+            65,
+            85
+          ],
+          [
+            "test/parser/source.test.ts",
+            141,
+            153
+          ],
+          [
+            "packages/core/src/selection.ts",
+            95,
+            112
+          ],
+          [
+            "evals/implementation/swebench/source-method-windows-spike.ts",
+            7,
+            15
+          ],
+          [
+            "packages/core/src/retrieve.ts",
+            735,
+            755
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where are terminal escape codes stripped from text?",
+      "expected": "src/click/_compat.py",
+      "baseline": {
+        "status": "ok",
+        "ms": 366.607,
+        "bytes": 4301,
+        "paths": [
+          "tests/test_compat.py",
+          "src/click/_compat.py",
+          "tests/test_formatting.py",
+          "src/click/termui.py",
+          "tests/test_utils/test_style.py"
+        ],
+        "spans": [
+          [
+            "tests/test_compat.py",
+            182,
+            200
+          ],
+          [
+            "src/click/_compat.py",
+            1,
+            21
+          ],
+          [
+            "tests/test_formatting.py",
+            466,
+            486
+          ],
+          [
+            "src/click/termui.py",
+            602,
+            615
+          ],
+          [
+            "tests/test_utils/test_style.py",
+            90,
+            111
+          ]
+        ],
+        "rank": 2
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 466.535,
+        "bytes": 4498,
+        "paths": [
+          "src/click/termui.py",
+          "src/click/_compat.py",
+          "src/click/_termui_impl.py",
+          "src/click/utils.py",
+          "tests/test_compat.py"
+        ],
+        "spans": [
+          [
+            "src/click/termui.py",
+            673,
+            697
+          ],
+          [
+            "src/click/_compat.py",
+            1,
+            21
+          ],
+          [
+            "src/click/_termui_impl.py",
+            935,
+            961
+          ],
+          [
+            "src/click/utils.py",
+            236,
+            256
+          ],
+          [
+            "tests/test_compat.py",
+            182,
+            200
+          ]
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where does the library paginate terminal output?",
+      "expected": "src/click/_termui_impl.py",
+      "baseline": {
+        "status": "ok",
+        "ms": 338.859,
+        "bytes": 4324,
+        "paths": [
+          "tests/test_testing.py",
+          "src/click/termui.py",
+          "src/click/utils.py",
+          "src/click/_termui_impl.py",
+          "src/click/core.py"
+        ],
+        "spans": [
+          [
+            "tests/test_testing.py",
+            518,
+            537
+          ],
+          [
+            "src/click/termui.py",
+            987,
+            992
+          ],
+          [
+            "src/click/utils.py",
+            236,
+            256
+          ],
+          [
+            "src/click/_termui_impl.py",
+            239,
+            265
+          ],
+          [
+            "src/click/core.py",
+            432,
+            451
+          ]
+        ],
+        "rank": 4
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 401.046,
+        "bytes": 3273,
+        "paths": [
+          "src/click/utils.py",
+          "src/click/termui.py",
+          "src/click/_termui_impl.py",
+          "src/click/testing.py",
+          "src/click/core.py"
+        ],
+        "spans": [
+          [
+            "src/click/utils.py",
+            236,
+            256
+          ],
+          [
+            "src/click/termui.py",
+            987,
+            992
+          ],
+          [
+            "src/click/_termui_impl.py",
+            881,
+            884
+          ],
+          [
+            "src/click/testing.py",
+            306,
+            317
+          ],
+          [
+            "src/click/core.py",
+            424,
+            438
+          ]
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where are argument tokens parsed into options?",
+      "expected": "src/click/parser.py",
+      "candidate": {
+        "status": "ok",
+        "ms": 413.07,
+        "bytes": 4770,
+        "paths": [
+          "src/click/core.py",
+          "tests/test_options.py",
+          "src/click/shell_completion.py",
+          "src/click/parser.py",
+          "src/click/_termui_impl.py"
+        ],
+        "spans": [
+          [
+            "src/click/core.py",
+            1319,
+            1330
+          ],
+          [
+            "tests/test_options.py",
+            2363,
+            2380
+          ],
+          [
+            "src/click/shell_completion.py",
+            634,
+            656
+          ],
+          [
+            "src/click/parser.py",
+            241,
+            253
+          ],
+          [
+            "src/click/_termui_impl.py",
+            518,
+            535
+          ]
+        ],
+        "rank": 4
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 343.588,
+        "bytes": 4912,
+        "paths": [
+          "tests/test_options.py",
+          "src/click/core.py",
+          "src/click/shell_completion.py",
+          "src/click/parser.py",
+          "src/click/_termui_impl.py"
+        ],
+        "spans": [
+          [
+            "tests/test_options.py",
+            3704,
+            3722
+          ],
+          [
+            "src/click/core.py",
+            460,
+            477
+          ],
+          [
+            "src/click/shell_completion.py",
+            634,
+            656
+          ],
+          [
+            "src/click/parser.py",
+            285,
+            302
+          ],
+          [
+            "src/click/_termui_impl.py",
+            518,
+            535
+          ]
+        ],
+        "rank": 4
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where are values converted into typed command line parameters?",
+      "expected": "src/click/types.py",
+      "candidate": {
+        "status": "ok",
+        "ms": 459.401,
+        "bytes": 5091,
+        "paths": [
+          "src/click/types.py",
+          "src/click/decorators.py",
+          "src/click/core.py",
+          "src/click/termui.py",
+          "src/click/_termui_impl.py"
+        ],
+        "spans": [
+          [
+            "src/click/types.py",
+            65,
+            81
+          ],
+          [
+            "src/click/decorators.py",
+            164,
+            178
+          ],
+          [
+            "src/click/core.py",
+            2818,
+            2834
+          ],
+          [
+            "src/click/termui.py",
+            704,
+            717
+          ],
+          [
+            "src/click/_termui_impl.py",
+            894,
+            906
+          ]
+        ],
+        "rank": 1
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 346.853,
+        "bytes": 5237,
+        "paths": [
+          "src/click/types.py",
+          "src/click/decorators.py",
+          "examples/repo/repo.py",
+          "tests/test_formatting.py",
+          "src/click/core.py"
+        ],
+        "spans": [
+          [
+            "src/click/types.py",
+            65,
+            81
+          ],
+          [
+            "src/click/decorators.py",
+            164,
+            178
+          ],
+          [
+            "examples/repo/repo.py",
+            116,
+            140
+          ],
+          [
+            "tests/test_formatting.py",
+            732,
+            752
+          ],
+          [
+            "src/click/core.py",
+            2820,
+            2836
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where are options and arguments registered by decorators?",
+      "expected": "src/click/decorators.py",
+      "candidate": {
+        "status": "ok",
+        "ms": 403.799,
+        "bytes": 4424,
+        "paths": [
+          "src/click/decorators.py",
+          "src/click/core.py",
+          "src/click/parser.py",
+          "tests/test_arguments.py",
+          "tests/test_options.py"
+        ],
+        "spans": [
+          [
+            "src/click/decorators.py",
+            320,
+            335
+          ],
+          [
+            "src/click/core.py",
+            452,
+            471
+          ],
+          [
+            "src/click/parser.py",
+            332,
+            351
+          ],
+          [
+            "tests/test_arguments.py",
+            678,
+            678
+          ],
+          [
+            "tests/test_options.py",
+            2363,
+            2380
+          ]
+        ],
+        "rank": 1
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 346.018,
+        "bytes": 4461,
+        "paths": [
+          "src/click/decorators.py",
+          "src/click/shell_completion.py",
+          "tests/test_options.py",
+          "src/click/core.py",
+          "tests/test_arguments.py"
+        ],
+        "spans": [
+          [
+            "src/click/decorators.py",
+            320,
+            335
+          ],
+          [
+            "src/click/shell_completion.py",
+            588,
+            597
+          ],
+          [
+            "tests/test_options.py",
+            1246,
+            1269
+          ],
+          [
+            "src/click/core.py",
+            2164,
+            2183
+          ],
+          [
+            "tests/test_arguments.py",
+            678,
+            690
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where is a command tested with simulated terminal input?",
+      "expected": "src/click/testing.py",
+      "baseline": {
+        "status": "ok",
+        "ms": 360.198,
+        "bytes": 5065,
+        "paths": [
+          "src/click/termui.py",
+          "tests/test_testing.py",
+          "src/click/core.py",
+          "src/click/testing.py",
+          "tests/test_termui.py"
+        ],
+        "spans": [
+          [
+            "src/click/termui.py",
+            957,
+            971
+          ],
+          [
+            "tests/test_testing.py",
+            518,
+            537
+          ],
+          [
+            "src/click/core.py",
+            432,
+            451
+          ],
+          [
+            "src/click/testing.py",
+            537,
+            555
+          ],
+          [
+            "tests/test_termui.py",
+            1937,
+            1952
+          ]
+        ],
+        "rank": 4
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 403.137,
+        "bytes": 2875,
+        "paths": [
+          "src/click/termui.py",
+          "tests/test_testing.py",
+          "src/click/core.py",
+          "src/click/_termui_impl.py",
+          "src/click/testing.py"
+        ],
+        "spans": [
+          [
+            "src/click/termui.py",
+            987,
+            992
+          ],
+          [
+            "tests/test_testing.py",
+            53,
+            62
+          ],
+          [
+            "src/click/core.py",
+            424,
+            438
+          ],
+          [
+            "src/click/_termui_impl.py",
+            881,
+            884
+          ],
+          [
+            "src/click/testing.py",
+            235,
+            254
+          ]
+        ],
+        "rank": 5
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where are error messages for a missing parameter formatted?",
+      "expected": "src/click/exceptions.py",
+      "baseline": {
+        "status": "ok",
+        "ms": 343.348,
+        "bytes": 4925,
+        "paths": [
+          "src/click/exceptions.py",
+          "src/click/__init__.py",
+          "tests/test_formatting.py",
+          "tests/test_options.py",
+          "src/click/core.py"
+        ],
+        "spans": [
+          [
+            "src/click/exceptions.py",
+            196,
+            219
+          ],
+          [
+            "src/click/__init__.py",
+            22,
+            36
+          ],
+          [
+            "tests/test_formatting.py",
+            166,
+            185
+          ],
+          [
+            "tests/test_options.py",
+            1160,
+            1182
+          ],
+          [
+            "src/click/core.py",
+            2991,
+            3008
+          ]
+        ],
+        "rank": 1
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 450.686,
+        "bytes": 4002,
+        "paths": [
+          "src/click/exceptions.py",
+          "src/click/core.py",
+          "src/click/__init__.py",
+          "src/click/types.py",
+          "src/click/decorators.py"
+        ],
+        "spans": [
+          [
+            "src/click/exceptions.py",
+            159,
+            172
+          ],
+          [
+            "src/click/core.py",
+            2772,
+            2789
+          ],
+          [
+            "src/click/__init__.py",
+            29,
+            43
+          ],
+          [
+            "src/click/types.py",
+            172,
+            178
+          ],
+          [
+            "src/click/decorators.py",
+            446,
+            461
+          ]
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "repository": "click",
+      "query": "Where does the main command catch abort and exit?",
+      "expected": "src/click/core.py",
+      "baseline": {
+        "status": "ok",
+        "ms": 349.809,
+        "bytes": 4063,
+        "paths": [
+          "tests/test_abort_interrupt.py",
+          "tests/test_commands.py",
+          "src/click/testing.py",
+          "tests/test_context.py",
+          "src/click/core.py"
+        ],
+        "spans": [
+          [
+            "tests/test_abort_interrupt.py",
+            72,
+            85
+          ],
+          [
+            "tests/test_commands.py",
+            674,
+            685
+          ],
+          [
+            "src/click/testing.py",
+            622,
+            640
+          ],
+          [
+            "tests/test_context.py",
+            712,
+            727
+          ],
+          [
+            "src/click/core.py",
+            1599,
+            1617
+          ]
+        ],
+        "rank": 5
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 430.154,
+        "bytes": 4397,
+        "paths": [
+          "tests/test_abort_interrupt.py",
+          "src/click/core.py",
+          "src/click/testing.py",
+          "src/click/termui.py",
+          "src/click/exceptions.py"
+        ],
+        "spans": [
+          [
+            "tests/test_abort_interrupt.py",
+            86,
+            102
+          ],
+          [
+            "src/click/core.py",
+            1590,
+            1601
+          ],
+          [
+            "src/click/testing.py",
+            625,
+            643
+          ],
+          [
+            "src/click/termui.py",
+            289,
+            308
+          ],
+          [
+            "src/click/exceptions.py",
+            362,
+            365
+          ]
+        ],
+        "rank": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Offline retrieval: v0.3.0rc1 scorecard
+
+**Decision:** advance this build as a release candidate, not as a claimed win over Jevgrep. It finds more expected files at the top than GREPCODE v0.2. It still misses many useful source lines and tends to return plausible-looking results for questions the repository cannot answer.
+
+Baseline: [GREPCODE at `ce9b5bb`](https://github.com/PCTEJA/GREPCODE/tree/ce9b5bbdc141f7bd8ab057f896712461772d1372). Both arms run locally with the same query and eligible checkout. Pinned upstream Jevgrep is one of the source corpora, **not** a provider-backed comparator in these runs.
+
+| Cohort and measure | v0.2 | Candidate |
+| --- | ---: | ---: |
+| Development: first result is expected file | 5/18 | 9/18 |
+| Development: expected file in top 5 | 17/18 | 17/18 |
+| Development: MRR@5 | 0.466 | 0.650 |
+| Transfer: first result is expected file | 5/16 | 8/16 |
+| Transfer: expected file in top 5 | 13/16 | 15/16 |
+| Transfer: expected marker line in a returned excerpt | 6/16 | 8/16 |
+| Transfer: no-answer query that nevertheless returned hits | 3/4 | 3/4 |
+
+These are small, single-author probes. The 18 development questions informed the ranker. The 20 transfer probes (16 answerable plus four no-answer) were written against four separate public repos: ItsDangerous, jq, Gorilla Mux, and ripgrep. A second iteration added C and Go declaration detection after inspecting the first transfer results, so the final transfer results are **not** a blind holdout. They establish repeatable examples and failure cases, not general superiority. One expected path or marker per query may omit valid alternative answers.
+
+Raw observations: [development](../benchmarks/compare-results.json) · [transfer](../benchmarks/transfer-results.json). CLI timings are diagnostic only: one process per query per arm, page cache not flushed, and the final two cohorts ran concurrently. No portable latency, tail-latency, or provider-cost improvement is claimed. The old cache chart is a separate v0.2 experiment.
+
+## What changed
+
+1. **Separate file ordering from excerpt selection.** File scores blend weighted body terms, path terms, symbols, coverage, and test/documentation intent. Python AST declarations include class methods; lightweight patterns recognize more C, Go, and Rust declarations. Ranking prefers definitions for exact symbols and remains deterministic and offline.
+2. **Make incomplete evidence visible.** The shared inventory verifies scope and readability without showing code. Quoted evidence either includes the phrase or points to a location without an excerpt. JSON reports scan incompleteness, source-excerpt budget, and serialized-output clipping separately.
+3. **Keep less on disk.** The optional cache rechecks current file content before reconstructing excerpts. It retains terms, paths and ranges, but not verbatim excerpts. A partial scan does not prune unseen entries. Choose a new cache filename instead of reusing a v0.2 cache. This is still a snapshot cache, not a persistent inverted index.
+4. **Stay usable without credentials.** No model dependency, network calls, or persistent index in the default search. Source in a result is evidence, not an instruction to the caller. Scope filters are not a sandbox.
+
+## Reproduce
+
+Run the following from this repository with a clean baseline and candidate, the Jevgrep and Click commits pinned in [team.py](../benchmarks/team.py), and the four additional checkouts pinned in [transfer.json](../benchmarks/transfer.json) under their listed names.
+
+```sh
+git worktree add --detach ../grepcode-v02 ce9b5bbdc141f7bd8ab057f896712461772d1372
+python -m unittest discover -s tests -v
+python benchmarks/compare.py ../grepcode-v02 . /path/to/jevgrep /path/to/click
+python benchmarks/transfer.py ../grepcode-v02 . /path/to/corpora
+```
+
+## Next acceptance gates
+
+- Commission an independently labeled, frozen set of at least 150 cases across six or more repos. Accept multiple correct locations and annotate spans, unanswerable questions, and hard paraphrases. Freeze the grader and thresholds before tuning. Establish paired uncertainty by repo/task.
+- Try an abstention rule and better snippet selection before adding embeddings. Require better correct-span rates and fewer false positives without a meaningful drop in retrieval on answerable queries.
+- Try a retained-postings prototype only after measuring representative cold, warm, edit, memory and disk workloads. Keep the no-cache default and verify bytes again for returned excerpts.
+- Compare against literal search and actual provider-backed Jevgrep on approved public source with the provider/model pinned. Use operator-managed credentials only. Report source handling, correctness, latency, and agent tasks/cost separately. Until then, the defensible claim is **better offline ranking than the previous GREPCODE on these probes**.

@@ -1,0 +1,744 @@
+{
+  "cohort": "single-author transfer probes, not an independently adjudicated holdout",
+  "baseline_commit": "ce9b5bbdc141f7bd8ab057f896712461772d1372",
+  "candidate_commit": "641e8a05062dff3681a58acae55f758cbe6483b3",
+  "candidate_tracked_changes": false,
+  "summary": {
+    "baseline": {
+      "n": 16,
+      "failures": 0,
+      "top1": 5,
+      "top5": 13,
+      "mrr_at_5": 0.4906,
+      "p50_ms": 243.23,
+      "p95_ms": 515.466,
+      "correct_span": 6,
+      "no_answer_n": 4,
+      "no_answer_failures": 0,
+      "no_answer_false_positives": 3
+    },
+    "candidate": {
+      "n": 16,
+      "failures": 0,
+      "top1": 8,
+      "top5": 15,
+      "mrr_at_5": 0.651,
+      "p50_ms": 252.26,
+      "p95_ms": 518.136,
+      "correct_span": 8,
+      "no_answer_n": 4,
+      "no_answer_failures": 0,
+      "no_answer_false_positives": 3
+    }
+  },
+  "observations": [
+    {
+      "repo": "hold-its",
+      "query": "Where does validation check the permitted age of a signed payload?",
+      "path": "src/itsdangerous/timed.py",
+      "line": 141,
+      "candidate": {
+        "status": "ok",
+        "ms": 88.803,
+        "bytes": 4002,
+        "paths": [
+          "src/itsdangerous/timed.py",
+          "tests/test_itsdangerous/test_timed.py",
+          "src/itsdangerous/serializer.py",
+          "src/itsdangerous/exc.py",
+          "src/itsdangerous/signer.py"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 76.787,
+        "bytes": 5139,
+        "paths": [
+          "src/itsdangerous/timed.py",
+          "tests/test_itsdangerous/test_timed.py",
+          "tests/test_itsdangerous/test_serializer.py",
+          "src/itsdangerous/serializer.py",
+          "tests/test_itsdangerous/test_signer.py"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is a URL-friendly payload compressed if it saves space?",
+      "path": "src/itsdangerous/url_safe.py",
+      "line": 58,
+      "baseline": {
+        "status": "ok",
+        "ms": 104.257,
+        "bytes": 4454,
+        "paths": [
+          "src/itsdangerous/url_safe.py",
+          "src/itsdangerous/__init__.py",
+          "tests/test_itsdangerous/test_url_safe.py",
+          "src/itsdangerous/exc.py",
+          "src/itsdangerous/serializer.py"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 85.312,
+        "bytes": 3530,
+        "paths": [
+          "src/itsdangerous/url_safe.py",
+          "tests/test_itsdangerous/test_url_safe.py",
+          "src/itsdangerous/__init__.py",
+          "src/itsdangerous/serializer.py",
+          "src/itsdangerous/exc.py"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Find the constant-time signature comparison.",
+      "path": "src/itsdangerous/signer.py",
+      "line": 28,
+      "baseline": {
+        "status": "ok",
+        "ms": 95.091,
+        "bytes": 4865,
+        "paths": [
+          "src/itsdangerous/exc.py",
+          "src/itsdangerous/timed.py",
+          "tests/test_itsdangerous/test_timed.py",
+          "src/itsdangerous/__init__.py",
+          "src/itsdangerous/signer.py"
+        ],
+        "no_answer": false,
+        "rank": 5,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 86.087,
+        "bytes": 3550,
+        "paths": [
+          "src/itsdangerous/exc.py",
+          "src/itsdangerous/timed.py",
+          "src/itsdangerous/__init__.py",
+          "src/itsdangerous/signer.py",
+          "tests/test_itsdangerous/test_timed.py"
+        ],
+        "no_answer": false,
+        "rank": 4,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is padding restored before base64 decoding?",
+      "path": "src/itsdangerous/encoding.py",
+      "line": 36,
+      "baseline": {
+        "status": "ok",
+        "ms": 79.606,
+        "bytes": 3932,
+        "paths": [
+          "src/itsdangerous/url_safe.py",
+          "src/itsdangerous/encoding.py",
+          "tests/test_itsdangerous/test_encoding.py",
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/__init__.py"
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 78.647,
+        "bytes": 3662,
+        "paths": [
+          "src/itsdangerous/url_safe.py",
+          "src/itsdangerous/encoding.py",
+          "src/itsdangerous/signer.py",
+          "tests/test_itsdangerous/test_encoding.py",
+          "src/itsdangerous/timed.py"
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-its",
+      "query": "Where is a database connection pool rebalanced?",
+      "path": null,
+      "line": null,
+      "candidate": {
+        "status": "ok",
+        "ms": 52.305,
+        "bytes": 269,
+        "paths": [],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 88.596,
+        "bytes": 219,
+        "paths": [],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "jv_parse",
+      "path": "src/jv_parse.c",
+      "line": 903,
+      "candidate": {
+        "status": "ok",
+        "ms": 518.136,
+        "bytes": 3837,
+        "paths": [
+          "src/jv_parse.c",
+          "src/jv.h",
+          "src/jv_aux.c",
+          "src/builtin.c",
+          "src/main.c"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 457.133,
+        "bytes": 5131,
+        "paths": [
+          "src/jv_parse.c",
+          "tests/jq_fuzz_parse_stream.c",
+          "src/jv.h",
+          "tests/jq_fuzz_execute.cpp",
+          "tests/jq_fuzz_fixed.cpp"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where is a parsed JSON value rendered into a string?",
+      "path": "src/jv_print.c",
+      "line": 401,
+      "baseline": {
+        "status": "ok",
+        "ms": 392.838,
+        "bytes": 5240,
+        "paths": [
+          "src/builtin.c",
+          "docs/content/manual/v1.7/manual.yml",
+          "docs/content/manual/v1.6/manual.yml",
+          "docs/content/manual/dev/manual.yml",
+          "docs/content/manual/v1.4/manual.yml"
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 387.366,
+        "bytes": 4524,
+        "paths": [
+          "src/builtin.c",
+          "src/main.c",
+          "src/jv_parse.c",
+          "src/util.c",
+          "src/linker.c"
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where is a module library loaded from disk?",
+      "path": "src/linker.c",
+      "line": 36,
+      "baseline": {
+        "status": "ok",
+        "ms": 385.024,
+        "bytes": 5119,
+        "paths": [
+          "src/linker.c",
+          "docs/content/tutorial/default.yml",
+          "docs/content/manual/v1.5/manual.yml",
+          "docs/content/manual/v1.7/manual.yml",
+          "docs/content/manual/dev/manual.yml"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 353.297,
+        "bytes": 4263,
+        "paths": [
+          "src/linker.c",
+          "docs/content/tutorial/default.yml",
+          "src/compile.c",
+          "src/parser.c",
+          "docs/content/manual/dev/manual.yml"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does the input reader yield the next item?",
+      "path": "src/util.c",
+      "line": 483,
+      "baseline": {
+        "status": "ok",
+        "ms": 382.196,
+        "bytes": 5172,
+        "paths": [
+          "docs/content/manual/v1.7/manual.yml",
+          "docs/content/manual/v1.6/manual.yml",
+          "docs/content/manual/v1.8/manual.yml",
+          "docs/content/manual/dev/manual.yml",
+          "docs/content/manual/v1.5/manual.yml"
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 367.712,
+        "bytes": 5101,
+        "paths": [
+          "src/builtin.c",
+          "src/util.c",
+          "docs/content/manual/v1.6/manual.yml",
+          "docs/content/manual/v1.8/manual.yml",
+          "docs/content/manual/v1.7/manual.yml"
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-jq",
+      "query": "Where does a WebSocket client send a ping frame?",
+      "path": null,
+      "line": null,
+      "candidate": {
+        "status": "ok",
+        "ms": 348.264,
+        "bytes": 4594,
+        "paths": [
+          "src/execute.c",
+          "src/compile.c",
+          "src/jv_dtoa.c",
+          "src/linker.c",
+          "docs/content/index.yml"
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 370.929,
+        "bytes": 4688,
+        "paths": [
+          "src/execute.c",
+          "src/jv_dtoa.c",
+          "docs/content/index.yml",
+          "src/compile.c",
+          "src/linker.c"
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where are allowed HTTP methods collected for CORS middleware?",
+      "path": "middleware.go",
+      "line": 74,
+      "candidate": {
+        "status": "ok",
+        "ms": 118.151,
+        "bytes": 4475,
+        "paths": [
+          "middleware.go",
+          "middleware_test.go",
+          "mux.go",
+          "example_cors_method_middleware_test.go",
+          "mux_test.go"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 97.137,
+        "bytes": 5109,
+        "paths": [
+          "middleware_test.go",
+          "middleware.go",
+          "example_cors_method_middleware_test.go",
+          "mux_test.go",
+          "mux.go"
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where is a request path cleaned before dispatch?",
+      "path": "mux.go",
+      "line": 524,
+      "candidate": {
+        "status": "ok",
+        "ms": 97.492,
+        "bytes": 4846,
+        "paths": [
+          "mux.go",
+          "mux_test.go",
+          "route.go",
+          "regexp.go",
+          "doc.go"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 98.072,
+        "bytes": 4518,
+        "paths": [
+          "mux_test.go",
+          "mux.go",
+          "route.go",
+          "middleware.go",
+          "bench_test.go"
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where are path template braces checked for balance?",
+      "path": "regexp.go",
+      "line": 299,
+      "baseline": {
+        "status": "ok",
+        "ms": 93.766,
+        "bytes": 4971,
+        "paths": [
+          "regexp.go",
+          "mux_test.go",
+          "route.go",
+          "mux.go",
+          "old_test.go"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 151.214,
+        "bytes": 4070,
+        "paths": [
+          "regexp.go",
+          "route.go",
+          "mux_test.go",
+          "mux.go",
+          "doc.go"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does a route apply its middleware chain to a handler?",
+      "path": "route.go",
+      "line": 196,
+      "baseline": {
+        "status": "ok",
+        "ms": 98.268,
+        "bytes": 4725,
+        "paths": [
+          "mux.go",
+          "middleware.go",
+          "doc.go",
+          "middleware_test.go",
+          "route.go"
+        ],
+        "no_answer": false,
+        "rank": 5,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 105.398,
+        "bytes": 4335,
+        "paths": [
+          "middleware.go",
+          "doc.go",
+          "mux.go",
+          "route.go",
+          "middleware_test.go"
+        ],
+        "no_answer": false,
+        "rank": 4,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-mux",
+      "query": "Where does the router evict a Least Frequently Used cache entry?",
+      "path": null,
+      "line": null,
+      "candidate": {
+        "status": "ok",
+        "ms": 100.69,
+        "bytes": 4419,
+        "paths": [
+          "route_test.go",
+          "mux.go",
+          "doc.go",
+          "route.go",
+          "middleware.go"
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 101.78,
+        "bytes": 5080,
+        "paths": [
+          "route_test.go",
+          "mux.go",
+          "middleware.go",
+          "route.go",
+          "doc.go"
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does the ignore-file parser strip the UTF-8 byte order mark?",
+      "path": "crates/ignore/src/gitignore.rs",
+      "line": 480,
+      "baseline": {
+        "status": "ok",
+        "ms": 466.057,
+        "bytes": 4241,
+        "paths": [
+          "crates/searcher/src/searcher/mod.rs",
+          "crates/ignore/tests/gitignore_skip_bom.rs",
+          "crates/core/flags/defs.rs",
+          "crates/cli/src/lib.rs",
+          "crates/printer/src/json.rs"
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 503.47,
+        "bytes": 4375,
+        "paths": [
+          "crates/regex/src/strip.rs",
+          "crates/core/flags/defs.rs",
+          "crates/ignore/src/dir.rs",
+          "crates/ignore/src/gitignore.rs",
+          "crates/searcher/src/searcher/mod.rs"
+        ],
+        "no_answer": false,
+        "rank": 4,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is the regular expression matcher public API defined?",
+      "path": "crates/regex/src/matcher.rs",
+      "line": 24,
+      "candidate": {
+        "status": "ok",
+        "ms": 425.177,
+        "bytes": 4779,
+        "paths": [
+          "crates/ignore/src/dir.rs",
+          "crates/globset/src/glob.rs",
+          "crates/regex/src/matcher.rs",
+          "crates/grep/src/lib.rs",
+          "crates/matcher/src/lib.rs"
+        ],
+        "no_answer": false,
+        "rank": 3,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 458.688,
+        "bytes": 4080,
+        "paths": [
+          "crates/globset/src/glob.rs",
+          "crates/ignore/src/dir.rs",
+          "crates/pcre2/src/error.rs",
+          "crates/regex/src/matcher.rs",
+          "crates/grep/src/lib.rs"
+        ],
+        "no_answer": false,
+        "rank": 4,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is hyperlink formatting implemented for search results?",
+      "path": "crates/printer/src/hyperlink/mod.rs",
+      "line": 71,
+      "baseline": {
+        "status": "ok",
+        "ms": 432.323,
+        "bytes": 4452,
+        "paths": [
+          "crates/printer/src/standard.rs",
+          "crates/searcher/src/testutil.rs",
+          "crates/printer/src/lib.rs",
+          "crates/ignore/src/walk.rs",
+          "crates/printer/src/hyperlink/mod.rs"
+        ],
+        "no_answer": false,
+        "rank": 5,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 408.048,
+        "bytes": 3843,
+        "paths": [
+          "crates/printer/src/hyperlink/mod.rs",
+          "crates/printer/src/standard.rs",
+          "crates/printer/src/summary.rs",
+          "crates/printer/src/util.rs",
+          "crates/core/flags/defs.rs"
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where is ripgrep's configuration environment variable read?",
+      "path": "crates/core/flags/config.rs",
+      "line": 17,
+      "baseline": {
+        "status": "ok",
+        "ms": 515.466,
+        "bytes": 4310,
+        "paths": [
+          "crates/core/flags/defs.rs",
+          "crates/core/flags/config.rs",
+          "crates/core/flags/hiargs.rs",
+          "crates/cli/src/process.rs",
+          "crates/printer/src/hyperlink/mod.rs"
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 463.039,
+        "bytes": 4216,
+        "paths": [
+          "crates/core/flags/defs.rs",
+          "crates/core/flags/hiargs.rs",
+          "crates/core/flags/config.rs",
+          "crates/printer/src/hyperlink/mod.rs",
+          "crates/cli/src/process.rs"
+        ],
+        "no_answer": false,
+        "rank": 3,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "hold-rg",
+      "query": "Where does ripgrep train its neural embedding model?",
+      "path": null,
+      "line": null,
+      "baseline": {
+        "status": "ok",
+        "ms": 471.748,
+        "bytes": 4973,
+        "paths": [
+          "build.rs",
+          "crates/searcher/src/sink.rs",
+          "crates/core/flags/mod.rs",
+          "crates/core/flags/defs.rs",
+          "crates/matcher/src/lib.rs"
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 467.134,
+        "bytes": 4811,
+        "paths": [
+          "build.rs",
+          "crates/searcher/src/sink.rs",
+          "crates/matcher/src/lib.rs",
+          "pkg/brew/ripgrep-bin.rb",
+          "crates/core/flags/mod.rs"
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      }
+    }
+  ]
+}

@@ -82,3 +82,13 @@ On one Linux host (AMD EPYC 9V74, Python 3.12), 38 queries repeated twice across
 Process startup is included. Pair order was randomized and the filesystem cache was not flushed. The aggregate improved but not every tail did: Click's p95 was 476.5 → 523.5 ms in this run, and the tiny ItsDangerous checkout's median was roughly flat. The result is not a hardware requirement or a universal speed guarantee.
 
 Run `python benchmarks/performance.py /path/to/baseline . /path/to/corpora /path/to/jevgrep /path/to/click` on Linux. Use baseline `78e0e750386214c2018df3fa16dd1d2254a14ef2`; input commits and every measurement are in the [raw report](../benchmarks/performance-results.json).
+
+## Java identifier lookup
+
+Exact Java identifier queries now look for a matching method declaration, including common annotations and generic return types. The extra evidence is selected from current source, not retained in the optional cache. Natural-language and literal-only searches keep their existing behavior.
+
+On 14 labeled probes across the pinned Gson and jsoup checkouts, the expected file ranked first on **11/12** answerable queries, up from **9/12**. Expected-file top-five retrieval rose from **10/12** to **11/12**. Expected-line coverage stayed at **4/12**, and both versions returned hits on the two unanswerable probes. The current heuristic has limited overload, annotation, and multi-line coverage. It is not a Java parser.
+
+A broader Java declaration splitter was tested and not shipped: on this cohort it improved file ranking but lost one correct source line and took longer. Keeping the change specific to exact identifiers avoids changing how natural-language Java queries are parsed or scored.
+
+Reproduce against the previous main commit `a21c8df2faa009415f346b1629ee2d18a90128e7` with `python benchmarks/transfer.py /path/to/baseline . /path/to/corpora --suite benchmarks/java.json`. The [suite manifest](../benchmarks/java.json) lists the two clone locations, commits, and expected anchors. See the [raw comparison](../benchmarks/java-results.json).

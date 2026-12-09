@@ -1,0 +1,1305 @@
+{
+  "cohort": "single-author transfer probes, not an independently adjudicated holdout",
+  "pins": {
+    "java-gson": "b222bd63834fe33649c621ecf25b8b1d1f9b0640",
+    "java-jsoup": "d90d57521d931db7bf7ee464a4c0a1a9293db088"
+  },
+  "max_excerpt_bytes": 4000,
+  "arms": {
+    "baseline": "normal",
+    "candidate": "normal"
+  },
+  "baseline_commit": "a21c8df2faa009415f346b1629ee2d18a90128e7",
+  "candidate_commit": "f308ce5e26212ed80e068c0c26c000413375feab",
+  "candidate_tracked_changes": false,
+  "summary": {
+    "baseline": {
+      "n": 12,
+      "failures": 0,
+      "top1": 9,
+      "top5": 10,
+      "mrr_at_5": 0.7917,
+      "p50_ms": 473.61,
+      "p95_ms": 637.035,
+      "correct_span": 4,
+      "no_answer_n": 2,
+      "no_answer_failures": 0,
+      "no_answer_false_positives": 2
+    },
+    "candidate": {
+      "n": 12,
+      "failures": 0,
+      "top1": 11,
+      "top5": 11,
+      "mrr_at_5": 0.9167,
+      "p50_ms": 476.63,
+      "p95_ms": 609.624,
+      "correct_span": 4,
+      "no_answer_n": 2,
+      "no_answer_failures": 0,
+      "no_answer_false_positives": 2
+    }
+  },
+  "observations": [
+    {
+      "repo": "java-gson",
+      "query": "getAdapter",
+      "path": "gson/src/main/java/com/google/gson/Gson.java",
+      "line": 340,
+      "candidate": {
+        "status": "ok",
+        "ms": 478.822,
+        "bytes": 4640,
+        "paths": [
+          "gson/src/main/java/com/google/gson/Gson.java",
+          "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/internal/bind/JavaTimeTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/TypeAdapter.java",
+          "gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/Gson.java",
+            407,
+            411
+          ],
+          [
+            "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java",
+            534,
+            549
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/JavaTimeTypeAdapterFactory.java",
+            152,
+            170
+          ],
+          [
+            "gson/src/main/java/com/google/gson/TypeAdapter.java",
+            100,
+            118
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java",
+            135,
+            148
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 569.331,
+        "bytes": 5351,
+        "paths": [
+          "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/internal/bind/JavaTimeTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/TypeAdapter.java",
+          "gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/internal/bind/ArrayTypeAdapter.java"
+        ],
+        "spans": [
+          [
+            "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java",
+            534,
+            549
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/JavaTimeTypeAdapterFactory.java",
+            152,
+            170
+          ],
+          [
+            "gson/src/main/java/com/google/gson/TypeAdapter.java",
+            100,
+            118
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java",
+            135,
+            148
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/ArrayTypeAdapter.java",
+            38,
+            57
+          ]
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-gson",
+      "query": "fromJsonTree",
+      "path": "gson/src/main/java/com/google/gson/TypeAdapter.java",
+      "line": 242,
+      "baseline": {
+        "status": "ok",
+        "ms": 356.318,
+        "bytes": 5331,
+        "paths": [
+          "gson/src/main/java/com/google/gson/JsonElement.java",
+          "gson/src/main/java/com/google/gson/TypeAdapter.java",
+          "extras/src/main/java/com/google/gson/typeadapters/RuntimeTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java",
+          "gson/src/main/java/com/google/gson/internal/bind/JsonTreeWriter.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/JsonElement.java",
+            68,
+            92
+          ],
+          [
+            "gson/src/main/java/com/google/gson/TypeAdapter.java",
+            231,
+            253
+          ],
+          [
+            "extras/src/main/java/com/google/gson/typeadapters/RuntimeTypeAdapterFactory.java",
+            284,
+            302
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java",
+            43,
+            64
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/JsonTreeWriter.java",
+            57,
+            81
+          ]
+        ],
+        "no_answer": false,
+        "rank": 2,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 351.426,
+        "bytes": 4709,
+        "paths": [
+          "gson/src/main/java/com/google/gson/TypeAdapter.java",
+          "gson/src/main/java/com/google/gson/JsonElement.java",
+          "extras/src/main/java/com/google/gson/typeadapters/RuntimeTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java",
+          "gson/src/main/java/com/google/gson/internal/bind/JsonTreeWriter.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/TypeAdapter.java",
+            242,
+            246
+          ],
+          [
+            "gson/src/main/java/com/google/gson/JsonElement.java",
+            68,
+            92
+          ],
+          [
+            "extras/src/main/java/com/google/gson/typeadapters/RuntimeTypeAdapterFactory.java",
+            284,
+            302
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java",
+            43,
+            64
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/JsonTreeWriter.java",
+            57,
+            81
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "java-gson",
+      "query": "Where does the builder turn on serializing null fields?",
+      "path": "gson/src/main/java/com/google/gson/GsonBuilder.java",
+      "line": 272,
+      "baseline": {
+        "status": "ok",
+        "ms": 412.552,
+        "bytes": 5177,
+        "paths": [
+          "gson/src/main/java/com/google/gson/GsonBuilder.java",
+          "gson/src/main/java/com/google/gson/Gson.java",
+          "gson/src/main/java/com/google/gson/annotations/JsonAdapter.java",
+          "proto/src/main/java/com/google/gson/protobuf/ProtoTypeAdapter.java",
+          "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/GsonBuilder.java",
+            393,
+            412
+          ],
+          [
+            "gson/src/main/java/com/google/gson/Gson.java",
+            71,
+            84
+          ],
+          [
+            "gson/src/main/java/com/google/gson/annotations/JsonAdapter.java",
+            79,
+            92
+          ],
+          [
+            "proto/src/main/java/com/google/gson/protobuf/ProtoTypeAdapter.java",
+            296,
+            312
+          ],
+          [
+            "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java",
+            88,
+            100
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 349.315,
+        "bytes": 5177,
+        "paths": [
+          "gson/src/main/java/com/google/gson/GsonBuilder.java",
+          "gson/src/main/java/com/google/gson/Gson.java",
+          "gson/src/main/java/com/google/gson/annotations/JsonAdapter.java",
+          "proto/src/main/java/com/google/gson/protobuf/ProtoTypeAdapter.java",
+          "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/GsonBuilder.java",
+            393,
+            412
+          ],
+          [
+            "gson/src/main/java/com/google/gson/Gson.java",
+            71,
+            84
+          ],
+          [
+            "gson/src/main/java/com/google/gson/annotations/JsonAdapter.java",
+            79,
+            92
+          ],
+          [
+            "proto/src/main/java/com/google/gson/protobuf/ProtoTypeAdapter.java",
+            296,
+            312
+          ],
+          [
+            "proto/src/main/java/com/google/gson/protobuf/LegacyProtoTypeAdapterFactory.java",
+            88,
+            100
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-gson",
+      "query": "Where does the streaming reader skip an entire JSON value?",
+      "path": "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+      "line": 1501,
+      "baseline": {
+        "status": "ok",
+        "ms": 359.549,
+        "bytes": 4895,
+        "paths": [
+          "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+          "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+          "gson/src/main/java/com/google/gson/JsonParser.java",
+          "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+          "gson/src/main/java/com/google/gson/internal/bind/JsonTreeReader.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+            1366,
+            1400
+          ],
+          [
+            "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+            101,
+            120
+          ],
+          [
+            "gson/src/main/java/com/google/gson/JsonParser.java",
+            45,
+            64
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+            217,
+            225
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/JsonTreeReader.java",
+            309,
+            331
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 352.126,
+        "bytes": 4895,
+        "paths": [
+          "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+          "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+          "gson/src/main/java/com/google/gson/JsonParser.java",
+          "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+          "gson/src/main/java/com/google/gson/internal/bind/JsonTreeReader.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+            1366,
+            1400
+          ],
+          [
+            "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+            101,
+            120
+          ],
+          [
+            "gson/src/main/java/com/google/gson/JsonParser.java",
+            45,
+            64
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+            217,
+            225
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/JsonTreeReader.java",
+            309,
+            331
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-gson",
+      "query": "Where does a JSON object deep-copy its member values?",
+      "path": "gson/src/main/java/com/google/gson/JsonObject.java",
+      "line": 53,
+      "candidate": {
+        "status": "ok",
+        "ms": 376.876,
+        "bytes": 5381,
+        "paths": [
+          "gson/src/main/java/com/google/gson/JsonObject.java",
+          "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/JsonArray.java",
+          "gson/src/main/java/com/google/gson/JsonElement.java",
+          "gson/src/main/java/com/google/gson/stream/JsonReader.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/JsonObject.java",
+            41,
+            64
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java",
+            169,
+            187
+          ],
+          [
+            "gson/src/main/java/com/google/gson/JsonArray.java",
+            57,
+            90
+          ],
+          [
+            "gson/src/main/java/com/google/gson/JsonElement.java",
+            85,
+            115
+          ],
+          [
+            "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+            1484,
+            1499
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 387.449,
+        "bytes": 5381,
+        "paths": [
+          "gson/src/main/java/com/google/gson/JsonObject.java",
+          "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java",
+          "gson/src/main/java/com/google/gson/JsonArray.java",
+          "gson/src/main/java/com/google/gson/JsonElement.java",
+          "gson/src/main/java/com/google/gson/stream/JsonReader.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/JsonObject.java",
+            41,
+            64
+          ],
+          [
+            "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java",
+            169,
+            187
+          ],
+          [
+            "gson/src/main/java/com/google/gson/JsonArray.java",
+            57,
+            90
+          ],
+          [
+            "gson/src/main/java/com/google/gson/JsonElement.java",
+            85,
+            115
+          ],
+          [
+            "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+            1484,
+            1499
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "java-gson",
+      "query": "Where does the streaming reader consume the next value as a string?",
+      "path": "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+      "line": 1000,
+      "candidate": {
+        "status": "ok",
+        "ms": 383.746,
+        "bytes": 5521,
+        "paths": [
+          "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+          "metrics/src/main/java/com/google/gson/metrics/CollectionsDeserializationBenchmark.java",
+          "metrics/src/main/java/com/google/gson/metrics/BagOfPrimitivesDeserializationBenchmark.java",
+          "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+          "gson/src/test/java/com/google/gson/stream/JsonReaderTest.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+            34,
+            48
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/CollectionsDeserializationBenchmark.java",
+            62,
+            83
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/BagOfPrimitivesDeserializationBenchmark.java",
+            45,
+            67
+          ],
+          [
+            "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+            101,
+            120
+          ],
+          [
+            "gson/src/test/java/com/google/gson/stream/JsonReaderTest.java",
+            2896,
+            2915
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 403.818,
+        "bytes": 5521,
+        "paths": [
+          "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+          "metrics/src/main/java/com/google/gson/metrics/CollectionsDeserializationBenchmark.java",
+          "metrics/src/main/java/com/google/gson/metrics/BagOfPrimitivesDeserializationBenchmark.java",
+          "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+          "gson/src/test/java/com/google/gson/stream/JsonReaderTest.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+            34,
+            48
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/CollectionsDeserializationBenchmark.java",
+            62,
+            83
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/BagOfPrimitivesDeserializationBenchmark.java",
+            45,
+            67
+          ],
+          [
+            "gson/src/test/java/com/google/gson/internal/bind/JsonTreeReaderTest.java",
+            101,
+            120
+          ],
+          [
+            "gson/src/test/java/com/google/gson/stream/JsonReaderTest.java",
+            2896,
+            2915
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-gson",
+      "query": "Where does Gson configure the JDBC connection pool?",
+      "path": null,
+      "line": null,
+      "baseline": {
+        "status": "ok",
+        "ms": 366.236,
+        "bytes": 4952,
+        "paths": [
+          "gson/src/main/java/com/google/gson/ExclusionStrategy.java",
+          "gson/src/main/java/com/google/gson/TypeAdapter.java",
+          "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+          "gson/src/main/java/com/google/gson/Gson.java",
+          "gson/src/main/java/com/google/gson/GsonBuilder.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/ExclusionStrategy.java",
+            57,
+            75
+          ],
+          [
+            "gson/src/main/java/com/google/gson/TypeAdapter.java",
+            197,
+            218
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+            289,
+            307
+          ],
+          [
+            "gson/src/main/java/com/google/gson/Gson.java",
+            213,
+            220
+          ],
+          [
+            "gson/src/main/java/com/google/gson/GsonBuilder.java",
+            595,
+            619
+          ]
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 440.641,
+        "bytes": 4952,
+        "paths": [
+          "gson/src/main/java/com/google/gson/ExclusionStrategy.java",
+          "gson/src/main/java/com/google/gson/TypeAdapter.java",
+          "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+          "gson/src/main/java/com/google/gson/Gson.java",
+          "gson/src/main/java/com/google/gson/GsonBuilder.java"
+        ],
+        "spans": [
+          [
+            "gson/src/main/java/com/google/gson/ExclusionStrategy.java",
+            57,
+            75
+          ],
+          [
+            "gson/src/main/java/com/google/gson/TypeAdapter.java",
+            197,
+            218
+          ],
+          [
+            "metrics/src/main/java/com/google/gson/metrics/ParseBenchmark.java",
+            289,
+            307
+          ],
+          [
+            "gson/src/main/java/com/google/gson/Gson.java",
+            213,
+            220
+          ],
+          [
+            "gson/src/main/java/com/google/gson/GsonBuilder.java",
+            595,
+            619
+          ]
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-jsoup",
+      "query": "parseBodyFragment",
+      "path": "src/main/java/org/jsoup/Jsoup.java",
+      "line": 296,
+      "baseline": {
+        "status": "ok",
+        "ms": 637.035,
+        "bytes": 5296,
+        "paths": [
+          "src/main/java/org/jsoup/Jsoup.java",
+          "src/main/java/org/jsoup/parser/Parser.java",
+          "src/test/java/org/jsoup/parser/HtmlParserTest.java",
+          "src/test/java/org/jsoup/safety/CleanerTest.java",
+          "src/main/java/org/jsoup/safety/Cleaner.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/Jsoup.java",
+            285,
+            312
+          ],
+          [
+            "src/main/java/org/jsoup/parser/Parser.java",
+            335,
+            353
+          ],
+          [
+            "src/test/java/org/jsoup/parser/HtmlParserTest.java",
+            624,
+            638
+          ],
+          [
+            "src/test/java/org/jsoup/safety/CleanerTest.java",
+            282,
+            296
+          ],
+          [
+            "src/main/java/org/jsoup/safety/Cleaner.java",
+            119,
+            134
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 603.171,
+        "bytes": 4179,
+        "paths": [
+          "src/main/java/org/jsoup/Jsoup.java",
+          "src/main/java/org/jsoup/parser/Parser.java",
+          "src/test/java/org/jsoup/parser/HtmlParserTest.java",
+          "src/test/java/org/jsoup/safety/CleanerTest.java",
+          "src/main/java/org/jsoup/safety/Cleaner.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/Jsoup.java",
+            296,
+            300
+          ],
+          [
+            "src/main/java/org/jsoup/parser/Parser.java",
+            338,
+            342
+          ],
+          [
+            "src/test/java/org/jsoup/parser/HtmlParserTest.java",
+            624,
+            638
+          ],
+          [
+            "src/test/java/org/jsoup/safety/CleanerTest.java",
+            282,
+            296
+          ],
+          [
+            "src/main/java/org/jsoup/safety/Cleaner.java",
+            119,
+            134
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "java-jsoup",
+      "query": "Where does a node write its outer HTML to an Appendable?",
+      "path": "src/main/java/org/jsoup/nodes/Node.java",
+      "line": 904,
+      "baseline": {
+        "status": "ok",
+        "ms": 616.633,
+        "bytes": 5209,
+        "paths": [
+          "src/main/java/org/jsoup/nodes/Node.java",
+          "src/main/java/org/jsoup/nodes/TextNode.java",
+          "src/main/java/org/jsoup/nodes/Element.java",
+          "src/main/java/org/jsoup/nodes/DataNode.java",
+          "src/main/java/org/jsoup/nodes/CDataNode.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/nodes/Node.java",
+            936,
+            955
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/TextNode.java",
+            70,
+            94
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Element.java",
+            2043,
+            2062
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/DataNode.java",
+            20,
+            44
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/CDataNode.java",
+            8,
+            39
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 609.624,
+        "bytes": 5209,
+        "paths": [
+          "src/main/java/org/jsoup/nodes/Node.java",
+          "src/main/java/org/jsoup/nodes/TextNode.java",
+          "src/main/java/org/jsoup/nodes/Element.java",
+          "src/main/java/org/jsoup/nodes/DataNode.java",
+          "src/main/java/org/jsoup/nodes/CDataNode.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/nodes/Node.java",
+            936,
+            955
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/TextNode.java",
+            70,
+            94
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Element.java",
+            2043,
+            2062
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/DataNode.java",
+            20,
+            44
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/CDataNode.java",
+            8,
+            39
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-jsoup",
+      "query": "Where does a parser read HTML from a Reader?",
+      "path": "src/main/java/org/jsoup/parser/Parser.java",
+      "line": 89,
+      "candidate": {
+        "status": "ok",
+        "ms": 499.243,
+        "bytes": 5071,
+        "paths": [
+          "src/main/java/org/jsoup/parser/CharacterReader.java",
+          "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+          "src/main/java/org/jsoup/parser/StreamParser.java",
+          "src/main/java/org/jsoup/parser/Tokeniser.java",
+          "src/main/java/org/jsoup/parser/TreeBuilder.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/parser/CharacterReader.java",
+            29,
+            36
+          ],
+          [
+            "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+            24,
+            41
+          ],
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            79,
+            94
+          ],
+          [
+            "src/main/java/org/jsoup/parser/Tokeniser.java",
+            85,
+            98
+          ],
+          [
+            "src/main/java/org/jsoup/parser/TreeBuilder.java",
+            89,
+            108
+          ]
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 514.633,
+        "bytes": 5071,
+        "paths": [
+          "src/main/java/org/jsoup/parser/CharacterReader.java",
+          "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+          "src/main/java/org/jsoup/parser/StreamParser.java",
+          "src/main/java/org/jsoup/parser/Tokeniser.java",
+          "src/main/java/org/jsoup/parser/TreeBuilder.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/parser/CharacterReader.java",
+            29,
+            36
+          ],
+          [
+            "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+            24,
+            41
+          ],
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            79,
+            94
+          ],
+          [
+            "src/main/java/org/jsoup/parser/Tokeniser.java",
+            85,
+            98
+          ],
+          [
+            "src/main/java/org/jsoup/parser/TreeBuilder.java",
+            89,
+            108
+          ]
+        ],
+        "no_answer": false,
+        "rank": null,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-jsoup",
+      "query": "Where does the character reader consume up to a delimiter character?",
+      "path": "src/main/java/org/jsoup/parser/CharacterReader.java",
+      "line": 349,
+      "candidate": {
+        "status": "ok",
+        "ms": 483.043,
+        "bytes": 5196,
+        "paths": [
+          "src/main/java/org/jsoup/parser/CharacterReader.java",
+          "src/test/java/org/jsoup/parser/CharacterReaderTest.java",
+          "src/main/java/org/jsoup/parser/TokenQueue.java",
+          "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+          "src/main/java/org/jsoup/parser/Tokeniser.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/parser/CharacterReader.java",
+            32,
+            39
+          ],
+          [
+            "src/test/java/org/jsoup/parser/CharacterReaderTest.java",
+            328,
+            351
+          ],
+          [
+            "src/main/java/org/jsoup/parser/TokenQueue.java",
+            411,
+            426
+          ],
+          [
+            "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+            21,
+            38
+          ],
+          [
+            "src/main/java/org/jsoup/parser/Tokeniser.java",
+            213,
+            229
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 514.118,
+        "bytes": 5196,
+        "paths": [
+          "src/main/java/org/jsoup/parser/CharacterReader.java",
+          "src/test/java/org/jsoup/parser/CharacterReaderTest.java",
+          "src/main/java/org/jsoup/parser/TokenQueue.java",
+          "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+          "src/main/java/org/jsoup/parser/Tokeniser.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/parser/CharacterReader.java",
+            32,
+            39
+          ],
+          [
+            "src/test/java/org/jsoup/parser/CharacterReaderTest.java",
+            328,
+            351
+          ],
+          [
+            "src/main/java/org/jsoup/parser/TokenQueue.java",
+            411,
+            426
+          ],
+          [
+            "src/main/java/org/jsoup/internal/SimpleStreamReader.java",
+            21,
+            38
+          ],
+          [
+            "src/main/java/org/jsoup/parser/Tokeniser.java",
+            213,
+            229
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-jsoup",
+      "query": "Where does the selector return the first match across several roots?",
+      "path": "src/main/java/org/jsoup/select/Selector.java",
+      "line": 407,
+      "candidate": {
+        "status": "ok",
+        "ms": 494.216,
+        "bytes": 5205,
+        "paths": [
+          "src/main/java/org/jsoup/select/Selector.java",
+          "src/main/java/org/jsoup/select/Elements.java",
+          "src/main/java/org/jsoup/nodes/Element.java",
+          "src/main/java/org/jsoup/select/QueryParser.java",
+          "src/main/java/org/jsoup/parser/StreamParser.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/select/Selector.java",
+            391,
+            409
+          ],
+          [
+            "src/main/java/org/jsoup/select/Elements.java",
+            549,
+            568
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Element.java",
+            577,
+            591
+          ],
+          [
+            "src/main/java/org/jsoup/select/QueryParser.java",
+            688,
+            704
+          ],
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            237,
+            252
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      },
+      "baseline": {
+        "status": "ok",
+        "ms": 433.095,
+        "bytes": 5205,
+        "paths": [
+          "src/main/java/org/jsoup/select/Selector.java",
+          "src/main/java/org/jsoup/select/Elements.java",
+          "src/main/java/org/jsoup/nodes/Element.java",
+          "src/main/java/org/jsoup/select/QueryParser.java",
+          "src/main/java/org/jsoup/parser/StreamParser.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/select/Selector.java",
+            391,
+            409
+          ],
+          [
+            "src/main/java/org/jsoup/select/Elements.java",
+            549,
+            568
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Element.java",
+            577,
+            591
+          ],
+          [
+            "src/main/java/org/jsoup/select/QueryParser.java",
+            688,
+            704
+          ],
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            237,
+            252
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": true
+      }
+    },
+    {
+      "repo": "java-jsoup",
+      "query": "Where does the stream parser select its first matching element from an Evaluator?",
+      "path": "src/main/java/org/jsoup/parser/StreamParser.java",
+      "line": 250,
+      "baseline": {
+        "status": "ok",
+        "ms": 526.297,
+        "bytes": 5419,
+        "paths": [
+          "src/main/java/org/jsoup/parser/StreamParser.java",
+          "src/main/java/org/jsoup/nodes/Element.java",
+          "src/main/java/org/jsoup/select/EvaluatorInternals.java",
+          "src/main/java/org/jsoup/select/Selector.java",
+          "src/main/java/org/jsoup/select/Evaluator.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            305,
+            318
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Element.java",
+            538,
+            551
+          ],
+          [
+            "src/main/java/org/jsoup/select/EvaluatorInternals.java",
+            43,
+            64
+          ],
+          [
+            "src/main/java/org/jsoup/select/Selector.java",
+            329,
+            347
+          ],
+          [
+            "src/main/java/org/jsoup/select/Evaluator.java",
+            61,
+            82
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 474.443,
+        "bytes": 5419,
+        "paths": [
+          "src/main/java/org/jsoup/parser/StreamParser.java",
+          "src/main/java/org/jsoup/nodes/Element.java",
+          "src/main/java/org/jsoup/select/EvaluatorInternals.java",
+          "src/main/java/org/jsoup/select/Selector.java",
+          "src/main/java/org/jsoup/select/Evaluator.java"
+        ],
+        "spans": [
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            305,
+            318
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Element.java",
+            538,
+            551
+          ],
+          [
+            "src/main/java/org/jsoup/select/EvaluatorInternals.java",
+            43,
+            64
+          ],
+          [
+            "src/main/java/org/jsoup/select/Selector.java",
+            329,
+            347
+          ],
+          [
+            "src/main/java/org/jsoup/select/Evaluator.java",
+            61,
+            82
+          ]
+        ],
+        "no_answer": false,
+        "rank": 1,
+        "correct_span": false
+      }
+    },
+    {
+      "repo": "java-jsoup",
+      "query": "Where does jsoup deserialize an Avro schema registry record?",
+      "path": null,
+      "line": null,
+      "baseline": {
+        "status": "ok",
+        "ms": 473.323,
+        "bytes": 5252,
+        "paths": [
+          "src/test/java/org/jsoup/parser/PositionTest.java",
+          "src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java",
+          "src/main/java/org/jsoup/nodes/Attributes.java",
+          "src/main/java/org/jsoup/nodes/Range.java",
+          "src/main/java/org/jsoup/parser/StreamParser.java"
+        ],
+        "spans": [
+          [
+            "src/test/java/org/jsoup/parser/PositionTest.java",
+            688,
+            702
+          ],
+          [
+            "src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java",
+            678,
+            694
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Attributes.java",
+            326,
+            348
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Range.java",
+            311,
+            332
+          ],
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            74,
+            92
+          ]
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      },
+      "candidate": {
+        "status": "ok",
+        "ms": 524.546,
+        "bytes": 5252,
+        "paths": [
+          "src/test/java/org/jsoup/parser/PositionTest.java",
+          "src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java",
+          "src/main/java/org/jsoup/nodes/Attributes.java",
+          "src/main/java/org/jsoup/nodes/Range.java",
+          "src/main/java/org/jsoup/parser/StreamParser.java"
+        ],
+        "spans": [
+          [
+            "src/test/java/org/jsoup/parser/PositionTest.java",
+            688,
+            702
+          ],
+          [
+            "src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java",
+            678,
+            694
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Attributes.java",
+            326,
+            348
+          ],
+          [
+            "src/main/java/org/jsoup/nodes/Range.java",
+            311,
+            332
+          ],
+          [
+            "src/main/java/org/jsoup/parser/StreamParser.java",
+            74,
+            92
+          ]
+        ],
+        "no_answer": true,
+        "rank": null,
+        "correct_span": false
+      }
+    }
+  ]
+}

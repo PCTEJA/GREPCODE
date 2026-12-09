@@ -32,8 +32,10 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--precision", action="store_true", help="compare regular and strong-only search")
     modes.add_argument("--compact", action="store_true", help="compare evidence under a 640-byte cap")
+    modes.add_argument("--suite", type=Path, help="use a separate pinned corpus manifest")
     args = parser.parse_args()
-    manifest = json.loads(Path(__file__).with_name("transfer.json").read_text(encoding="utf-8"))
+    manifest_path = args.suite or Path(__file__).with_name("transfer.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if args.precision or args.compact:
         suite = "precision.json" if args.precision else "compact.json"
         cases = json.loads(Path(__file__).with_name(suite).read_text(encoding="utf-8"))
@@ -65,6 +67,7 @@ def main():
         cohort=("single-author precision probes, not a blind holdout" if args.precision else
                 "single-author compact excerpt probes, not a blind holdout" if args.compact else
                 "single-author transfer probes, not an independently adjudicated holdout"),
+        pins={name: data["commit"] for name, data in manifest.items()},
         max_excerpt_bytes=640 if args.compact else 4000,
         arms={"baseline": "normal", "candidate": "strong-only" if args.precision else "normal"},
         baseline_commit=git(args.baseline, "rev-parse", "HEAD"),

@@ -153,6 +153,27 @@ class RetrievalTests(unittest.TestCase):
             long_word, "http2api", "http2", "api", "123",
         ])
 
+    def test_java_method_identifies_generic_and_annotated_definition(self):
+        self.put("Calls.java", "class Calls {\n  Object lookup(Object row) {\n"
+                 "    return getRecord(row);\n  }\n}\n")
+        self.put("Records.java", "class Records {\n"
+                 "  public static <T extends Record> @NullableResult List<T> getRecord(T row) {\n"
+                 "    return newList(row);\n  }\n}\n")
+        _, result = self.cli("getRecord", self.root, "--json")
+        first = result["results"][0]
+        self.assertEqual(first["path"], "Records.java")
+        self.assertEqual(first["symbol"], "getRecord")
+        self.assertEqual(first["start_line"], 2)
+
+    def test_java_query_specific_definitions_stay_equal_with_cache(self):
+        self.put("Lookup.java", "class Lookup {\n  Object directMatch() { return null; }\n}\n")
+        self.put("lookup.py", "def directMatch(): return None\n")
+        cache = Path(self.work.name) / "private" / "snap.db"
+        self.cli("unrelated", self.root, "--json", "--cache", cache)
+        _, refreshed = self.cli("directMatch", self.root, "--json", "--cache", cache)
+        self.assertEqual(refreshed["cache"], {"hits": 2, "misses": 0})
+        self.assertEqual(refreshed["results"], search("directMatch", self.root)["results"])
+
     def test_prefilter_keeps_identifier_and_cache_parity(self):
         self.put("functional.py", "def unrelated(): pass\n")
         self.put("http.py", "def HTTPConnection(): return 1\n")

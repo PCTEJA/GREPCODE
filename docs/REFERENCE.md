@@ -25,7 +25,7 @@ On Windows, replace `python3` with `py -3`. To install the `grepcode` command in
 | Evidence | Precise source chunks and richer parsing across languages | Exact excerpts, line ranges, matched terms, and machine-readable JSON |
 | Best use | Broader meaning-based discovery when provider use is acceptable | A private first pass with no account or setup |
 
-GREPCODE is independent, not a drop-in fork. It doesn't have Jevgrep's model-based relevance judgments, relationship discovery, or full multi-language parsing. Python has AST-aware declaration boundaries, including methods; other languages use simple declaration detection and bounded text windows. No embeddings or LLM are involved. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
+GREPCODE is independent, not a drop-in fork. It doesn't have Jevgrep's model-based relevance judgments, relationship discovery, or full multi-language parsing. Python has AST-aware declaration boundaries, including methods. Exact Java identifier queries also look for a matching method declaration, including common annotations and generic return types. This is bounded pattern matching, not a Java parser; other results use simple declaration detection and text windows. No embeddings or LLM are involved. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
 
 ## Output and scope
 

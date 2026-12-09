@@ -25,7 +25,7 @@ On Windows, replace `python3` with `py -3`. To install the `grepcode` command in
 | Evidence | Precise source chunks and richer parsing across languages | Exact excerpts, line ranges, matched terms, and machine-readable JSON |
 | Best use | Broader meaning-based discovery when provider use is acceptable | A private first pass with no account or setup |
 
-GREPCODE is independent, not a drop-in fork. It does not implement Jevgrep's broad model-based candidate discovery, relationship discovery, or full multi-language parsing. Python has AST-aware declaration boundaries, including methods. Exact Java identifier queries also look for a matching method declaration, including common annotations and generic return types. This is bounded pattern matching, not a Java parser; other results use simple declaration detection and text windows. No embeddings or LLM are involved in default search. See [online reranking](ONLINE.md) for the opt-in embedding shortlist. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
+GREPCODE is independent, not a drop-in fork. It does not implement Jevgrep's broad model-based candidate discovery or full multi-language parsing. Python has AST-aware declaration boundaries, including methods. Exact Java identifier queries also look for a matching method declaration, including common annotations and generic return types. This is bounded pattern matching, not a Java parser; other results use simple declaration detection and text windows. No embeddings or LLM are involved in default search. See [online reranking](ONLINE.md) for the opt-in embedding shortlist. Unknown paraphrases can miss; if you know the exact symbol, ordinary `rg` is often the better tool.
 
 ## Output and scope
 
@@ -36,6 +36,18 @@ GREPCODE is independent, not a drop-in fork. It does not implement Jevgrep's bro
 - `--max-json-bytes N` (minimum 512) caps the serialized JSON response including its newline, preserving valid JSON. It removes whole entries and sets `output_truncated`; an output cap is independent of scan completeness. The default does not apply an additional JSON payload cap.
 - `--max-files`, `--max-read-bytes`, and `--max-file-bytes` bound scanning. JSON exposes `partial` and skip counts. A partial result or no match is not proof of absence.
 - With Git, tracked files plus non-ignored untracked files are candidates. Outside Git, a local directory walk applies built-in exclusions and does not interpret ignore files. Hidden files, common dependency/build directories, symlinks, common credential paths, selected obvious credential patterns, and binary data are skipped. Those filters are not a complete secret detector or a sandbox: use a repository you trust and review excerpts before feeding them to any external agent.
+
+### Optional Python related lines
+
+```sh
+python -m grepcode "How is compressed data made safe for URLs?" ./your-repo --related --json
+```
+
+`--related` follows a visible direct Python call through an explicit module-level `from … import …` to a unique, in-scope top-level declaration. It returns its exact source line and the original call site's path and line. This is static navigation for relative imports and standard root/`src` layouts, not a runtime call graph. Unresolved, ambiguous, shadowed, dynamic, and malformed cases can be omitted. This option does not broaden scanning or add a network request.
+
+Ranked results keep their order and excerpts. Related lines use only spare source bytes (up to four lines, each no more than 256 bytes, from the first five ranked excerpts). In JSON the separate `related` array appears only when requested and its source counts toward `excerpt_bytes`. The JSON cap drops a related line if its call site did not fit. When combined with `--online`, these extra lines are still produced locally, after remote reranking.
+
+On nine author-labeled questions across three pinned Python codebases, both the call and declaration were visible on **2 → 4 of 9** at 640 source bytes and **3 → 5 of 9** at 4,000 bytes. Ranked excerpts were unchanged in all 18 pairs. Median paired CLI overhead was about 27–29 ms on one Linux host; this small probe is not a general recall estimate or a Jevgrep comparison. [Frozen questions](../benchmarks/python-related.json) · [Raw results](../benchmarks/python-related-results.json) · [Reproduce](../benchmarks/python_related.py).
 
 ## Team controls
 

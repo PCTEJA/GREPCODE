@@ -1,0 +1,11 @@
+[
+  ["grepcode", "How does the CLI open the snapshot cache and validate its filesystem location?", "grepcode/cli.py", "with open_cache(", "grepcode/team.py", "def open_cache("],
+  ["grepcode", "Where does the CLI enforce a team policy and where is the policy loaded?", "grepcode/cli.py", "policy = load_policy(", "grepcode/team.py", "def load_policy("],
+  ["grepcode", "Where does search score source and how does field rank work?", "grepcode/search.py", "if literal else field_rank(", "grepcode/ranking.py", "def field_rank("],
+  ["grepcode", "Where does search check strong evidence and where is the gate defined?", "grepcode/search.py", "qualifies = (evidence_gate(", "grepcode/precision.py", "def evidence_gate("],
+  ["itsdangerous", "How is a URL-safe payload decoded before decompressing it?", "src/itsdangerous/url_safe.py", "json = base64_decode(payload)", "src/itsdangerous/encoding.py", "def base64_decode("],
+  ["itsdangerous", "How is compressed data made safe for URLs?", "src/itsdangerous/url_safe.py", "base64d = base64_encode(json)", "src/itsdangerous/encoding.py", "def base64_encode("],
+  ["itsdangerous", "How does the decoder surface invalid base64 input?", "src/itsdangerous/encoding.py", "raise BadData(", "src/itsdangerous/exc.py", "class BadData("],
+  ["click", "How does the context decorator get the current context?", "src/click/decorators.py", "return f(get_current_context(),", "src/click/globals.py", "def get_current_context(silent: bool = False)"],
+  ["click", "Where does the help option print the help text?", "src/click/decorators.py", "echo(ctx.get_help(),", "src/click/utils.py", "def echo("]
+]

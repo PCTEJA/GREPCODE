@@ -12,29 +12,54 @@ GREPCODE is an independent code-search CLI inspired by [Jevgrep](https://github.
 
 Jevgrep's provider-backed search can consider candidates GREPCODE's shortlist misses. GREPCODE is designed for offline use and to give predictable control over what leaves a workstation. Neither distinction proves a broad relevance or latency win. See [pinned upstream documentation](https://github.com/dzhng/jevgrep/blob/52a499c628ca64a159f7b6166c52fcfa51e9e1ec/README.md) and [our online-mode contract](ONLINE.md).
 
-## Run the same questions on both
+## Reproduce the comparison
 
-Check out the four clean public repositories specified in [transfer.json](../benchmarks/transfer.json) into the named subdirectories under `PUBLIC_CORPORA`. Run the offline baseline:
-
-```sh
-python benchmarks/head_to_head.py PUBLIC_CORPORA
-```
-
-To add Jevgrep v0.8.5, configure its provider with `jg auth` in your own terminal, then explicitly allow network use:
+Check out the four public revisions in [transfer.json](../benchmarks/transfer.json) into their named subdirectories under `PUBLIC_CORPORA`. The expanded suite has 50 author-labeled questions: 32 single-file, two multi-file, and 16 with no expected answer. It uses [precision probes](../benchmarks/precision.json), [unique line anchors](../benchmarks/exact_anchors.json), and [multi-file probes](../benchmarks/cross_file.json).
 
 ```sh
-python benchmarks/head_to_head.py PUBLIC_CORPORA --live --provider-label "provider/model"
+python benchmarks/head_to_head.py PUBLIC_CORPORA --expanded --strong --related --inventory --jg jg
 ```
 
-The live run can incur charges and sends selected public source to your configured provider. It defaults to 32 provider requests **per question**; lower it with `--request-limit`. Do not point a hosted tool at private code for this benchmark. The harness never reads or writes credentials.
+`--inventory` needs Jevgrep 0.8.5 installed but does not need credentials. Omit it to run only GREPCODE. The harness records repo pins, tool revision, OS, architecture, Python version, and each query’s arm order. CLI latency includes process startup with no persistent tool cache; OS cache is uncontrolled. Do not use these single-host timings as hardware guarantees.
 
-Both tools see the same pinned repository and question. Their native file eligibility rules differ. The harness uses matched 640- and 4,000-byte source ceilings, a 32 KiB total output ceiling, and no persistent caches. It scores first-file and top-five hits, expected markers in returned source, no-answer false positives, failure counts, and elapsed CLI time. Jevgrep reading leads do not count as source excerpts. A request-budget failure, provider error, or incomplete run is not treated as a normal miss. Compare `matched_complete` alongside overall failure counts, not in isolation. JSON and human-formatted responses have different overhead; the source caps match, not the formatting cost. The cases are small and author-labeled. Measure user tasks separately before making a broad superiority claim.
+The three-arm hosted smoke test compares GREPCODE offline, GREPCODE with OpenRouter reranking, and Jevgrep with its configured provider. First configure `jg auth` locally and set `OPENROUTER_API_KEY` in the operator's shell. The example runs eight public questions at 4,000 bytes. Six Jevgrep requests plus one OpenRouter request per case gives a **maximum of 56 requests across the run**, not actual usage or a cost estimate.
 
-## Verified so far
+```sh
+python benchmarks/head_to_head.py PUBLIC_CORPORA --smoke --live --online \
+  --provider-label "provider/model" --request-limit 6 --max-provider-requests 56
+```
 
-In the offline half of this harness, GREPCODE found the expected file in its top five for **15 of 16** answerable questions at both caps. The labeled line appeared on **3 of 16** at 640 source bytes and **9 of 16** at 4,000. It returned results on **3 of 4** no-answer questions. That last result is a reason to test conservative mode, not a claim that the search always knows when no answer exists.
+Hosted runs can incur charges and send public queries and eligible source to providers. Both credentials are operator-managed; the runner never prints them or reads the Jevgrep credential file. It checks the total request ceiling before invoking either hosted arm and rejects dirty or ignored files in hosted corpora. If Jevgrep exhausts the request cap, record the result as incomplete, not a relevance miss. Actual Jevgrep request counts and spend are not emitted by the CLI and must be reconciled separately with provider telemetry. An online GREPCODE fallback is reported separately from successful reranking. Do not compare hosted quality until the completed and fallback counts are visible.
 
-The hosted Jevgrep arm has not been run. Do not compare GREPCODE search time to Jevgrep inventory time.
+### What is scored
+
+- **Search quality:** top-one, top-five, reciprocal rank, all required files, all required exact lines, and false matches on no-answer cases. For multi-file cases, the first-file/top-five counts accept any labeled path; the all-files and all-lines counts require every one.
+- **Source integrity and output:** compare displayed lines against the pinned originals at their reported coordinates, preserving content and normalizing line endings. A reading lead is not source. Source ceilings are 640 and 4,000 bytes. Total CLI output is capped at 32 KiB; JSON and human-formatted output have different overhead.
+- **Coverage and completion:** inventory intersection and gold-path eligibility are separate from relevance; the tools apply different native filters. Record complete, incomplete, failed, unrecognized, and timed-out results, plus p50/p95 for both all runs and completed runs. Matched-complete summaries use the same cases for all arms.
+
+## Expanded results
+
+See [per-case data and timing](../benchmarks/head-to-head-offline.json). This is an engineering diagnostic, not an independently labeled leaderboard. Hosted Jevgrep and live OpenRouter reranking were not run.
+
+| Source cap | Offline arm | Top five (any file) | All exact lines | False matches | p50 / p95 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 640 B | Default | 30/34 | 5/34 | 15/16 | 102.4 / 394.1 ms |
+| 640 B | Strong only | 23/34 | 5/34 | 4/16 | 123.8 / 397.8 ms |
+| 640 B | Python related | 30/34 | 5/34 | 15/16 | 104.9 / 384.2 ms |
+| 4,000 B | Default | 30/34 | 15/34 | 15/16 | 117.6 / 408.9 ms |
+| 4,000 B | Strong only | 22/34 | 10/34 | 4/16 | 102.7 / 403.4 ms |
+| 4,000 B | Python related | 30/34 | 15/34 | 15/16 | 123.6 / 426.4 ms |
+
+All **300** offline searches completed; all emitted source blocks matched the pinned source at the reported coordinates. Neither multi-file case showed every required line in any arm. At 4,000 bytes, strong mode cut false matches from **15/16 to 4/16**, but also cut all-exact-line hits from **15/34 to 10/34**. Keep it opt-in.
+
+| Public checkout | GREPCODE unique paths scanned | Jevgrep eligible paths | Shared labeled paths |
+| --- | ---: | ---: | ---: |
+| hold-its | 18 | 36 | 6 |
+| hold-jq | 76 | 383 | 5 |
+| hold-mux | 19 | 21 | 4 |
+| hold-rg | 143 | 218 | 8 |
+
+All 23 labeled paths appeared in both inventories. Every path in GREPCODE’s inventory also appeared in Jevgrep’s eligibility preview. Eligibility does not imply Jevgrep read or ranked the file, and broader eligibility does not establish better answers.
 
 ### Repeat-search improvement
 

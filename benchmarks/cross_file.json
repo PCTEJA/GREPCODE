@@ -1,0 +1,8 @@
+{
+  "hold-its": [
+    ["Where does the serializer hand a signed value to a signer, and where is the signer implementation?", [["src/itsdangerous/serializer.py", "return self.load_payload(signer.unsign(s))"], ["src/itsdangerous/signer.py", "def unsign("]]]
+  ],
+  "hold-mux": [
+    ["How can a handler get the current route from its request and read the route name?", [["mux.go", "func CurrentRoute("], ["route.go", "func (r *Route) GetName("]]]
+  ]
+}

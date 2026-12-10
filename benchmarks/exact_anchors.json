@@ -1,0 +1,12 @@
+{
+  "src/linker.c": {"static int load_library(": "int raw, int optional, const char *as, block *out_block"},
+  "src/jv_print.c": {"jvp_dump_string(": "static void jvp_dump_string("},
+  "src/jv_parse.c": {"Invalid numeric literal": "if (end == 0 || *end != 0) {"},
+  "src/jv_unicode.c": {"jvp_utf8_next(": "while ((in = jvp_utf8_next(in, end, &codepoint)))"},
+  "crates/regex/src/matcher.rs": {"pub struct RegexMatcher": "pub struct RegexMatcher {"},
+  "crates/printer/src/hyperlink/mod.rs": {"pub struct HyperlinkFormat": "pub struct HyperlinkFormat {"},
+  "crates/core/flags/config.rs": {"RIPGREP_CONFIG_PATH": "std::env::var_os(\"RIPGREP_CONFIG_PATH\")"},
+  "crates/searcher/src/searcher/mmap.rs": {"Mmap": "Mmap::map(file)"},
+  "crates/globset/src/glob.rs": {"to_regex": "fn to_regex_with("},
+  "crates/ignore/src/default_types.rs": {"DEFAULT_TYPES": "const DEFAULT_TYPES:"}
+}

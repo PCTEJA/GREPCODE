@@ -18,7 +18,7 @@ def word_key(term):
     return term
 
 
-def evidence_gate(query, originals, quoted, aliases, *, literal):
+def evidence_gate(query, originals, quoted, aliases, *, literal, tokenize):
     meaningful = originals - FRAMING or originals
     original_keys = {word_key(term) for term in meaningful}
     groups = {key: {key} for key in original_keys}
@@ -31,12 +31,16 @@ def evidence_gate(query, originals, quoted, aliases, *, literal):
     exact_symbol = bool(SIMPLE_SYMBOL.fullmatch(raw_query))
     required = max(2, (len(groups) + 1) // 2) if len(groups) > 1 else 1
 
-    def qualifies(chunk):
+    exact_pattern = re.compile(r"(?<!\w)" + re.escape(raw_query) + r"(?!\w)") if exact_symbol else None
+
+    def qualifies(chunk, visible=None):
         if quoted:
             return True  # The ranker and snippet renderer both enforce the phrase.
         if exact_symbol and raw_query == chunk.symbol.casefold():
-            return True
-        present = {word_key(term) for term in chunk.terms}
+            if visible is None or exact_pattern.search(visible.casefold()):
+                return True
+        terms = chunk.terms if visible is None else tokenize(visible)
+        present = {word_key(term) for term in terms}
         # Each term from the source may satisfy at most one query group.
         direct = groups.keys() & present
         remaining = present - direct

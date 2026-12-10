@@ -134,6 +134,27 @@ class RetrievalTests(unittest.TestCase):
         _, partial = self.cli("unseen", self.root, "--json", "--strong-only", "--max-file-bytes", "1")
         self.assertEqual(partial["status"], "partial")
 
+    def test_strong_search_requires_concepts_in_the_visible_excerpt(self):
+        self.put("main.py", "retry = 1\r\n# " + "x" * 80 + "\r\ndeadline = 2\r\n")
+        query = "retry deadline"
+        _, normal = self.cli(query, self.root, "--json", "--max-excerpt-bytes", 32)
+        self.assertEqual(len(normal["results"]), 1)
+        _, narrow = self.cli(query, self.root, "--strong-only", "--json", "--max-excerpt-bytes", 32)
+        self.assertEqual(narrow["results"], [])
+        self.assertEqual(narrow["status"], "evidence_truncated")
+        self.assertEqual(narrow["reading_leads"][0]["path"], "main.py")
+        _, wide = self.cli(query, self.root, "--strong-only", "--json", "--max-excerpt-bytes", 500)
+        self.assertEqual(wide["status"], "matches")
+        self.assertIn("retry", wide["results"][0]["source"])
+        self.assertIn("deadline", wide["results"][0]["source"])
+
+    def test_strong_search_can_use_spare_budget_for_verifiable_evidence(self):
+        self.put("main.py", "retry = 1\n# " + "x" * 28 + "\ndeadline = 2\n")
+        _, result = self.cli("retry deadline", self.root, "--strong-only", "--json", "--max-excerpt-bytes", 80)
+        self.assertEqual(result["status"], "matches")
+        self.assertIn("deadline", result["results"][0]["source"])
+        self.assertEqual(result["reading_leads"], [])
+
     def test_compact_window_prefers_direct_evidence_across_adjacent_lines(self):
         self.put("limits.py", "# attempts backoff retries\n" + "# " + "x" * 58 + "\n"
                   + "retry = job\r\ndeadline = cfg\r\n")

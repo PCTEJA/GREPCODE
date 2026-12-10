@@ -41,3 +41,21 @@ The hosted Jevgrep arm has not been run. Do not compare GREPCODE search time to 
 A separate local test compared this cache change with [previous GREPCODE main](https://github.com/PCTEJA/GREPCODE/tree/eeae1c30600bdc2cfbac16763ae86f3ca614281a), not with Jevgrep's search. Across 84 paired warm-cache CLI searches on four pinned public repositories, all outputs matched after excluding cache counters. On one Linux host, pooled median latency went from **136 → 123 ms** and p95 from **233 → 204 ms**. The Click and ripgrep checkout runs improved; Jevgrep's own source checkout saw a small median gain but a worse p95 (**149 → 163 ms**). The single cold-cache ripgrep trial also got slower. This comparison includes CLI startup, uses warmed filesystem caches, and is not a hardware-wide speed guarantee.
 
 The cache skips materializing irrelevant excerpt records, but it still reads and checks source before reusing cached terms. Quoted and literal modes retain their existing matching behavior. [Runner](../benchmarks/cache_queries.py) · [Raw paired measurements](../benchmarks/cache-query-results.json)
+
+### Check strong evidence after clipping
+
+`--strong-only` now checks the actual excerpt as well as the larger source chunk. When evidence cannot fit, a reading lead can point to the candidate without presenting a partial excerpt as a strong match. Normal search is unchanged.
+
+On 16 answerable and 12 no-answer author-labeled precision probes across the same four public checkouts, comparing both builds in strong-only mode:
+
+| Source cap | Expected file in top five, before → after | Labeled line shown, before → after | No-answer queries with results, before → after |
+| --- | ---: | ---: | ---: |
+| 640 bytes | 11/16 → 12/16 | 5/16 → 5/16 | 3/12 → 3/12 |
+| 4,000 bytes | 11/16 → 11/16 | 6/16 → 6/16 | 3/12 → 3/12 |
+
+This test does not show a reduction in false matches on the public probes. The regression test covers the specific case where two query concepts are too far apart to fit together. To reproduce, check out [the previous build](https://github.com/PCTEJA/GREPCODE/tree/8b22dd1c57f22a9200a5b6fe3d1a80ca7c72aaf8) separately and run:
+
+```sh
+python benchmarks/transfer.py PREVIOUS_BUILD . PUBLIC_CORPORA --precision --baseline-strong --excerpt-cap 640
+python benchmarks/transfer.py PREVIOUS_BUILD . PUBLIC_CORPORA --precision --baseline-strong --excerpt-cap 4000
+```

@@ -432,11 +432,14 @@ def pack_excerpts(ranked, limit, budget, quoted, originals, exact, qualifies):
                                     symbol=chunk.symbol or None, score=round(score, 6),
                                     matched_terms=matched, source=source)))
 
+    def visible(span, chunk):
+        return span and (qualifies is None or qualifies(chunk, span[2]))
+
     for position, (score, chunk, matched) in enumerate(ranked):
         if chunk.path in seen or (qualifies is not None and not qualifies(chunk)):
             continue
         span = snippet(chunk, matched, min(budget - used, share), quoted, originals, exact)
-        if span:
+        if visible(span, chunk):
             add_hit(position, score, chunk, matched, span)
             if len(hits) == limit:
                 break
@@ -456,7 +459,7 @@ def pack_excerpts(ranked, limit, budget, quoted, originals, exact, qualifies):
             break
         for position, score, chunk, matched in options:
             span = snippet(chunk, matched, budget - used, quoted, originals, exact, compact=True)
-            if span:
+            if visible(span, chunk):
                 add_hit(position, score, chunk, matched, span)
                 break
 
@@ -516,7 +519,7 @@ def search(query, root, *, limit=5, budget=4000, max_files=3000,
     ranked = rank(query, chunks, True) if literal else field_rank(
         query, chunks, tokens=tokenize, originals=originals, weights=weights, quoted=quoted,
         document_count=document_count)
-    qualifies = (evidence_gate(query, originals, quoted, ALIASES, literal=literal)
+    qualifies = (evidence_gate(query, originals, quoted, ALIASES, literal=literal, tokenize=tokenize)
                  if strong_only else None)
     hits, used, leads, lead_omitted = pack_excerpts(
         ranked, limit, budget, quoted, originals, exact, qualifies)

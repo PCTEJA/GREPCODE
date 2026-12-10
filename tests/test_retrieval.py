@@ -155,6 +155,22 @@ class RetrievalTests(unittest.TestCase):
         self.assertIn("deadline", result["results"][0]["source"])
         self.assertEqual(result["reading_leads"], [])
 
+    def test_strong_search_does_not_treat_inherited_chunk_labels_as_source(self):
+        from grepcode.precision import evidence_gate
+        from grepcode.search import pack_excerpts, split
+
+        tokenize = search_tokenizer()
+        body = "def process_entry():\n" + "    pass\n" * 50
+        chunks = list(split("main.py", body, tokenize))
+        trailing = chunks[-1]
+        self.assertEqual(trailing.symbol, "process_entry")
+        self.assertNotIn("process_entry", trailing.source)
+        gate = evidence_gate("process_entry", {"process", "entry"}, (), (), literal=False, tokenize=tokenize)
+        hits, _, leads, _ = pack_excerpts([(1, trailing, [])], 1, 4000, (), {"process", "entry"},
+                                         "process_entry", gate)
+        self.assertEqual(hits, [])
+        self.assertEqual([lead["path"] for lead in leads], ["main.py"])
+
     def test_compact_window_prefers_direct_evidence_across_adjacent_lines(self):
         self.put("limits.py", "# attempts backoff retries\n" + "# " + "x" * 58 + "\n"
                   + "retry = job\r\ndeadline = cfg\r\n")

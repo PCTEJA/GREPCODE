@@ -433,7 +433,7 @@ def pack_excerpts(ranked, limit, budget, quoted, originals, exact, qualifies):
                                     matched_terms=matched, source=source)))
 
     def visible(span, chunk):
-        return span and (qualifies is None or span[2] == chunk.source or qualifies(chunk, span[2]))
+        return span and (qualifies is None or qualifies(chunk, span[2]))
 
     for position, (score, chunk, matched) in enumerate(ranked):
         if chunk.path in seen or (qualifies is not None and not qualifies(chunk)):
